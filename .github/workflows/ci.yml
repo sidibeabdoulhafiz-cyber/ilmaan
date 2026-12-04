@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, gd, zip, fileinfo, bcmath, pdo_sqlite, pdo_mysql
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci
+      - run: npm run build
+      - run: cp .env.example .env && php artisan key:generate
+      - name: Pint (PSR-12)
+        run: vendor/bin/pint --test
+      - name: Larastan (level 6)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Pest
+        run: vendor/bin/pest --ci
+      - name: Composer audit
+        run: composer audit --no-dev
+      - name: npm audit
+        run: npm audit --omit=dev --audit-level=high
+
+  lighthouse:
+    needs: quality
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pdo_sqlite
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: composer install --no-interaction --prefer-dist --no-progress --no-dev
+      - run: npm ci && npm run build
+      - run: |
+          cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --seed --force
+          php artisan serve --port=8000 &
+          sleep 3
+      - run: npx --yes @lhci/cli@0.15.x autorun --config=lighthouserc.json
+
+  # Staging deploy (CDC 16): enabled once LWS access is known (Q02, Q20, Q21).
+  deploy-staging:
+    needs: [quality, lighthouse]
+    if: github.ref == 'refs/heads/main' && vars.STAGING_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+      - run: npm ci && npm run build
+      - name: Deploy over SSH
+        env:
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_PATH: ${{ secrets.STAGING_SSH_PATH }}
+        run: bash deploy/deploy.sh
