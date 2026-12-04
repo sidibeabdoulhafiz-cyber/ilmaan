@@ -46,3 +46,6 @@ Le CDC 1.1 prévoyait d'afficher « علمان » dans le héros du portail. Le 
 
 ## D014 — Fond de héros « aurora » (choix du propriétaire)
 Reproduction en CSS pur du visuel fourni (dégradé bleu flou, grille fine, deux cercles) : aucune image, donc aucun effet sur LCP et CLS. Style réglable par entité (`hero.background = aurora`), activé sur le portail et Creative.
+
+## D015 — Formulaires : conversion en devis à la demande (05/12/2026)
+CDC 8.1 prévoit, pour une demande de devis Creative, la création d'un client et d'un brouillon de devis. Elle se fait en un clic depuis la demande (« Créer un devis ») plutôt qu'automatiquement : on évite de créer des comptes pour du spam ou des doublons. Le client est retrouvé par son email, ou créé sans mot de passe connu (il le définit via « mot de passe oublié »). Les autres suites automatiques (inscription, réservation, partenariat, ticket) viendront avec leurs modules. Les fichiers joints restent sur le disque privé et ne sont servis qu'à l'équipe autorisée.

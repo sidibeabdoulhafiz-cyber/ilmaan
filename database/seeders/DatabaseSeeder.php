@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             EntitySeeder::class,
             CreativeCatalogSeeder::class,
+            FormSeeder::class,
             RolesAndPermissionsSeeder::class,
             DemoUserSeeder::class,
         ]);
