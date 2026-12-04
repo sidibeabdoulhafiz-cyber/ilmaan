@@ -1,0 +1,161 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\EntityStatus;
+use App\Models\AppSetting;
+use App\Models\Entity;
+use Illuminate\Database\Seeder;
+
+/**
+ * Entities and their header / hero / footer / theme settings (CDC 2.1).
+ * Texts come from the CDC and the owner's visuals (docs/CONTENT_SOURCES.md); they are editable in the admin.
+ * Missing values (social links, legal pages, prices) are left empty: TODO(owner), see docs/OPEN_QUESTIONS.md.
+ */
+class EntitySeeder extends Seeder
+{
+    public function run(): void
+    {
+        $this->global([
+            'signature' => 'ILMAAN : la connaissance au service de la recherche, de l’innovation et des solutions.', // Q24
+            'labels' => [
+                'skip_link' => 'Aller au contenu',
+                'home' => 'Accueil',
+                'main_menu' => 'Menu principal',
+                'account' => 'Espace client',
+                'group_switcher' => 'Groupe ILMAAN',
+                'our_entities' => 'Nos entités',
+                'group_member' => 'Une entité du groupe ILMAAN',
+                'contact' => 'Contact',
+                'coming_soon' => 'Bientôt',
+            ],
+            'client' => [
+                'nav' => [
+                    ['label' => 'Accueil', 'url' => '/espace'],
+                    ['label' => 'Projets', 'url' => '/espace#projets'],
+                    ['label' => 'Paiements', 'url' => '/espace#paiements'],
+                    ['label' => 'Messages', 'url' => '/espace#messages'],
+                    ['label' => 'Profil', 'url' => '/espace#profil'],
+                ],
+                'next_action_title' => 'Votre prochaine action',
+                'empty_text' => 'Aucune action en attente pour le moment. Vos projets et paiements apparaîtront ici.',
+            ],
+            'footer' => ['legal' => []], // TODO(owner): legal pages (Q09)
+            'socials' => [], // TODO(owner): social links (Q15)
+        ]);
+
+        $portal = $this->entity('ILMAAN', 'ilmaan', EntityStatus::Active, 0, true, [
+            'theme' => ['primary' => '#14306b', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'surface-alt' => '#eef2f8'],
+            'seo' => ['title' => 'ILMAAN — Groupe'],
+            'header' => ['logo_text' => 'ILMAAN', 'menu' => [
+                ['label' => 'Creative', 'url' => '/creative'],
+                ['label' => 'Academy', 'url' => '/academy'],
+                ['label' => 'Sawa', 'url' => '/sawa'],
+            ]],
+            'hero' => [
+                'background' => 'aurora',
+                'title' => 'ILMAAN : la connaissance au service de la recherche, de l’innovation et des solutions.',
+                'mobile_title' => 'La connaissance au service des solutions.',
+                'text' => 'Un groupe, trois entités : le branding avec Creative, la formation avec Academy et bientôt l’événementiel avec Sawa.',
+                'cta' => ['label' => 'Découvrir nos entités', 'url' => '#entities-title'],
+            ],
+            'sections' => [
+                'entities_title' => 'Nos entités',
+                'ai' => ['title' => 'ILMAAN et l’IA', 'text' => 'Nous utilisons l’IA là où elle fait gagner du temps, toujours sous le contrôle de nos équipes.'],
+            ],
+            'footer' => ['about' => 'ILMAAN réunit des activités de création, de formation et d’événementiel en Côte d’Ivoire.'],
+        ]);
+
+        $this->entity('ILMAAN Creative', 'creative', EntityStatus::Active, 1, false, [
+            // Colours read from the owner's visuals, to confirm (Q08, Q17).
+            'theme' => ['primary' => '#0a4dad', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'surface-alt' => '#eaf1fb'],
+            'seo' => ['title' => 'ILMAAN Creative — Branding et identité visuelle'],
+            'summary' => 'Agence de branding : logo, identité visuelle, design graphique et contenus.',
+            'header' => [
+                'logo_text' => 'ILMAAN Creative',
+                'menu' => [
+                    ['label' => 'Packs', 'url' => '/creative#packs'],
+                    ['label' => 'Services', 'url' => '/creative#services'],
+                    ['label' => 'Portfolio', 'url' => '/creative#portfolio'],
+                    ['label' => 'Contact', 'url' => '/creative#contact'],
+                ],
+                'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative#brief'],
+                'badge' => ['text' => 'Session Academy ouverte', 'url' => '/academy', 'starts_at' => null, 'ends_at' => null],
+            ],
+            'hero' => [
+                'background' => 'aurora',
+                'title' => 'Branding et identité visuelle',
+                'text' => 'Du logo au système de marque complet : quatre packs, de Starter à Signature, pour donner à votre marque une image claire et cohérente.',
+                'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative#brief'],
+            ],
+            'sections' => ['ai' => ['title' => 'ILMAAN et l’IA', 'text' => 'Nous utilisons l’IA pour explorer plus d’idées et gagner du temps. Chaque création est pensée, choisie et validée par nos designers.']],
+            'contacts' => ['email' => 'contact.ilmaancreative@gmail.com', 'phones' => ['+225 01 73 34 63 78', '+225 01 42 51 23 47'], 'whatsapp' => null], // whatsapp: Q19
+            'footer' => [
+                'about' => 'Direction artistique, identité visuelle, design graphique, communication digitale et événementielle, motion design et web design.',
+                'columns' => [['title' => 'Creative', 'links' => [
+                    ['label' => 'Nos packs', 'url' => '/creative#packs'],
+                    ['label' => 'Nos services', 'url' => '/creative#services'],
+                    ['label' => 'Portfolio', 'url' => '/creative#portfolio'],
+                ]]],
+            ],
+        ]);
+
+        $this->entity('ILMAAN Academy', 'academy', EntityStatus::Active, 2, false, [ // name and slug: Q14
+            'theme' => ['primary' => '#0f5a4a', 'primary-contrast' => '#ffffff', 'accent' => '#f2b600', 'accent-contrast' => '#14181f', 'surface-alt' => '#ebf5f2'], // demo values, Q17
+            'seo' => ['title' => 'ILMAAN Academy — Formations'],
+            'summary' => 'Formations pratiques, dont l’intelligence artificielle, et produits numériques.',
+            'header' => [
+                'logo_text' => 'ILMAAN Academy',
+                'menu' => [['label' => 'Formations', 'url' => '/academy#formations'], ['label' => 'Sessions', 'url' => '/academy#sessions']],
+                'cta' => ['label' => 'Voir les formations', 'url' => '/academy#formations'],
+            ],
+            'hero' => [
+                'title' => 'Des formations pratiques pour avancer',
+                'text' => 'Apprenez à utiliser l’intelligence artificielle et les bons outils dans votre activité.',
+                'cta' => ['label' => 'Voir les formations', 'url' => '/academy#formations'],
+            ],
+            'sections' => ['ai' => ['title' => 'ILMAAN et l’IA', 'text' => 'Des formations pratiques pour comprendre et utiliser l’intelligence artificielle dans votre activité.']],
+        ]);
+
+        $this->entity('ILMAAN Sawa', 'sawa', EntityStatus::ComingSoon, 3, false, [
+            'theme' => ['primary' => '#6b2d14', 'primary-contrast' => '#ffffff', 'accent' => '#e0a100', 'accent-contrast' => '#14181f', 'surface-alt' => '#f7efe9'], // demo values, Q17
+            'seo' => ['title' => 'ILMAAN Sawa — Bientôt'],
+            'summary' => 'Complexe d’événements : espaces, hébergement et réservations.',
+            'header' => ['logo_text' => 'ILMAAN Sawa'],
+            'hero' => [
+                'title' => 'ILMAAN Sawa arrive bientôt',
+                'text' => 'Un complexe pour vos événements : espaces, hébergement et réservations.',
+            ],
+            'waitlist' => [
+                'title' => 'Soyez prévenu de l’ouverture',
+                'text' => 'Laissez votre email : nous vous écrirons dès l’ouverture des réservations.',
+                'cta' => 'M’inscrire à la liste d’attente',
+                'success' => 'Merci, votre inscription est enregistrée.',
+            ],
+        ]);
+
+        unset($portal);
+    }
+
+    /** @param  array<string, mixed>  $groups */
+    private function global(array $groups): void
+    {
+        foreach ($groups as $key => $value) {
+            AppSetting::query()->updateOrCreate(['entity_id' => null, 'key' => $key], ['group' => 'global', 'value' => $value]);
+        }
+    }
+
+    /** @param  array<string, mixed>  $groups */
+    private function entity(string $name, string $slug, EntityStatus $status, int $order, bool $portal, array $groups): Entity
+    {
+        $entity = Entity::query()->updateOrCreate(['slug' => $slug], [
+            'name' => $name, 'status' => $status, 'sort_order' => $order, 'is_portal' => $portal,
+        ]);
+
+        foreach ($groups as $key => $value) {
+            AppSetting::query()->updateOrCreate(['entity_id' => $entity->id, 'key' => $key], ['group' => $key, 'value' => $value]);
+        }
+
+        return $entity;
+    }
+}

@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+
+/* Design tokens: values come from app_settings (theme.*) per entity, injected on :root. Defaults below. */
+:root {
+    --ilm-primary: #1f3a5f;
+    --ilm-primary-contrast: #ffffff;
+    --ilm-accent: #c77700;
+    --ilm-accent-contrast: #111111;
+    --ilm-surface: #ffffff;
+    --ilm-surface-alt: #f2f4f7;
+    --ilm-ink: #14181f;
+    --ilm-muted: #4a5465;
+    --ilm-radius: 0.75rem;
+    --ilm-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
+    --ilm-font-display: var(--ilm-font-sans);
+    --ilm-font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', 'Arabic Typesetting', 'Traditional Arabic', serif;
+}
+
+@theme inline {
+    --color-primary: var(--ilm-primary);
+    --color-primary-contrast: var(--ilm-primary-contrast);
+    --color-accent: var(--ilm-accent);
+    --color-accent-contrast: var(--ilm-accent-contrast);
+    --color-surface: var(--ilm-surface);
+    --color-surface-alt: var(--ilm-surface-alt);
+    --color-ink: var(--ilm-ink);
+    --color-muted: var(--ilm-muted);
+    --font-sans: var(--ilm-font-sans);
+    --font-display: var(--ilm-font-display);
+    --font-arabic: var(--ilm-font-arabic);
+    --radius-brand: var(--ilm-radius);
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    body { font-family: var(--ilm-font-sans); }
+    h1, h2, h3 { text-wrap: balance; font-family: var(--ilm-font-display); }
+    :focus-visible { outline: 3px solid var(--ilm-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+}
+
+@layer components {
+    .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+    .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:text-ink; }
+    .tap { @apply inline-flex min-h-12 items-center; }
+    .site-header { @apply sticky top-0 z-40 border-b border-black/10 bg-surface/95 backdrop-blur; }
+    .nav-link { @apply rounded-md px-3 font-medium text-ink hover:bg-surface-alt; }
+    .menu-panel { @apply absolute right-0 mt-2 w-64 rounded-[var(--ilm-radius)] border border-black/10 bg-surface p-2 shadow-lg; }
+    .menu-link { @apply w-full rounded-md px-3 hover:bg-surface-alt; }
+    .menu-link[aria-current='page'] { @apply font-bold text-primary; }
+    .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[var(--ilm-radius)] px-4 font-semibold transition-colors duration-200; }
+    .btn-lg { @apply px-6 text-lg; }
+    .btn-primary { @apply bg-primary text-primary-contrast hover:opacity-90; }
+    .btn-accent { @apply bg-accent text-accent-contrast hover:opacity-90; }
+    .btn-ghost { @apply text-ink hover:bg-surface-alt; }
+    .btn-ghost-inverse { @apply border border-white/30 text-primary-contrast hover:bg-white/10; }
+    .badge { @apply inline-flex items-center rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-contrast; }
+    .hero { @apply relative isolate overflow-hidden bg-primary text-primary-contrast; }
+    /* "Aurora" hero: blurred blue gradient, thin grid and two rings, pure CSS (no image, no CLS). */
+    .hero--aurora {
+        background-color: #0f2a5c;
+        background-image:
+            radial-gradient(ellipse 55% 45% at 8% 12%, rgb(120 170 240 / 0.55), transparent 70%),
+            radial-gradient(ellipse 60% 55% at 45% 55%, rgb(40 100 215 / 0.85), transparent 72%),
+            radial-gradient(ellipse 45% 40% at 95% 95%, rgb(110 175 235 / 0.6), transparent 70%),
+            radial-gradient(ellipse 50% 60% at 100% 10%, rgb(150 170 200 / 0.45), transparent 70%),
+            linear-gradient(160deg, #1a3f8a 0%, #0f2a5c 70%);
+    }
+    .hero--aurora::before {
+        content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background-image:
+            linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(255 255 255 / 0.14) 1px, transparent 1px);
+        background-size: 33.333% 100%, 100% 25%;
+    }
+    .hero--aurora::after {
+        content: ''; position: absolute; z-index: -1; pointer-events: none;
+        right: -12%; top: 50%; width: min(90vw, 640px); aspect-ratio: 1 / 1.5; translate: 0 -50%;
+        background:
+            radial-gradient(circle at 50% 33%, transparent calc(33% - 1px), rgb(255 255 255 / 0.22) 33%, transparent calc(33% + 1px)),
+            radial-gradient(circle at 50% 66%, transparent calc(33% - 1px), rgb(255 255 255 / 0.22) 33%, transparent calc(33% + 1px));
+    }
+    .hero-title { @apply max-w-3xl text-4xl leading-tight font-extrabold sm:text-5xl; }
+    .section-title { @apply text-2xl font-bold sm:text-3xl; }
+    .entity-card { @apply relative rounded-[var(--ilm-radius)] border border-black/10 border-t-4 bg-surface p-5; border-top-color: var(--card-accent); }
+    .stretched::after { content: ''; position: absolute; inset: 0; }
+    .site-footer { @apply bg-primary text-primary-contrast; }
+    .footer-link { @apply underline-offset-4 hover:underline; }
+    .field { @apply min-h-12 w-full rounded-[var(--ilm-radius)] border border-black/25 bg-surface px-4 text-base text-ink; }
+    .field[aria-invalid='true'] { @apply border-red-700; }
+    .field-error { @apply text-sm font-medium text-red-800; }
+    .notice { @apply rounded-[var(--ilm-radius)] bg-surface-alt p-4 font-medium; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .card { @apply rounded-[var(--ilm-radius)] border border-black/10 bg-surface p-5; }
+    .bottom-nav { @apply fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-surface pb-[env(safe-area-inset-bottom)]; }
+    .bottom-nav a { @apply flex min-h-14 flex-1 flex-col items-center justify-center text-xs font-medium text-muted; }
+    .bottom-nav a[aria-current='page'] { @apply text-primary; }
+}

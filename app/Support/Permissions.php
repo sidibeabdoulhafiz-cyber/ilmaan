@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Permission matrix: action x resource (CDC 3.1). New resources are added here as modules arrive.
+ */
+final class Permissions
+{
+    /** @var array<int, string> */
+    public const ACTIONS = ['view', 'create', 'update', 'delete', 'publish', 'export'];
+
+    /** @var array<string, string> */
+    public const RESOURCES = [
+        'entities' => 'Entités',
+        'settings' => 'Réglages et contenus',
+        'waitlist' => 'Listes d’attente',
+        'users' => 'Utilisateurs',
+        'roles' => 'Rôles',
+    ];
+
+    /** @var array<string, string> */
+    public const ACTION_LABELS = [
+        'view' => 'Voir', 'create' => 'Créer', 'update' => 'Modifier',
+        'delete' => 'Supprimer', 'publish' => 'Publier', 'export' => 'Exporter',
+    ];
+
+    /** Sensitive resources reserved to the administrator by default. */
+    public const SENSITIVE = ['users', 'roles'];
+
+    /** @return array<int, string> */
+    public static function all(): array
+    {
+        return self::for(array_keys(self::RESOURCES), self::ACTIONS);
+    }
+
+    /**
+     * @param  array<int, string>  $resources
+     * @param  array<int, string>  $actions
+     * @return array<int, string>
+     */
+    public static function for(array $resources, array $actions): array
+    {
+        $names = [];
+        foreach ($resources as $resource) {
+            foreach ($actions as $action) {
+                $names[] = $resource.'.'.$action;
+            }
+        }
+
+        return $names;
+    }
+}
