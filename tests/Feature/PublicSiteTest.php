@@ -1,0 +1,95 @@
+<?php
+
+use App\Enums\EntityStatus;
+use App\Models\AppSetting;
+use App\Models\Entity;
+use App\Models\WaitlistSignup;
+use Database\Seeders\EntitySeeder;
+
+beforeEach(fn () => $this->seed(EntitySeeder::class));
+
+it('renders the group portal with the signature, without the arabic name', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('la connaissance au service de la recherche', false)
+        ->assertDontSee('lang="ar"', false)
+        ->assertSee('ILMAAN Creative')
+        ->assertSee('ILMAAN Academy');
+});
+
+it('renders each entity on its own path with its own header, hero and footer', function (string $path, string $cta) {
+    $this->get($path)
+        ->assertOk()
+        ->assertSee($cta)
+        ->assertSee('Une entité du groupe ILMAAN')
+        ->assertSee('Nos entités');
+})->with([
+    ['/creative', 'Démarrer mon brief'],
+    ['/academy', 'Voir les formations'],
+]);
+
+it('injects the entity theme as design tokens', function () {
+    $this->get('/creative')->assertSee('--ilm-primary:#0a4dad', false);
+    $this->get('/academy')->assertSee('--ilm-primary:#0f5a4a', false);
+});
+
+it('drops unsafe theme values', function () {
+    $creative = Entity::where('slug', 'creative')->firstOrFail();
+    AppSetting::updateOrCreate(['entity_id' => $creative->id, 'key' => 'theme'], [
+        'group' => 'theme', 'value' => ['primary' => 'red;}body{display:none', 'accent' => '#123456'],
+    ]);
+
+    $this->get('/creative')
+        ->assertDontSee('display:none', false)
+        ->assertSee('--ilm-accent:#123456', false);
+});
+
+it('shows a waitlist page for a coming soon entity and stores signups', function () {
+    $this->get('/sawa')->assertOk()->assertSee('Soyez prévenu de l’ouverture');
+
+    $this->post('/sawa/liste-attente', ['email' => 'Awa@Example.ci'])->assertRedirect();
+    $this->post('/sawa/liste-attente', ['email' => 'awa@example.ci'])->assertRedirect();
+
+    expect(WaitlistSignup::count())->toBe(1)
+        ->and(WaitlistSignup::first()->email)->toBe('awa@example.ci');
+});
+
+it('ignores waitlist bots caught by the honeypot', function () {
+    $this->post('/sawa/liste-attente', ['email' => 'bot@spam.test', 'website' => 'http://spam'])->assertRedirect();
+
+    expect(WaitlistSignup::count())->toBe(0);
+});
+
+it('refuses the waitlist on an active entity', function () {
+    $this->post('/creative/liste-attente', ['email' => 'a@b.ci'])->assertNotFound();
+});
+
+it('hides hidden and unknown entities', function () {
+    Entity::where('slug', 'academy')->update(['status' => EntityStatus::Hidden]);
+
+    $this->get('/academy')->assertNotFound()->assertSee('Page introuvable');
+    $this->get('/inconnu')->assertNotFound();
+    $this->get('/')->assertDontSee('ILMAAN Academy');
+});
+
+it('serves a new entity created in the database without code changes', function () {
+    $entity = Entity::factory()->create(['name' => 'ILMAAN Nova', 'slug' => 'nova']);
+    AppSetting::create(['entity_id' => $entity->id, 'group' => 'hero', 'key' => 'hero', 'value' => ['title' => 'Bienvenue chez Nova']]);
+
+    $this->get('/nova')->assertOk()->assertSee('Bienvenue chez Nova');
+});
+
+it('flushes the settings cache when a setting changes', function () {
+    $this->get('/creative')->assertSee('Branding et identité visuelle');
+
+    $creative = Entity::where('slug', 'creative')->firstOrFail();
+    AppSetting::where('entity_id', $creative->id)->where('key', 'hero')->firstOrFail()
+        ->update(['value' => ['title' => 'Nouveau titre']]);
+
+    $this->get('/creative')->assertSee('Nouveau titre');
+});
+
+it('applies the hero background style chosen in the settings', function () {
+    $this->get('/creative')->assertSee('hero--aurora', false);
+    $this->get('/academy')->assertDontSee('hero--aurora', false);
+});
