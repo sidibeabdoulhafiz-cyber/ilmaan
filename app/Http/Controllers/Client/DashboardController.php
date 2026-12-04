@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\BriefStatus;
 use App\Enums\InvoiceStatus;
 use App\Enums\QuoteStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Brief;
 use App\Models\Invoice;
 use App\Models\Quote;
 use App\Models\User;
@@ -27,6 +29,7 @@ class DashboardController extends Controller
             'settings' => new EntitySettings($portal),
             'nextInvoice' => Invoice::query()->whereBelongsTo($user, 'client')
                 ->where('status', InvoiceStatus::Unpaid->value)->oldest('id')->first(),
+            'draftBrief' => Brief::query()->where('user_id', $user->id)->where('status', BriefStatus::Draft->value)->with('template')->latest('updated_at')->first(),
             'nextQuote' => Quote::query()->whereBelongsTo($user, 'client')
                 ->where('status', QuoteStatus::Sent->value)->oldest('id')->first(),
         ]);

@@ -5,6 +5,9 @@
         @if ($nextInvoice)
             <p class="mt-2">Facture {{ $nextInvoice->number }} : {{ \App\Support\Money::fcfa($nextInvoice->amount) }} à régler.</p>
             <a href="{{ route('client.invoices.show', $nextInvoice) }}" class="btn btn-primary mt-3">Voir et payer</a>
+        @elseif ($draftBrief)
+            <p class="mt-2">Votre brief « {{ $draftBrief->template->name }} » est en cours.</p>
+            <a href="{{ route('client.briefs.show', $draftBrief) }}" class="btn btn-primary mt-3">Reprendre mon brief</a>
         @elseif ($nextQuote)
             <p class="mt-2">Devis {{ $nextQuote->number }} en attente de votre réponse.</p>
             <a href="{{ route('client.quotes.show', $nextQuote) }}" class="btn btn-primary mt-3">Voir le devis</a>

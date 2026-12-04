@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             EntitySeeder::class,
             CreativeCatalogSeeder::class,
             FormSeeder::class,
+            BriefTemplateSeeder::class,
             RolesAndPermissionsSeeder::class,
             DemoUserSeeder::class,
         ]);

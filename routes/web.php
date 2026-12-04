@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\FormFileController;
+use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\BillingController;
+use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\FakeCheckoutController;
@@ -23,6 +25,12 @@ Route::middleware('auth:web')->group(function () {
         Route::get('/espace/factures/{invoice}/recu', 'receipt')->name('client.invoices.receipt');
         Route::get('/espace/devis/{quote}', 'quote')->name('client.quotes.show');
         Route::post('/espace/devis/{quote}/accepter', 'accept')->middleware('throttle:10,1')->name('client.quotes.accept');
+    });
+    Route::controller(BriefController::class)->group(function () {
+        Route::get('/espace/briefs', 'index')->name('client.briefs');
+        Route::get('/espace/briefs/nouveau', 'start')->middleware('throttle:20,1')->name('client.briefs.start');
+        Route::get('/espace/briefs/{brief}', 'show')->name('client.briefs.show');
+        Route::get('/espace/briefs/{brief}/synthese', 'pdf')->name('client.briefs.pdf');
     });
     Route::get('/espace/paiements/{payment}/retour', PaymentReturnController::class)
         ->middleware('throttle:30,1')->name('client.payments.return');
@@ -57,6 +65,8 @@ Route::post('/{entitySlug}/formulaires/{formSlug}', [FormController::class, 'sto
     ->middleware('throttle:5,1')
     ->where(['entitySlug' => '[a-z0-9-]+', 'formSlug' => '[a-z0-9-]+'])
     ->name('forms.store');
+
+Route::get('/{entitySlug}/brief', BriefLandingController::class)->where('entitySlug', '[a-z0-9-]+')->name('brief.landing');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])
