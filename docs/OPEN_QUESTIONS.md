@@ -39,3 +39,12 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q24 | Signature | La signature institutionnelle de la section 1.1 est reprise telle quelle dans les seeders : à confirmer. | Phase 1 | ouvert |
 | Q25 | Polices | Polices définitives (latine et arabe pour « علمان »). Les seeders utilisent des polices système, sans chargement externe. | Phase 1 | ouvert |
 | Q26 | Révisions | Le visuel « Packs » indique 2, 3, 3 et 3 révisions (Premium et Signature « à valider ») ; le CDC 6.3 proposait 2, 3 et 5. Quelles valeurs retenir ? | Phase 1 | ouvert |
+
+## Points relevés pendant la phase 1
+
+| # | Sujet | Question | Bloque | Statut |
+|---|---|---|---|---|
+| Q27 | Paiement — webhooks | La spécification OpenAPI ne décrit pas le contenu de `data` des événements `transaction.*`. Le webhook sert donc seulement de signal : chaque paiement est revérifié par l'API avant d'être marqué payé. Merci de transmettre un exemple réel de `transaction.success` (environnement de test). | Mise en production du paiement | ouvert |
+| Q28 | Paiement — remboursements | Aucun point d'accès de remboursement dans la spécification OpenAPI. Les remboursements se font depuis le tableau de bord du prestataire, puis sont notés dans l'admin. À confirmer. | Phase 1 | ouvert |
+| Q29 | Facturation | Acompte par défaut : 50 % du devis (réglable par devis et dans les réglages `billing`). Durée de validité d'un devis : 14 jours. Pays de paiement : Côte d'Ivoire (`CI`), devise XOF. Valeurs à confirmer. | Phase 1 | ouvert |
+| Q30 | Paiement — accès | Clés de test (`sk_test_…`) et secret de signature du webhook à fournir comme variables d'environnement (`SASPAY_API_KEY`, `SASPAY_WEBHOOK_SECRET`). En attendant, la passerelle de test intégrée (`PAYMENT_GATEWAY=fake`) simule tout le parcours. | Paiement réel | ouvert |

@@ -33,13 +33,14 @@ class EntitySeeder extends Seeder
                 'nav' => [
                     ['label' => 'Accueil', 'url' => '/espace'],
                     ['label' => 'Projets', 'url' => '/espace#projets'],
-                    ['label' => 'Paiements', 'url' => '/espace#paiements'],
+                    ['label' => 'Paiements', 'url' => '/espace/factures'],
                     ['label' => 'Messages', 'url' => '/espace#messages'],
                     ['label' => 'Profil', 'url' => '/espace#profil'],
                 ],
                 'next_action_title' => 'Votre prochaine action',
                 'empty_text' => 'Aucune action en attente pour le moment. Vos projets et paiements apparaîtront ici.',
             ],
+            'billing' => ['deposit_percent' => 50, 'quote_validity_days' => 14], // CDC 12; editable (Q29)
             'footer' => ['legal' => []], // TODO(owner): legal pages (Q09)
             'socials' => [], // TODO(owner): social links (Q15)
         ]);

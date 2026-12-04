@@ -1,0 +1,42 @@
+@php use App\Support\Money; $payment = $invoice->payments->firstWhere('status', \App\Enums\PaymentStatus::Success); @endphp
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Reçu {{ $invoice->number }}</title>
+    <style>
+        body { font-family: "DejaVu Sans", sans-serif; font-size: 12px; color: #14181f; }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { padding: 6px 4px; border-bottom: 1px solid #ddd; text-align: left; }
+        .right { text-align: right; }
+        .muted { color: #555; }
+        .total td { font-weight: bold; border-top: 2px solid #14181f; }
+    </style>
+</head>
+<body>
+    <h1>{{ $invoice->entity->name }} — Reçu de paiement</h1>
+    <p class="muted">Facture {{ $invoice->number }} · {{ $invoice->kind->label() }} · payée le {{ $invoice->paid_at?->format('d/m/Y') }}</p>
+    <p>Client : {{ $invoice->client->name }}<br>{{ $invoice->client->email }}</p>
+
+    @if ($invoice->quote)
+        <table>
+            <thead><tr><th>Prestation (devis {{ $invoice->quote->number }})</th><th class="right">Qté</th><th class="right">Montant</th></tr></thead>
+            <tbody>
+                @foreach ($invoice->quote->lines as $line)
+                    <tr><td>{{ $line->label }}</td><td class="right">{{ $line->quantity }}</td><td class="right">{{ Money::fcfa($line->quantity * $line->unit_price) }}</td></tr>
+                @endforeach
+                <tr><td colspan="2">Total du devis</td><td class="right">{{ Money::fcfa($invoice->quote->total) }}</td></tr>
+            </tbody>
+        </table>
+    @endif
+
+    <table>
+        <tr class="total"><td>Montant réglé ({{ $invoice->kind->label() }})</td><td class="right">{{ Money::fcfa($invoice->amount) }}</td></tr>
+    </table>
+    @if ($payment)
+        <p class="muted">Référence de transaction : {{ $payment->provider_payment_id ?? $payment->idempotency_key }}</p>
+    @endif
+    {{-- TODO(owner): legal mentions on receipts (company id, address) — Q09 --}}
+</body>
+</html>

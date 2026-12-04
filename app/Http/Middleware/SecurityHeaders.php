@@ -49,8 +49,17 @@ class SecurityHeaders
             "connect-src 'self'".$dev,
             "frame-ancestors 'none'",
             "base-uri 'self'",
-            "form-action 'self'",
+            "form-action 'self'".$this->checkoutOrigins(),
             "object-src 'none'",
         ]);
+    }
+
+    /** The payment form redirects to the provider's hosted checkout: its origin must be allowed in form-action. */
+    private function checkoutOrigins(): string
+    {
+        $origins = config('payments.default') === 'saspay' ? (array) config('payments.saspay.checkout_origins') : [];
+
+        return collect($origins)->filter(fn (mixed $o): bool => is_string($o) && preg_match('#^https://[a-z0-9.-]+$#', $o) === 1)
+            ->map(fn (string $o): string => ' '.$o)->implode('');
     }
 }
