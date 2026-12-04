@@ -32,7 +32,7 @@ class EntitySeeder extends Seeder
             'client' => [
                 'nav' => [
                     ['label' => 'Accueil', 'url' => '/espace'],
-                    ['label' => 'Projets', 'url' => '/espace#projets'],
+                    ['label' => 'Briefs', 'url' => '/espace/briefs'],
                     ['label' => 'Paiements', 'url' => '/espace/factures'],
                     ['label' => 'Messages', 'url' => '/espace#messages'],
                     ['label' => 'Profil', 'url' => '/espace#profil'],

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Brief;
 use App\Models\Role;
 use App\Models\User;
 use App\Policies\RolePolicy;
@@ -24,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::before(function (User $user, string $ability, array $arguments) {
             $target = $arguments[0] ?? null;
             // Paying or accepting is reserved to the client who owns the document, even for the administrator.
-            if (in_array($ability, ['pay', 'accept'], true)) {
+            if (in_array($ability, ['pay', 'accept'], true) || ($target instanceof Brief && $ability === 'update')) {
                 return null;
             }
             if ($target instanceof Role && $target->isProtected() && in_array($ability, ['update', 'delete'], true)) {
