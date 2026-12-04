@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\FormFileController;
 use App\Http\Controllers\Client\BillingController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\FakeCheckoutController;
+use App\Http\Controllers\FormController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\WaitlistController;
@@ -26,6 +28,9 @@ Route::middleware('auth:web')->group(function () {
         ->middleware('throttle:30,1')->name('client.payments.return');
 });
 
+Route::get('/admin/demandes/{submission}/fichier/{field}', FormFileController::class)
+    ->middleware('auth:staff')->where('field', '[a-z0-9_]+')->name('admin.form-files');
+
 // Provider notifications (CSRF excluded in bootstrap/app.php; signature verified on the raw body).
 Route::post('/webhooks/paiement/{gateway}', PaymentWebhookController::class)
     ->middleware('throttle:120,1')
@@ -41,6 +46,17 @@ Route::post('/{entitySlug}/liste-attente', [WaitlistController::class, 'store'])
     ->middleware('throttle:5,1')
     ->where('entitySlug', '[a-z0-9-]+')
     ->name('waitlist.store');
+
+Route::get('/formulaires/{formSlug}', [FormController::class, 'showPortal'])->where('formSlug', '[a-z0-9-]+')->name('forms.portal.show');
+Route::post('/formulaires/{formSlug}', [FormController::class, 'storePortal'])->middleware('throttle:5,1')
+    ->where('formSlug', '[a-z0-9-]+')->name('forms.portal.store');
+Route::get('/{entitySlug}/formulaires/{formSlug}', [FormController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'formSlug' => '[a-z0-9-]+'])
+    ->name('forms.show');
+Route::post('/{entitySlug}/formulaires/{formSlug}', [FormController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->where(['entitySlug' => '[a-z0-9-]+', 'formSlug' => '[a-z0-9-]+'])
+    ->name('forms.store');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])

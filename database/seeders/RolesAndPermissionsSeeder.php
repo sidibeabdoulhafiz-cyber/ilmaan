@@ -38,6 +38,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permissions::for(['waitlist'], ['view', 'export']),
                 Permissions::for(['packs'], ['view', 'create', 'update', 'publish']),
                 Permissions::for(['quotes', 'invoices'], ['view']),
+                Permissions::for(['forms'], ['view', 'create', 'update', 'export']),
+                Permissions::for(['briefs'], ['view', 'update', 'export']),
             ));
             $manager->entities()->sync(Entity::query()->where('slug', $slug)->pluck('id'));
         }

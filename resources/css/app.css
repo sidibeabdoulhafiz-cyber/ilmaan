@@ -95,6 +95,7 @@
     .field { @apply min-h-12 w-full rounded-[var(--ilm-radius)] border border-black/25 bg-surface px-4 text-base text-ink; }
     .field[aria-invalid='true'] { @apply border-red-700; }
     .field-error { @apply text-sm font-medium text-red-800; }
+    .choice-card { @apply flex min-h-16 cursor-pointer items-center gap-3 rounded-[var(--ilm-radius)] border-2 border-black/15 bg-surface p-3 font-medium has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent; }
     .notice { @apply rounded-[var(--ilm-radius)] bg-surface-alt p-4 font-medium; }
     .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     .section-label { @apply flex items-center gap-2 font-medium text-ink before:h-0.5 before:w-4 before:bg-accent before:content-['']; }

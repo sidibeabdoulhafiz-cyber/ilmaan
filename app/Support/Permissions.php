@@ -16,6 +16,8 @@ final class Permissions
         'settings' => 'Réglages et contenus',
         'waitlist' => 'Listes d’attente',
         'packs' => 'Packs',
+        'forms' => 'Formulaires et demandes',
+        'briefs' => 'Briefs',
         'quotes' => 'Devis',
         'invoices' => 'Factures',
         'payments' => 'Paiements et frais',
