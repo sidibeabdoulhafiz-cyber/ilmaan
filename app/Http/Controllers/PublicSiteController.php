@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\EntityStatus;
 use App\Models\Entity;
+use App\Models\Pack;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use Illuminate\Http\Request;
@@ -32,6 +33,21 @@ class PublicSiteController extends Controller
             'settings' => new EntitySettings($entity),
             'entities' => Entity::query()->publiclyListed()->get(),
             'portal' => $this->current->portal(),
+            'packs' => Pack::query()->published()->where('entity_id', $entity->id)->get(),
+        ]);
+    }
+
+    public function pack(Request $request, string $entitySlug, string $packSlug): View
+    {
+        $entity = $this->current->fromRequest($request, $entitySlug);
+        $pack = Pack::query()->published()->where('entity_id', $entity->id)->where('slug', $packSlug)->with('options')->firstOrFail();
+
+        return view('public.pack', [
+            'entity' => $entity,
+            'settings' => new EntitySettings($entity),
+            'entities' => Entity::query()->publiclyListed()->get(),
+            'portal' => $this->current->portal(),
+            'pack' => $pack,
         ]);
     }
 }

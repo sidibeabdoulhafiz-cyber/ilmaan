@@ -23,6 +23,14 @@
         </section>
     @endif
 
+    @if (isset($packs) && $packs->isNotEmpty())
+        @include('sections.packs')
+    @endif
+
+    @if ($settings->get('services'))
+        @include('sections.services')
+    @endif
+
     @if ($ai = $settings->get('sections.ai'))
         <section class="bg-surface-alt" aria-labelledby="ai-title">
             <div class="container-page py-12">

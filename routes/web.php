@@ -17,6 +17,10 @@ Route::post('/{entitySlug}/liste-attente', [WaitlistController::class, 'store'])
     ->where('entitySlug', '[a-z0-9-]+')
     ->name('waitlist.store');
 
+Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])
+    ->name('entity.pack');
+
 Route::get('/{entitySlug}', [PublicSiteController::class, 'entity'])
     ->where('entitySlug', '[a-z0-9-]+')
     ->name('entity.home');
