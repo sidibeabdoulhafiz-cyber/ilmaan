@@ -15,6 +15,10 @@ final class Permissions
         'entities' => 'Entités',
         'settings' => 'Réglages et contenus',
         'waitlist' => 'Listes d’attente',
+        'packs' => 'Packs',
+        'quotes' => 'Devis',
+        'invoices' => 'Factures',
+        'payments' => 'Paiements et frais',
         'users' => 'Utilisateurs',
         'roles' => 'Rôles',
     ];
@@ -26,7 +30,7 @@ final class Permissions
     ];
 
     /** Sensitive resources reserved to the administrator by default. */
-    public const SENSITIVE = ['users', 'roles'];
+    public const SENSITIVE = ['users', 'roles', 'payments'];
 
     /** @return array<int, string> */
     public static function all(): array
