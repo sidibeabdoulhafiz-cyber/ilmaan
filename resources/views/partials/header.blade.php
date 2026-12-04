@@ -4,53 +4,112 @@
         && (empty($badge['starts_at']) || now()->gte($badge['starts_at']))
         && (empty($badge['ends_at']) || now()->lte($badge['ends_at']));
     $cta = $settings->get('header.cta');
+    $menu = $settings->list('header.menu');
+    $logoText = $settings->get('header.logo_text', $entity->name);
+    $accountUrl = auth('web')->check() ? route('client.dashboard') : route('login');
+    $accountLabel = $settings->get('labels.account', 'Espace client');
+    $groupLabel = $settings->get('labels.group_switcher', 'Groupe ILMAAN');
 @endphp
+@if ($badgeVisible)
+    <div class="topbar">
+        <div class="container-page flex min-h-10 items-center justify-center gap-3 text-center sm:justify-between">
+            <a href="{{ $badge['url'] ?? '#' }}" class="group inline-flex items-center gap-2 py-2 font-medium">
+                <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                {{ $badge['text'] }}
+                <x-ui.icon name="arrow" class="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+            <span class="hidden text-white/50 sm:inline">{{ $groupLabel }}</span>
+        </div>
+    </div>
+@endif
 <header class="site-header">
-    <div class="container-page flex min-h-16 items-center gap-3">
-        <a href="{{ url($entity->publicPath()) }}" class="tap flex items-center gap-2 font-display text-lg font-bold text-primary" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
+    <div class="container-page flex min-h-[4.25rem] items-center gap-6">
+        <a href="{{ url($entity->publicPath()) }}" class="flex shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
             @if ($logo = $settings->get('header.logo'))
-                <img src="{{ $logo }}" alt="" width="40" height="40" class="h-10 w-auto">
+                <img src="{{ $logo }}" alt="" width="36" height="36" class="h-9 w-auto">
+            @else
+                <span class="brand-mark" aria-hidden="true">ilm</span>
             @endif
-            <span>{{ $settings->get('header.logo_text', $entity->name) }}</span>
+            <span class="leading-none">
+                <span class="block text-[0.95rem] font-bold tracking-tight">{{ \Illuminate\Support\Str::before($logoText, ' ') ?: $logoText }}</span>
+                @if (str_contains($logoText, ' '))
+                    <span class="block text-xs font-medium text-muted">{{ \Illuminate\Support\Str::after($logoText, ' ') }}</span>
+                @endif
+            </span>
         </a>
 
-        @if ($badgeVisible)
-            <a href="{{ $badge['url'] ?? '#' }}" class="badge hidden sm:inline-flex">{{ $badge['text'] }}</a>
+        @if ($menu)
+            <nav class="hidden lg:block" aria-label="{{ $settings->get('labels.main_menu', 'Menu principal') }}">
+                <ul class="flex items-center">
+                    @foreach ($menu as $item)
+                        <li><a href="{{ $item['url'] ?? '#' }}" class="nav-link" @if (request()->is(ltrim($item['url'] ?? '', '/'))) aria-current="page" @endif>{{ $item['label'] ?? '' }}</a></li>
+                    @endforeach
+                </ul>
+            </nav>
         @endif
 
-        <nav class="ml-auto hidden md:block" aria-label="{{ $settings->get('labels.main_menu', 'Menu principal') }}">
-            <ul class="flex items-center gap-1">
-                @foreach ($settings->list('header.menu') as $item)
-                    <li><a href="{{ $item['url'] ?? '#' }}" class="tap nav-link">{{ $item['label'] ?? '' }}</a></li>
-                @endforeach
-            </ul>
-        </nav>
-
-        <div class="ml-auto flex items-center gap-2 md:ml-2">
-            @if (is_array($cta) && filled($cta['label'] ?? null))
-                <a href="{{ $cta['url'] ?? '#' }}" class="btn btn-primary hidden sm:inline-flex">{{ $cta['label'] }}</a>
-            @endif
-            <a href="{{ auth('web')->check() ? route('client.dashboard') : route('login') }}" class="btn btn-ghost">{{ $settings->get('labels.account', 'Espace client') }}</a>
-
-            <details class="relative">
-                <summary class="btn btn-ghost list-none" aria-label="{{ $settings->get('labels.group_switcher', 'Groupe ILMAAN') }}">
-                    <span class="hidden sm:inline">{{ $settings->get('labels.group_switcher', 'Groupe ILMAAN') }}</span>
-                    <svg aria-hidden="true" class="size-5" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5h14v2H3zm0 4h14v2H3zm0 4h14v2H3z"/></svg>
-                </summary>
+        <div class="ml-auto flex items-center gap-1 sm:gap-2">
+            <details class="relative hidden lg:block" data-menu>
+                <summary class="nav-link cursor-pointer list-none gap-1.5">{{ $groupLabel }}<svg aria-hidden="true" viewBox="0 0 20 20" class="size-4" fill="currentColor"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z"/></svg></summary>
                 <div class="menu-panel">
-                    <ul class="grid gap-1">
-                        @foreach ($settings->list('header.menu') as $item)
-                            <li class="md:hidden"><a href="{{ $item['url'] ?? '#' }}" class="tap menu-link">{{ $item['label'] ?? '' }}</a></li>
-                        @endforeach
+                    <p class="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
+                    <ul class="grid">
                         @foreach ($entities as $other)
-                            <li><a href="{{ url($other->publicPath()) }}" class="tap menu-link" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
+                            <li><a href="{{ url($other->publicPath()) }}" class="menu-link" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
                         @endforeach
                     </ul>
                 </div>
             </details>
+            <a href="{{ $accountUrl }}" class="nav-link hidden sm:inline-flex">{{ $accountLabel }}</a>
+            @if (is_array($cta) && filled($cta['label'] ?? null))
+                <a href="{{ $cta['url'] ?? '#' }}" class="btn btn-primary btn-sm hidden sm:inline-flex">{{ $cta['label'] }}<x-ui.icon name="arrow" class="nudge" /></a>
+            @endif
+            <button type="button" class="btn btn-ghost btn-sm -mr-2 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" data-open-menu>
+                <span class="sr-only">Ouvrir le menu</span><x-ui.icon name="menu" class="size-6" />
+            </button>
         </div>
     </div>
-    @if ($badgeVisible)
-        <div class="container-page pb-2 sm:hidden"><a href="{{ $badge['url'] ?? '#' }}" class="badge">{{ $badge['text'] }}</a></div>
-    @endif
 </header>
+
+{{-- Mobile: full-screen sheet with large targets, not a shrunken desktop menu. --}}
+<div id="mobile-menu" class="mobile-sheet" hidden role="dialog" aria-modal="true" aria-label="{{ $settings->get('labels.main_menu', 'Menu principal') }}">
+    <div class="container-page flex min-h-[4.25rem] items-center justify-between">
+        <span class="font-bold">{{ $logoText }}</span>
+        <button type="button" class="btn btn-ghost btn-sm -mr-2" data-close-menu><span class="sr-only">Fermer le menu</span><x-ui.icon name="close" class="size-6" /></button>
+    </div>
+    <nav class="container-page flex-1 overflow-y-auto pt-4 pb-8">
+        <ul>
+            @foreach ($menu as $item)
+                <li><a href="{{ $item['url'] ?? '#' }}" class="sheet-link" data-close-menu>{{ $item['label'] ?? '' }}<x-ui.icon name="arrow" class="size-5 text-muted" /></a></li>
+            @endforeach
+            <li><a href="{{ $accountUrl }}" class="sheet-link">{{ $accountLabel }}<x-ui.icon name="arrow" class="size-5 text-muted" /></a></li>
+        </ul>
+        <p class="mt-8 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
+        <ul class="mt-2 grid gap-1">
+            @foreach ($entities as $other)
+                <li><a href="{{ url($other->publicPath()) }}" class="menu-link px-0 text-base" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
+            @endforeach
+        </ul>
+    </nav>
+    @if (is_array($cta) && filled($cta['label'] ?? null))
+        <div class="container-page border-t border-line py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <a href="{{ $cta['url'] ?? '#' }}" class="btn btn-primary btn-lg w-full">{{ $cta['label'] }}<x-ui.icon name="arrow" class="nudge" /></a>
+        </div>
+    @endif
+</div>
+<script>
+    (() => {
+        const sheet = document.getElementById('mobile-menu');
+        const opener = document.querySelector('[data-open-menu]');
+        const setOpen = (open) => {
+            sheet.hidden = !open; opener.setAttribute('aria-expanded', String(open));
+            document.documentElement.style.overflow = open ? 'hidden' : '';
+            (open ? sheet.querySelector('[data-close-menu]') : opener).focus();
+        };
+        opener.addEventListener('click', () => setOpen(true));
+        sheet.querySelectorAll('[data-close-menu]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+        addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
+        // Close the desktop group menu on outside click.
+        addEventListener('click', (e) => document.querySelectorAll('details[data-menu][open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
+    })();
+</script>

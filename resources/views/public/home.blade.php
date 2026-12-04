@@ -1,25 +1,43 @@
+@php
+    // Hero facts, only from real data (never invented figures).
+    $stats = [];
+    if (isset($packs) && $packs->isNotEmpty()) {
+        $stats[(string) ($settings->get('packs_section.label') ?: 'Packs')] = $packs->count().' niveaux, de '.$packs->first()->name.' à '.$packs->last()->name;
+        $delays = $packs->pluck('delivery_label')->filter();
+        if ($delays->count() > 1) {
+            $stats[(string) ($settings->get('packs_section.delivery') ?: 'Délai')] = $delays->first().' → '.$delays->last();
+        }
+    }
+    if ($services = (array) $settings->get('services.items', [])) {
+        $stats[(string) ($settings->get('services.label') ?: 'Services')] = count($services).' expertises';
+    }
+@endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal">
-    @include('partials.hero')
+    @include('partials.hero', ['stats' => $stats])
 
     @if ($entity->is_portal)
-        <section class="container-page py-12" aria-labelledby="entities-title">
-            <h2 id="entities-title" class="section-title">{{ $settings->get('sections.entities_title', 'Nos entités') }}</h2>
-            <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($entities->where('is_portal', false) as $card)
+        <section class="section container-page" aria-labelledby="entities-title">
+            @include('sections.heading', ['id' => 'entities-title', 'label' => $settings->get('labels.our_entities', 'Nos entités'), 'title' => $settings->get('sections.entities_title', 'Nos entités'), 'accent' => $settings->get('sections.entities_accent'), 'lead' => $settings->get('sections.entities_lead')])
+            <ol class="mt-14 border-b border-line">
+                @foreach ($entities->where('is_portal', false)->values() as $i => $card)
                     @php $cardSettings = new \App\Support\EntitySettings($card); @endphp
-                    <li class="entity-card" style="--card-accent: {{ $cardSettings->themeTokens()['--ilm-primary'] ?? 'currentColor' }}">
-                        <h3 class="text-xl font-bold">
-                            <a href="{{ url($card->publicPath()) }}" class="tap stretched">{{ $card->name }}</a>
-                        </h3>
-                        @if ($summary = $cardSettings->get('summary'))
-                            <p class="mt-2 text-muted">{{ $summary }}</p>
-                        @endif
-                        @if ($card->status === \App\Enums\EntityStatus::ComingSoon)
-                            <p class="badge mt-3">{{ $settings->get('labels.coming_soon', 'Bientôt') }}</p>
-                        @endif
+                    <li class="index-row reveal group sm:px-3">
+                        <span class="index text-sm">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <div>
+                            <h3 class="flex flex-wrap items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                                <a href="{{ url($card->publicPath()) }}" class="stretched">{{ $card->name }}</a>
+                                @if ($card->status === \App\Enums\EntityStatus::ComingSoon)
+                                    <span class="badge badge-dot">{{ $settings->get('labels.coming_soon', 'Bientôt') }}</span>
+                                @endif
+                            </h3>
+                            @if ($summary = $cardSettings->get('summary'))
+                                <p class="mt-2 max-w-2xl text-muted">{{ $summary }}</p>
+                            @endif
+                        </div>
+                        <span class="hidden size-12 place-items-center rounded-full border border-line transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-white sm:grid" aria-hidden="true"><x-ui.icon name="arrow-up-right" class="size-5" /></span>
                     </li>
                 @endforeach
-            </ul>
+            </ol>
         </section>
     @endif
 
@@ -32,11 +50,13 @@
     @endif
 
     @if ($ai = $settings->get('sections.ai'))
-        <section class="bg-surface-alt" aria-labelledby="ai-title">
-            <div class="container-page py-12">
-                <h2 id="ai-title" class="section-title">{{ $ai['title'] ?? '' }}</h2>
-                <p class="mt-3 max-w-2xl text-lg">{{ $ai['text'] ?? '' }}</p>
+        <section class="section container-page" aria-labelledby="ai-title">
+            <div class="grid gap-8 border-t border-ink pt-10 lg:grid-cols-12">
+                <h2 id="ai-title" class="section-title lg:col-span-5">{{ $ai['title'] ?? '' }}</h2>
+                <p class="text-xl leading-relaxed text-ink-soft lg:col-span-6 lg:col-start-7 sm:text-2xl sm:leading-snug">{{ $ai['text'] ?? '' }}</p>
             </div>
         </section>
     @endif
+
+    @include('sections.contact')
 </x-layouts.public>

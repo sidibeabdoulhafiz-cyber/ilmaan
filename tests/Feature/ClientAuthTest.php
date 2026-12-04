@@ -55,8 +55,8 @@ it('protects the client space and shows the bottom navigation', function () {
     $client = User::where('email', 'client@ilmaan.test')->firstOrFail();
     $this->actingAs($client, 'web')->get('/espace')
         ->assertOk()
-        ->assertSee('Bonjour Client démo')
-        ->assertSeeInOrder(['Accueil', 'Briefs', 'Paiements', 'Messages', 'Profil']);
+        ->assertSee('Bonjour Client')
+        ->assertSeeInOrder(['Accueil', 'Briefs', 'Paiements']);
 });
 
 it('regenerates the session on login', function () {

@@ -14,30 +14,39 @@
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal" :title="$pack->name.' — '.$entity->name">
     <script type="application/ld+json">{!! json_encode($offer, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     <section class="hero hero--aurora" aria-labelledby="pack-title">
-        <div class="container-page py-12">
-            <nav aria-label="Fil d’Ariane" class="text-sm opacity-90"><a href="{{ url($entity->publicPath()) }}" class="tap footer-link">{{ $entity->name }}</a> / <a href="{{ url($entity->slug.'#packs') }}" class="tap footer-link">{{ $l['label'] ?? '' }}</a></nav>
-            <h1 id="pack-title" class="hero-title">{{ $pack->name }}</h1>
-            @if ($pack->tagline)<p class="mt-3 text-lg">{{ $pack->tagline }}</p>@endif
-            <p class="mt-4 text-2xl font-bold tabular-nums">{{ $pack->price ? \App\Support\Money::fcfa($pack->price) : ($l['price_on_quote'] ?? '') }}</p>
+        <div class="container-page grid gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-8">
+                <nav aria-label="Fil d’Ariane" class="rise flex flex-wrap items-center gap-2 text-sm text-white/60">
+                    <a href="{{ url($entity->publicPath()) }}" class="hover:text-white">{{ $entity->name }}</a><span aria-hidden="true">/</span>
+                    <a href="{{ url($entity->slug.'#packs') }}" class="hover:text-white">{{ $l['label'] ?? '' }}</a>
+                </nav>
+                <h1 id="pack-title" class="hero-title rise rise-1 mt-6">{{ $pack->name }}</h1>
+                @if ($pack->tagline)<p class="rise rise-2 mt-5 max-w-2xl text-xl text-white/75">{{ $pack->tagline }}</p>@endif
+            </div>
+            <div class="rise rise-3 lg:col-span-4">
+                <p class="text-sm text-white/60">{{ $pack->price ? 'Tarif' : '' }}</p>
+                <p class="text-3xl font-bold tabular-nums">{{ $pack->price ? \App\Support\Money::fcfa($pack->price) : ($l['price_on_quote'] ?? '') }}</p>
+                <a href="{{ url($entity->slug.'/brief?pack='.$pack->slug) }}" class="btn btn-inverse btn-lg mt-6 w-full sm:w-auto">{{ $l['cta'] ?? '' }}<x-ui.icon name="arrow" class="nudge" /></a>
+            </div>
         </div>
     </section>
-    <section class="container-page grid gap-8 py-12 md:grid-cols-2">
-        <div>
-            @if ($pack->description)<p class="text-lg">{{ $pack->description }}</p>@endif
+    <section class="section container-page grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+            @if ($pack->description)<p class="text-xl leading-relaxed text-ink-soft">{{ $pack->description }}</p>@endif
             @if ($pack->features)
-                <ul class="mt-4 grid gap-2">
-                    @foreach ($pack->features as $feature)<li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>{{ $feature }}</li>@endforeach
+                <ul class="mt-8 grid gap-3">
+                    @foreach ($pack->features as $feature)<li class="flex gap-3 border-t border-line pt-3"><x-ui.icon name="check" class="mt-1 size-5 shrink-0 text-accent-text" />{{ $feature }}</li>@endforeach
                 </ul>
             @endif
         </div>
-        <dl class="card grid gap-2">
-            @if ($pack->delivery_label)<div class="flex justify-between gap-2"><dt class="text-muted">{{ $l['delivery'] ?? '' }}</dt><dd class="font-medium">{{ $pack->delivery_label }}</dd></div>@endif
-            @if ($pack->logo_proposals)<div class="flex justify-between gap-2"><dt class="text-muted">{{ $l['logos'] ?? '' }}</dt><dd class="font-medium">{{ $pack->logo_proposals }} {{ $l['logos_unit'] ?? '' }}</dd></div>@endif
-            <div class="flex justify-between gap-2"><dt class="text-muted">{{ $l['revisions'] ?? '' }}</dt><dd class="font-medium">{{ $pack->revisions_included }}</dd></div>
+        <dl class="grid content-start gap-0 lg:col-span-4 lg:col-start-9">
+            @if ($pack->delivery_label)<div class="flex justify-between gap-2 border-t border-line py-4"><dt class="text-muted">{{ $l['delivery'] ?? '' }}</dt><dd class="font-semibold">{{ $pack->delivery_label }}</dd></div>@endif
+            @if ($pack->logo_proposals)<div class="flex justify-between gap-2 border-t border-line py-4"><dt class="text-muted">{{ $l['logos'] ?? '' }}</dt><dd class="font-semibold">{{ $pack->logo_proposals }} {{ $l['logos_unit'] ?? '' }}</dd></div>@endif
+            <div class="flex justify-between gap-2 border-t border-line py-4"><dt class="text-muted">{{ $l['revisions'] ?? '' }}</dt><dd class="font-semibold">{{ $pack->revisions_included }}</dd></div>
             @foreach ($pack->options as $option)
-                <div class="flex justify-between gap-2"><dt class="text-muted">{{ $option->name }}</dt><dd class="font-medium">{{ \App\Support\Money::fcfa($option->price) }}</dd></div>
+                <div class="flex justify-between gap-2 border-t border-line py-4"><dt class="text-muted">{{ $option->name }}</dt><dd class="font-semibold tabular-nums">{{ \App\Support\Money::fcfa($option->price) }}</dd></div>
             @endforeach
-            <a href="{{ url($entity->slug.'/brief?pack='.$pack->slug) }}" class="btn-pill mt-4 self-start">{{ $l['cta'] ?? '' }}<span class="btn-pill__icon" aria-hidden="true"><svg viewBox="0 0 20 20" class="size-4" fill="currentColor"><path d="M11 4l6 6-6 6-1.4-1.4L13.2 11H3V9h10.2L9.6 5.4z"/></svg></span></a>
         </dl>
     </section>
+    @include('sections.contact')
 </x-layouts.public>

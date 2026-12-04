@@ -1,5 +1,5 @@
 <x-layouts.auth :title="__('auth_ui.register_title')">
-    <form method="POST" action="{{ route('register') }}" class="grid gap-4">
+    <form method="POST" action="{{ route('register') }}" class="grid gap-4" data-busy>
         @csrf
         <x-field name="name" :label="__('auth_ui.name')" autocomplete="name" required />
         <x-field name="email" type="email" :label="__('auth_ui.email')" autocomplete="email" inputmode="email" required />
@@ -13,7 +13,7 @@
             </label>
             @error('terms')<p id="terms-error" class="field-error">{{ $message }}</p>@enderror
         </div>
-        <button type="submit" class="btn btn-primary btn-lg">{{ __('auth_ui.register_submit') }}</button>
+        <button type="submit" class="btn btn-primary btn-lg"><span class="spinner busy-spinner"></span>{{ __('auth_ui.register_submit') }}</button>
     </form>
-    <p class="mt-4"><a href="{{ route('login') }}" class="tap footer-link">{{ __('auth_ui.has_account') }}</a></p>
+    <p class="mt-4"><a href="{{ route('login') }}" class="tap link text-sm">{{ __('auth_ui.has_account') }}</a></p>
 </x-layouts.auth>

@@ -34,8 +34,7 @@ class EntitySeeder extends Seeder
                     ['label' => 'Accueil', 'url' => '/espace'],
                     ['label' => 'Briefs', 'url' => '/espace/briefs'],
                     ['label' => 'Paiements', 'url' => '/espace/factures'],
-                    ['label' => 'Messages', 'url' => '/espace#messages'],
-                    ['label' => 'Profil', 'url' => '/espace#profil'],
+                    // Messages and profile return with their modules (no link to a page that does not exist yet).
                 ],
                 'next_action_title' => 'Votre prochaine action',
                 'empty_text' => 'Aucune action en attente pour le moment. Vos projets et paiements apparaîtront ici.',
@@ -46,7 +45,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $portal = $this->entity('ILMAAN', 'ilmaan', EntityStatus::Active, 0, true, [
-            'theme' => ['primary' => '#14306b', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#eef2f8'],
+            'theme' => ['primary' => '#14306b', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#f6f4ef'],
             'seo' => ['title' => 'ILMAAN — Groupe'],
             'header' => ['logo_text' => 'ILMAAN', 'menu' => [
                 ['label' => 'Creative', 'url' => '/creative'],
@@ -59,6 +58,7 @@ class EntitySeeder extends Seeder
                 'mobile_title' => 'La connaissance au service des solutions.',
                 'text' => 'Un groupe, trois entités : le branding avec Creative, la formation avec Academy et bientôt l’événementiel avec Sawa.',
                 'cta' => ['label' => 'Découvrir nos entités', 'url' => '#entities-title'],
+                'secondary_cta' => ['label' => 'Nous contacter', 'url' => '/formulaires/contact'],
             ],
             'sections' => [
                 'entities_title' => 'Nos entités',
@@ -69,7 +69,7 @@ class EntitySeeder extends Seeder
 
         $this->entity('ILMAAN Creative', 'creative', EntityStatus::Active, 1, false, [
             // Colours read from the owner's visuals, to confirm (Q08, Q17).
-            'theme' => ['primary' => '#0a4dad', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#eaf1fb'],
+            'theme' => ['primary' => '#0a4dad', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#f6f4ef'],
             'seo' => ['title' => 'ILMAAN Creative — Branding et identité visuelle'],
             'summary' => 'Agence de branding : logo, identité visuelle, design graphique et contenus.',
             'header' => [
@@ -77,17 +77,18 @@ class EntitySeeder extends Seeder
                 'menu' => [
                     ['label' => 'Packs', 'url' => '/creative#packs'],
                     ['label' => 'Services', 'url' => '/creative#services'],
-                    ['label' => 'Portfolio', 'url' => '/creative#portfolio'],
+                    ['label' => 'Demander un devis', 'url' => '/creative/formulaires/devis'],
                     ['label' => 'Contact', 'url' => '/creative#contact'],
                 ],
-                'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative#brief'],
+                'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative/brief'],
                 'badge' => ['text' => 'Session Academy ouverte', 'url' => '/academy', 'starts_at' => null, 'ends_at' => null],
             ],
             'hero' => [
                 'background' => 'aurora',
                 'title' => 'Branding et identité visuelle',
                 'text' => 'Du logo au système de marque complet : quatre packs, de Starter à Signature, pour donner à votre marque une image claire et cohérente.',
-                'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative#brief'],
+                'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative/brief'],
+                'secondary_cta' => ['label' => 'Voir les packs', 'url' => '/creative#packs'],
             ],
             'sections' => ['ai' => ['title' => 'ILMAAN et l’IA', 'text' => 'Nous utilisons l’IA pour explorer plus d’idées et gagner du temps. Chaque création est pensée, choisie et validée par nos designers.']],
             'contacts' => ['email' => 'contact.ilmaancreative@gmail.com', 'phones' => ['+225 01 73 34 63 78', '+225 01 42 51 23 47'], 'whatsapp' => null], // whatsapp: Q19
@@ -96,13 +97,13 @@ class EntitySeeder extends Seeder
                 'columns' => [['title' => 'Creative', 'links' => [
                     ['label' => 'Nos packs', 'url' => '/creative#packs'],
                     ['label' => 'Nos services', 'url' => '/creative#services'],
-                    ['label' => 'Portfolio', 'url' => '/creative#portfolio'],
+                    ['label' => 'Démarrer mon brief', 'url' => '/creative/brief'],
                 ]]],
             ],
         ]);
 
         $this->entity('ILMAAN Academy', 'academy', EntityStatus::Active, 2, false, [ // name and slug: Q14
-            'theme' => ['primary' => '#0f5a4a', 'primary-contrast' => '#ffffff', 'accent' => '#f2b600', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5a00', 'surface-alt' => '#ebf5f2'], // demo values, Q17
+            'theme' => ['primary' => '#0f5a4a', 'primary-contrast' => '#ffffff', 'accent' => '#f2b600', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5a00', 'surface-alt' => '#f6f4ef'], // demo values, Q17
             'seo' => ['title' => 'ILMAAN Academy — Formations'],
             'summary' => 'Formations pratiques, dont l’intelligence artificielle, et produits numériques.',
             'header' => [
@@ -119,7 +120,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $this->entity('ILMAAN Sawa', 'sawa', EntityStatus::ComingSoon, 3, false, [
-            'theme' => ['primary' => '#6b2d14', 'primary-contrast' => '#ffffff', 'accent' => '#e0a100', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5600', 'surface-alt' => '#f7efe9'], // demo values, Q17
+            'theme' => ['primary' => '#6b2d14', 'primary-contrast' => '#ffffff', 'accent' => '#e0a100', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5600', 'surface-alt' => '#f6f4ef'], // demo values, Q17
             'seo' => ['title' => 'ILMAAN Sawa — Bientôt'],
             'summary' => 'Complexe d’événements : espaces, hébergement et réservations.',
             'header' => ['logo_text' => 'ILMAAN Sawa'],

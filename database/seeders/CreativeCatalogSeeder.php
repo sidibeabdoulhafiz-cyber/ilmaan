@@ -70,7 +70,7 @@ class CreativeCatalogSeeder extends Seeder
                 'logos' => 'Logo',
                 'logos_unit' => 'propositions',
                 'revisions' => 'Révisions incluses',
-                'featured' => 'Le plus choisi',
+                'featured' => 'Recommandé', // advice, not a sales statistic (no data yet)
                 'cta' => 'Choisir ce pack',
                 'details' => 'Voir le détail',
             ],
