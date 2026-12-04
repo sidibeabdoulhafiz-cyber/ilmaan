@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\UserFactory;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
+
+/**
+ * One account for clients and staff (CDC 2.1, 3). Staff access is granted by a team role.
+ *
+ * @property int $id
+ * @property string $name
+ * @property string $email
+ * @property string|null $phone
+ * @property string|null $app_authentication_secret
+ * @property array<int, string>|null $app_authentication_recovery_codes
+ */
+class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, HasRoles, Notifiable;
+
+    protected string $guard_name = 'web';
+
+    protected $fillable = ['name', 'email', 'phone', 'password', 'terms_accepted_at'];
+
+    protected $hidden = ['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'];
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
+            'password' => 'hashed',
+            'app_authentication_secret' => 'encrypted',
+            'app_authentication_recovery_codes' => 'encrypted:array',
+        ];
+    }
+
+    public function isTeamMember(): bool
+    {
+        return $this->roles()->where('is_team', true)->exists();
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(Role::ADMIN);
+    }
+
+    /**
+     * Entity ids this user may manage; null means every entity.
+     *
+     * @return array<int, int>|null
+     */
+    public function accessibleEntityIds(): ?array
+    {
+        /** @var Collection<int, Role> $roles */
+        $roles = $this->roles()->with('entities:id')->get();
+
+        if ($roles->contains(fn (Role $role) => $role->all_entities || $role->isProtected())) {
+            return null;
+        }
+
+        return $roles->flatMap(fn (Role $role) => $role->entities->pluck('id'))->unique()->values()->all();
+    }
+
+    public function canAccessEntity(int $entityId): bool
+    {
+        $ids = $this->accessibleEntityIds();
+
+        return $ids === null || in_array($entityId, $ids, true);
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->isTeamMember();
+    }
+
+    public function getAppAuthenticationSecret(): ?string
+    {
+        return $this->app_authentication_secret;
+    }
+
+    public function saveAppAuthenticationSecret(?string $secret): void
+    {
+        $this->app_authentication_secret = $secret;
+        $this->save();
+    }
+
+    public function getAppAuthenticationHolderName(): string
+    {
+        return $this->email;
+    }
+
+    /** @return array<int, string>|null */
+    public function getAppAuthenticationRecoveryCodes(): ?array
+    {
+        return $this->app_authentication_recovery_codes;
+    }
+
+    /** @param  array<int, string>|null  $codes */
+    public function saveAppAuthenticationRecoveryCodes(?array $codes): void
+    {
+        $this->app_authentication_recovery_codes = $codes;
+        $this->save();
+    }
+}

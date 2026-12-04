@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Role;
+use App\Models\User;
+use App\Policies\RolePolicy;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        Gate::policy(Role::class, RolePolicy::class);
+
+        // Administrator bypasses permission checks, but never the explicit guard-rails (protected role, self delete).
+        Gate::before(function (User $user, string $ability, array $arguments) {
+            $target = $arguments[0] ?? null;
+            if ($target instanceof Role && $target->isProtected() && in_array($ability, ['update', 'delete'], true)) {
+                return null;
+            }
+            if ($target instanceof User && $ability === 'delete' && $user->is($target)) {
+                return null;
+            }
+
+            return $user->isAdmin() ? true : null;
+        });
+
+        // CDC 15: 10 characters minimum, breached passwords refused (network check outside tests).
+        Password::defaults(function () {
+            $rule = Password::min(10);
+
+            return $this->app->runningUnitTests() ? $rule : $rule->uncompromised();
+        });
+    }
+}
