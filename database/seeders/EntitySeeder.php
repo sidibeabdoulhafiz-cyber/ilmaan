@@ -45,7 +45,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $portal = $this->entity('ILMAAN', 'ilmaan', EntityStatus::Active, 0, true, [
-            'theme' => ['primary' => '#14306b', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'surface-alt' => '#eef2f8'],
+            'theme' => ['primary' => '#14306b', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#eef2f8'],
             'seo' => ['title' => 'ILMAAN — Groupe'],
             'header' => ['logo_text' => 'ILMAAN', 'menu' => [
                 ['label' => 'Creative', 'url' => '/creative'],
@@ -68,7 +68,7 @@ class EntitySeeder extends Seeder
 
         $this->entity('ILMAAN Creative', 'creative', EntityStatus::Active, 1, false, [
             // Colours read from the owner's visuals, to confirm (Q08, Q17).
-            'theme' => ['primary' => '#0a4dad', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'surface-alt' => '#eaf1fb'],
+            'theme' => ['primary' => '#0a4dad', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#eaf1fb'],
             'seo' => ['title' => 'ILMAAN Creative — Branding et identité visuelle'],
             'summary' => 'Agence de branding : logo, identité visuelle, design graphique et contenus.',
             'header' => [
@@ -101,7 +101,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $this->entity('ILMAAN Academy', 'academy', EntityStatus::Active, 2, false, [ // name and slug: Q14
-            'theme' => ['primary' => '#0f5a4a', 'primary-contrast' => '#ffffff', 'accent' => '#f2b600', 'accent-contrast' => '#14181f', 'surface-alt' => '#ebf5f2'], // demo values, Q17
+            'theme' => ['primary' => '#0f5a4a', 'primary-contrast' => '#ffffff', 'accent' => '#f2b600', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5a00', 'surface-alt' => '#ebf5f2'], // demo values, Q17
             'seo' => ['title' => 'ILMAAN Academy — Formations'],
             'summary' => 'Formations pratiques, dont l’intelligence artificielle, et produits numériques.',
             'header' => [
@@ -118,7 +118,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $this->entity('ILMAAN Sawa', 'sawa', EntityStatus::ComingSoon, 3, false, [
-            'theme' => ['primary' => '#6b2d14', 'primary-contrast' => '#ffffff', 'accent' => '#e0a100', 'accent-contrast' => '#14181f', 'surface-alt' => '#f7efe9'], // demo values, Q17
+            'theme' => ['primary' => '#6b2d14', 'primary-contrast' => '#ffffff', 'accent' => '#e0a100', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5600', 'surface-alt' => '#f7efe9'], // demo values, Q17
             'seo' => ['title' => 'ILMAAN Sawa — Bientôt'],
             'summary' => 'Complexe d’événements : espaces, hébergement et réservations.',
             'header' => ['logo_text' => 'ILMAAN Sawa'],
