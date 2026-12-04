@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\InvoiceStatus;
+use App\Enums\QuoteStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Invoice;
+use App\Models\Quote;
+use App\Models\User;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use Illuminate\Http\Request;
@@ -14,10 +19,16 @@ class DashboardController extends Controller
     {
         $portal = $current->portal();
 
+        /** @var User $user */
+        $user = $request->user();
+
         return view('client.dashboard', [
-            'user' => $request->user(),
-            'entity' => $portal,
+            'user' => $user,
             'settings' => new EntitySettings($portal),
+            'nextInvoice' => Invoice::query()->whereBelongsTo($user, 'client')
+                ->where('status', InvoiceStatus::Unpaid->value)->oldest('id')->first(),
+            'nextQuote' => Quote::query()->whereBelongsTo($user, 'client')
+                ->where('status', QuoteStatus::Sent->value)->oldest('id')->first(),
         ]);
     }
 }
