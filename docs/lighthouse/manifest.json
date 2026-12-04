@@ -1,0 +1,50 @@
+[
+  {
+    "url": "http://127.0.0.1:8000/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1--2026_12_04_20_41_14.report.html",
+    "jsonPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1--2026_12_04_20_41_14.report.json",
+    "summary": {
+      "performance": 0.72,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:8000/creative",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1-creative-2026_12_04_20_41_54.report.html",
+    "jsonPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1-creative-2026_12_04_20_41_54.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:8000/academy",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1-academy-2026_12_04_20_42_29.report.html",
+    "jsonPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1-academy-2026_12_04_20_42_29.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:8000/sawa",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1-sawa-2026_12_04_20_42_51.report.html",
+    "jsonPath": "C:\\Users\\Admin\\Desktop\\ilmaan_plateform\\docs\\lighthouse\\127_0_0_1-sawa-2026_12_04_20_42_51.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    }
+  }
+]
