@@ -1,0 +1,48 @@
+# Journal des décisions
+
+Format : date, décision, raison, référence au cahier des charges (CDC v1.2). Les décisions marquées « à valider » attendent l'accord du propriétaire.
+
+## D001 — 05/12/2026 — Le cahier des charges est rangé dans `docs/cahier-des-charges-v1.2.docx`
+Le fichier livré s'appelait « Cahier des charges - Plateforme ILMAAN v1.2.docx » ; il a été renommé (contenu inchangé) pour correspondre au chemin demandé. Il fait foi (CDC 0).
+
+## D002 — PHP 8.4 comme version cible
+Laravel 13 accepte PHP 8.3, mais Pest 5 (dernière version stable) exige PHP 8.4. PHP 8.6.0 est sortie le 19/11/2026, trop récente pour l'hébergeur et les paquets. Cible : **8.4** en local, en CI et en recette. Si LWS ne propose que 8.3, on redescend à Pest 4 (question Q20). CDC 7.
+
+## D003 — Rôles et permissions : écran sur mesure plutôt que Filament Shield
+Filament Shield 4.3 est compatible Filament v5 mais génère des permissions par ressource sans notion de périmètre par entité. Le CDC 3.1 exige un périmètre par entité (`role_entities`). Choix : spatie/laravel-permission + une ressource Filament « Rôles » sur mesure (matrice action × ressource, entités autorisées), plus légère et sans dépendance supplémentaire.
+
+## D004 — Deux gardes d'authentification sur une seule table `users`
+- `web` : clients (espace client, Livewire).
+- `staff` : équipe, utilisé par le panneau Filament (`/admin`) avec double authentification TOTP obligatoire.
+Un même compte peut cumuler les rôles (CDC 3), mais une session client n'ouvre jamais le back-office : il faut passer par la connexion de l'équipe et son second facteur. Seuls les comptes ayant un rôle d'équipe accèdent au panneau (`canAccessPanel`).
+
+## D005 — Authentification client avec Laravel Fortify (sans interface fournie)
+Fortify apporte connexion, inscription, réinitialisation de mot de passe et limitation de débit côté serveur ; les écrans sont écrits en Blade, mobile d'abord, en français. Connexion par email ou téléphone (+225). Lien magique et code par email : phase 1 (dépend de l'envoi d'emails, Q23).
+
+## D006 — Entités en base, adresses en chemins
+Table `entities` (nom, slug, statut actif / bientôt / masqué, ordre, `is_portal`) et `entity_domains` (vide en phase 0). Routes `/` (portail) et `/{slug}` (entités) résolues depuis la base ; un domaine par entité pourra être activé plus tard via `entity_domains` sans réécrire le code. CDC 2.1.
+
+## D007 — En-tête, héros, pied de page et thème dans `app_settings` groupés par entité
+Clés `header.*`, `hero.*`, `footer.*`, `theme.*` avec `entity_id`. Les valeurs de thème sont injectées comme variables CSS (design tokens) sur `<html>`, sans recompiler le CSS. CDC 2.1, 6, 17.
+
+## D008 — Textes d'interface techniques dans les fichiers de langue
+Les contenus visibles (titres, textes, liens, contacts, couleurs, annonces) viennent de la base (CDC 0, « zéro texte en dur »). Les libellés génériques des formulaires d'authentification et les messages d'erreur (ex. « Mot de passe ») sont dans `lang/fr/*.php` : ce ne sont pas des contenus éditoriaux. Le passage en `content_blocks` éditables se fera en phase 1 si l'administrateur le souhaite.
+
+## D009 — Polices système en phase 0
+Aucune police externe n'est chargée (performance, confidentialité, Q25). Les piles de polices sont des tokens modifiables.
+
+## D010 — Une fonctionnalité = une branche
+Branches `feat/*` / `chore/*` fusionnées dans `main` en `--no-ff` après passage de Pest, Pint et Larastan. Aucun dépôt distant (Q22) : les fusions sont locales.
+
+## D011 — Skills installés (minimum section 19)
+Copiés à partir des dépôts sources à un commit figé (voir `docs/STACK.md`), après lecture : Laravel Boost (guidelines et skills générés), `planning-filament` et `reviewing-filament-plans` (edmer664/fila-boost, Markdown seul), `frontend-design`, `web-design-guidelines`, une sélection de `superpowers` (TDD, débogage, vérification, plans, revue, fin de branche) et `owasp-audit` (briiirussell/cybersecurity-skills) comme outil de sécurité. Écartés : rizaleow/filament-boost (un seul skill Filament demandé), ai-olympus (installation `--force` et plusieurs centaines de scripts), les skills superpowers qui lancent un serveur local ou publient des tickets.
+Le skill SasPay est placé dans `.claude/skills/saspay-integration/` et son extrait dans `AGENTS.md`. **L'adaptateur de paiement n'est pas codé avant la phase 1.**
+
+## D012 — Base de données
+MySQL / MariaDB en recette et production (CDC 7). En local : MySQL (WAMP). Tests : SQLite en mémoire pour la vitesse ; les migrations restent compatibles MySQL.
+
+## D013 — Nom arabe retiré de l'affichage (demande du propriétaire, 05/12/2026)
+Le CDC 1.1 prévoyait d'afficher « علمان » dans le héros du portail. Le propriétaire a demandé de l'enlever : il n'est plus saisi dans les seeders. Le gabarit garde la prise en charge (`hero.arabic_name`, `lang="ar"`, `dir="rtl"`) au cas où il serait réactivé depuis l'admin.
+
+## D014 — Fond de héros « aurora » (choix du propriétaire)
+Reproduction en CSS pur du visuel fourni (dégradé bleu flou, grille fine, deux cercles) : aucune image, donc aucun effet sur LCP et CLS. Style réglable par entité (`hero.background = aurora`), activé sur le portail et Creative.

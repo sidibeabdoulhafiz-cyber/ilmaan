@@ -1,0 +1,41 @@
+# Questions ouvertes (TODO owner)
+
+Toute valeur marquée `TODO(owner)` dans le code renvoie à une question de ce fichier.
+Reprise de la section 20 du cahier des charges v1.2, complétée par les points relevés pendant la phase 0.
+Statut : **ouvert** tant que le propriétaire n'a pas répondu.
+
+## Reprise de la section 20
+
+| # | Sujet | Question | Bloque | Statut |
+|---|---|---|---|---|
+| Q01 | Paiement (SasPay) | Réseaux réellement disponibles en Côte d'Ivoire (Wave, Orange Money, MTN, Moov), frais réels d'encaissement et de retrait, mode de frais du compte (`DEDUCTED` souhaité, option `ALLOW_CLIENT_OVERRIDE`), délais de reversement, conditions de remboursement, autorisation d'opérer en CI. | Phase 1 (adaptateur SasPay) | ouvert |
+| Q02 | Hébergement LWS | Offre exacte (mutualisé ou VPS) et résultat des vérifications de la section 16 (voir Q20 et `docs/DEPLOYMENT.md`). | Recette phase 0 | ouvert |
+| Q03 | Packs Creative | Noms, promesses, délais et logos reçus (voir `docs/CONTENT_SOURCES.md`). Restent : **prix en FCFA** et livrables détaillés de chaque pack. | Phase 1 | en partie résolu |
+| Q04 | Parrainage | Récompenses chiffrées, délai de sécurité, paliers de départ. | Phase 2 | ouvert |
+| Q05 | Brief | Compte obligatoire ou non avant de remplir un brief. | Phase 1 | ouvert |
+| Q06 | IA | Fournisseur d'IA et budget mensuel maximal. | Phase 1 | ouvert |
+| Q07 | Langues | Français seul, ou anglais aussi pour la formation internationale. | Phase 1 | ouvert |
+| Q08 | Identité visuelle | Charte existante ou à créer avec les packs Creative. Les couleurs et polices actuelles des seeders sont des **valeurs de démonstration**. | Phase 1 | ouvert |
+| Q09 | Textes légaux | Conditions générales, politique de confidentialité, mentions légales, cookies, conditions de vente (relecture juriste). | Phase 1 | ouvert |
+| Q10 | Administration | Qui administre la plateforme au quotidien (compte administrateur réel à créer). | Mise en production | ouvert |
+| Q11 | SMS | Activer l'option plus tard, et avec quel fournisseur (non prioritaire). | Phase 3 | ouvert |
+| Q12 | Sawa | Concept détaillé avant la phase 3. | Phase 3 | ouvert |
+| Q13 | Adresses | Chemins sur un seul domaine (implémenté par défaut : `/`, `/creative`, `/academy`, `/sawa`) ou sous-domaines / domaines par entité ; **nom de domaine principal**. | Recette | ouvert |
+| Q14 | Nom Academy | « ILMAAN Academy » ou « ILMAAN Académie », et l'adresse `/academy` ou `/academie`. Le slug est modifiable en base ; `/academy` est utilisé par défaut. | Phase 1 | ouvert |
+| Q15 | Réseaux sociaux | Liens exacts des pages Facebook ILMAAN Creative et ILMAAN Académie, et tout autre compte. Aucun lien n'est saisi dans les seeders. | Phase 1 | ouvert |
+| Q16 | Bandeau logos | Clients et partenaires à afficher pour Creative et Academy, avec l'accord de chaque marque. | Phase 1 | ouvert |
+| Q17 | Déclinaisons | Palette et logo propres à chaque entité. | Phase 1 | ouvert |
+| Q18 | Academy | Vitrine dès la phase 1 (proposé) ou avec les modules en phase 2. | Phase 1 | ouvert |
+
+## Points relevés pendant la phase 0
+
+| # | Sujet | Question | Bloque | Statut |
+|---|---|---|---|---|
+| Q19 | Contacts | Creative : email et deux téléphones reçus. Restent : numéro WhatsApp de Creative, adresse, et contacts du groupe, d'Academy et de Sawa. | Phase 1 | en partie résolu |
+| Q20 | LWS — capacités | Version PHP sélectionnable : la plateforme vise **PHP 8.4** (les outils de test Pest 5 l'exigent ; Laravel 13 accepte 8.3). LWS propose-t-il 8.4 ? Accès SSH, Composer, cron à la minute, Node.js, pointage du domaine sur `public/`, limites mémoire / processus / disque. | Recette | ouvert |
+| Q21 | Recette | Sous-domaine de recette (par ex. `recette.<domaine>`), identifiants de protection par mot de passe, accès SSH ou SFTP à fournir comme secrets du dépôt. | Déploiement automatisé | ouvert |
+| Q22 | Dépôt distant | Hébergeur Git (GitHub, GitLab…) et dépôt à utiliser : l'intégration continue est écrite pour GitHub Actions ; aucun dépôt distant n'est configuré. | CI distante | ouvert |
+| Q23 | Emails | Domaine d'envoi et accès Brevo (SPF, DKIM) ; en attendant, les emails partent dans le journal (`MAIL_MAILER=log`). | Phase 1 | ouvert |
+| Q24 | Signature | La signature institutionnelle de la section 1.1 est reprise telle quelle dans les seeders : à confirmer. | Phase 1 | ouvert |
+| Q25 | Polices | Polices définitives (latine et arabe pour « علمان »). Les seeders utilisent des polices système, sans chargement externe. | Phase 1 | ouvert |
+| Q26 | Révisions | Le visuel « Packs » indique 2, 3, 3 et 3 révisions (Premium et Signature « à valider ») ; le CDC 6.3 proposait 2, 3 et 5. Quelles valeurs retenir ? | Phase 1 | ouvert |
