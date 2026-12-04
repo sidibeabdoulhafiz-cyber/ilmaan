@@ -33,11 +33,17 @@ class RolesAndPermissionsSeeder extends Seeder
 
         foreach (['creative' => 'Responsable ILMAAN Creative', 'academy' => 'Responsable ILMAAN Academy', 'sawa' => 'Responsable ILMAAN Sawa'] as $slug => $label) {
             $manager = $role($slug.'-manager', $label, true);
-            $manager->syncPermissions(array_merge($contentOnly, Permissions::for(['waitlist'], ['view', 'export'])));
+            $manager->syncPermissions(array_merge(
+                $contentOnly,
+                Permissions::for(['waitlist'], ['view', 'export']),
+                Permissions::for(['packs'], ['view', 'create', 'update', 'publish']),
+                Permissions::for(['quotes', 'invoices'], ['view']),
+            ));
             $manager->entities()->sync(Entity::query()->where('slug', $slug)->pluck('id'));
         }
 
-        $role('finance-manager', 'Gestionnaire finances', true, true)->syncPermissions([]); // payments arrive in phase 1
+        $role('finance-manager', 'Gestionnaire finances', true, true)
+            ->syncPermissions(Permissions::for(['quotes', 'invoices', 'payments'], Permissions::ACTIONS));
         $role('communication-manager', 'Responsable communication', true, true)
             ->syncPermissions(Permissions::for(['settings'], ['view', 'update', 'publish']));
         $editor = $role('editor', 'Éditeur', true);
