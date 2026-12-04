@@ -1,32 +1,39 @@
 @php use App\Support\Money; @endphp
 <x-layouts.client :title="'Devis '.$quote->number" active="/espace/factures">
-    <a href="{{ route('client.billing') }}" class="tap text-primary">← Devis et factures</a>
-    <h1 class="text-2xl font-bold">Devis {{ $quote->number }}</h1>
-    <p class="text-muted">{{ $quote->status->label() }}@if ($quote->valid_until) · valable jusqu’au {{ $quote->valid_until->format('d/m/Y') }}@endif</p>
+    <a href="{{ route('client.billing') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink"><x-ui.icon name="arrow-left" />Devis et factures</a>
+    <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight">Devis {{ $quote->number }}</h1>
+            @if ($quote->valid_until)<p class="mt-1 text-muted">Valable jusqu’au {{ $quote->valid_until->format('d/m/Y') }}</p>@endif
+        </div>
+        <x-ui.status :status="$quote->status" />
+    </header>
 
     <section class="card overflow-x-auto">
-        <table class="w-full text-left">
+        <table class="data-table">
             <caption class="sr-only">Lignes du devis</caption>
             <thead><tr><th scope="col">Prestation</th><th scope="col" class="text-right">Qté</th><th scope="col" class="text-right">Montant</th></tr></thead>
             <tbody>
                 @foreach ($quote->lines as $line)
-                    <tr class="border-t border-black/10"><td class="py-2">{{ $line->label }}</td><td class="text-right">{{ $line->quantity }}</td><td class="text-right">{{ Money::fcfa($line->quantity * $line->unit_price) }}</td></tr>
+                    <tr><td>{{ $line->label }}</td><td class="text-right tabular-nums">{{ $line->quantity }}</td><td class="text-right tabular-nums">{{ Money::fcfa($line->quantity * $line->unit_price) }}</td></tr>
                 @endforeach
             </tbody>
-            <tfoot><tr class="border-t-2 border-black/20 font-bold"><td colspan="2" class="py-2">Total, frais inclus</td><td class="text-right">{{ Money::fcfa($quote->total) }}</td></tr></tfoot>
+            <tfoot><tr><td colspan="2" class="border-t-2 border-ink pt-3 font-semibold">Total, frais inclus</td><td class="border-t-2 border-ink pt-3 text-right text-lg font-bold tabular-nums">{{ Money::fcfa($quote->total) }}</td></tr></tfoot>
         </table>
-        @if ($quote->notes)<p class="mt-4 whitespace-pre-line text-muted">{{ $quote->notes }}</p>@endif
+        @if ($quote->notes)<p class="mt-5 whitespace-pre-line text-muted">{{ $quote->notes }}</p>@endif
     </section>
 
     @can('accept', $quote)
-        <form method="POST" action="{{ route('client.quotes.accept', $quote) }}" class="card">
+        <form method="POST" action="{{ route('client.quotes.accept', $quote) }}" class="card grid gap-4 border-ink sm:grid-cols-[1fr_auto] sm:items-center" data-busy>
             @csrf
-            <p>En acceptant, vous recevez une facture d’acompte de {{ Money::fcfa((int) round($quote->total * $quote->deposit_percent / 100)) }} ({{ $quote->deposit_percent }} %).</p>
-            <button class="btn btn-primary mt-3">Accepter le devis</button>
+            <p>En acceptant, vous recevez une facture d’acompte de <strong class="tabular-nums">{{ Money::fcfa((int) round($quote->total * $quote->deposit_percent / 100)) }}</strong> ({{ $quote->deposit_percent }} %).</p>
+            <button class="btn btn-primary btn-lg"><span class="spinner busy-spinner"></span>Accepter le devis</button>
         </form>
     @endcan
 
     @foreach ($quote->invoices as $invoice)
-        <a href="{{ route('client.invoices.show', $invoice) }}" class="card tap">Facture {{ $invoice->number }} · {{ $invoice->kind->label() }} · {{ $invoice->status->label() }}</a>
+        <a href="{{ route('client.invoices.show', $invoice) }}" class="card list-row !mx-0 !px-5">
+            <span>Facture {{ $invoice->number }} · {{ $invoice->kind->label() }}</span><x-ui.status :status="$invoice->status" />
+        </a>
     @endforeach
 </x-layouts.client>

@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-surface-alt text-ink antialiased">
-    <main class="container-page grid max-w-md gap-4 py-10">
+    <main class="mx-auto grid max-w-md gap-4 px-5 py-12">
         <p class="badge w-fit">Environnement de test</p>
         <h1 class="text-2xl font-bold">Paiement de test</h1>
         <div class="card">
@@ -20,10 +20,10 @@
             <form method="POST" action="{{ route('fake-checkout.complete', $session) }}" class="grid gap-3">
                 @csrf
                 <button name="outcome" value="success" class="btn btn-primary">Simuler un paiement réussi</button>
-                <button name="outcome" value="failure" class="btn btn-ghost border border-black/20">Simuler un échec</button>
+                <button name="outcome" value="failure" class="btn btn-outline">Simuler un échec</button>
             </form>
         @else
-            <p class="card">Cette session est terminée.</p>
+            <p class="notice">Cette session est terminée.</p>
         @endif
     </main>
 </body>

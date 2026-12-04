@@ -1,22 +1,27 @@
 <x-layouts.client :title="$brief->template->name" active="/espace/briefs">
-    <a href="{{ route('client.briefs') }}" class="tap text-primary">← Mes briefs</a>
-    <h1 class="text-2xl font-bold">{{ $brief->template->name }}</h1>
-    @if ($brief->pack)<p class="text-muted">Pack : {{ $brief->pack->name }}</p>@endif
+    <a href="{{ route('client.briefs') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink"><x-ui.icon name="arrow-left" />Mes briefs</a>
+    <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight">{{ $brief->template->name }}</h1>
+            @if ($brief->pack)<p class="mt-1 text-muted">Pack : {{ $brief->pack->name }}</p>@endif
+        </div>
+        @unless ($brief->isEditable())<x-ui.status :status="$brief->status" />@endunless
+    </header>
 
     @if ($brief->isEditable())
         <livewire:brief-wizard :brief="$brief" />
     @else
-        <p class="card">Statut : <strong>{{ $brief->status->label() }}</strong>@if ($brief->submitted_at) · envoyé le {{ $brief->submitted_at->format('d/m/Y') }}@endif</p>
+        @if ($brief->submitted_at)<p class="text-sm text-muted">Envoyé le {{ $brief->submitted_at->format('d/m/Y') }}. Nous revenons vers vous rapidement.</p>@endif
         @foreach ($summary as $section => $items)
-            <section class="card">
-                <h2 class="font-semibold">{{ $section }}</h2>
-                <dl class="mt-2 grid gap-2">
+            <section class="card" aria-label="{{ $section }}">
+                <h2 class="eyebrow">{{ $section }}</h2>
+                <dl class="mt-3 grid">
                     @foreach ($items as $item)
-                        <div class="border-t border-black/10 pt-2"><dt class="text-sm text-muted">{{ $item['label'] }}</dt><dd class="whitespace-pre-line">{{ $item['value'] }}</dd></div>
+                        <div class="grid gap-1 border-t border-line py-3 first:border-t-0 sm:grid-cols-3 sm:gap-4"><dt class="text-sm text-muted">{{ $item['label'] }}</dt><dd class="whitespace-pre-line font-medium sm:col-span-2">{{ $item['value'] }}</dd></div>
                     @endforeach
                 </dl>
             </section>
         @endforeach
-        <a href="{{ route('client.briefs.pdf', $brief) }}" class="btn btn-accent">Télécharger la synthèse (PDF)</a>
+        <a href="{{ route('client.briefs.pdf', $brief) }}" class="btn btn-outline justify-self-start"><x-ui.icon name="download" />Télécharger la synthèse (PDF)</a>
     @endif
 </x-layouts.client>

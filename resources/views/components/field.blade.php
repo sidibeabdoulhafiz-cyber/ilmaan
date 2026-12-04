@@ -1,6 +1,6 @@
 @props(['name', 'label', 'type' => 'text', 'autocomplete' => null, 'inputmode' => null, 'hint' => null])
-<div class="grid gap-1">
-    <label for="{{ $name }}" class="font-semibold">{{ $label }}</label>
+<div class="grid gap-1.5">
+    <label for="{{ $name }}" class="label">{{ $label }}</label>
     <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}"
         @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
         @if ($inputmode) inputmode="{{ $inputmode }}" @endif
@@ -9,9 +9,9 @@
         @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror
         {{ $attributes->merge(['class' => 'field']) }}>
     @if ($hint)
-        <p class="text-sm text-muted">{{ $hint }}</p>
+        <p class="field-help">{{ $hint }}</p>
     @endif
     @error($name)
-        <p id="{{ $name }}-error" class="field-error">{{ $message }}</p>
+        <p id="{{ $name }}-error" class="field-error"><x-ui.icon name="alert" class="size-4 shrink-0" />{{ $message }}</p>
     @enderror
 </div>
