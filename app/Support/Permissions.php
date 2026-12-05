@@ -20,6 +20,8 @@ final class Permissions
         'briefs' => 'Briefs',
         'projects' => 'Projets',
         'portfolio' => 'Portfolio',
+        'legal' => 'Pages légales',
+        'seo' => 'Référencement et redirections',
         'quotes' => 'Devis',
         'invoices' => 'Factures',
         'payments' => 'Paiements et frais',

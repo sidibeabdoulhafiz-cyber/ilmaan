@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LegalPageKey;
 use App\Http\Controllers\Admin\FormFileController;
 use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\BillingController;
@@ -10,10 +11,12 @@ use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\WaitlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -73,6 +76,14 @@ Route::post('/portfolio/{item}/vue', [PortfolioController::class, 'view'])->midd
 Route::get('/paiement-test/{session}', [FakeCheckoutController::class, 'show'])->name('fake-checkout.show');
 Route::post('/paiement-test/{session}', [FakeCheckoutController::class, 'complete'])->name('fake-checkout.complete');
 
+// CDC 5: robots.txt and sitemaps (an index, then one sitemap per entity).
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'index'])->name('sitemap');
+Route::get('/sitemaps/{entitySlug}.xml', [SeoController::class, 'entity'])->where('entitySlug', '[a-z0-9-]+')->name('sitemap.entity');
+
+// CDC 6.1: legal pages at fixed addresses, also reachable inside each entity's site.
+Route::get('/{legalSlug}', [LegalPageController::class, 'group'])->where('legalSlug', LegalPageKey::slugPattern())->name('legal.show');
+
 // Entity sites live on paths (/creative, /academy, /sawa); must stay last (CDC 2.1).
 Route::post('/{entitySlug}/liste-attente', [WaitlistController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -90,6 +101,8 @@ Route::post('/{entitySlug}/formulaires/{formSlug}', [FormController::class, 'sto
     ->where(['entitySlug' => '[a-z0-9-]+', 'formSlug' => '[a-z0-9-]+'])
     ->name('forms.store');
 
+Route::get('/{entitySlug}/{legalSlug}', [LegalPageController::class, 'entity'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'legalSlug' => LegalPageKey::slugPattern()])->name('legal.entity');
 Route::get('/{entitySlug}/portfolio', [PortfolioController::class, 'index'])->where('entitySlug', '[a-z0-9-]+')->name('portfolio.index');
 Route::get('/{entitySlug}/portfolio/{itemSlug}', [PortfolioController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'itemSlug' => '[a-z0-9-]+'])->name('portfolio.show');

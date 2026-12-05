@@ -20,7 +20,10 @@
     $lightboxData = $lightbox->map(fn ($i) => ['src' => $i->url(2000), 'srcset' => $i->srcset(), 'alt' => $i->alt, 'caption' => $i->caption])->values()->all();
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
-    :title="$item->title.' — '.($p['label'] ?? 'Portfolio').' '.$entity->name" :description="\Illuminate\Support\Str::limit((string) $item->mission, 155)" :canonical="$item->publicUrl()">
+    :title="$item->seo_title ?: $item->title.' — '.($p['label'] ?? 'Portfolio').' '.$entity->name"
+    :description="$item->seo_description ?: \Illuminate\Support\Str::limit((string) $item->mission, 155)" :canonical="$item->publicUrl()"
+    :image="$item->cover?->url(1200)" og-type="article"
+    :breadcrumbs="[[$entity->name, url($entity->publicPath())], [$p['label'] ?? 'Portfolio', url($entity->slug.'/portfolio')], [$item->title, $item->publicUrl()]]">
     <script type="application/ld+json">{!! json_encode($work, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     <article data-portfolio-current="{{ $item->id }}">
         <header class="container-page grid gap-8 pt-10 pb-10 md:pt-16 lg:grid-cols-12 lg:items-end">

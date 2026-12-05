@@ -30,7 +30,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
 
     protected string $guard_name = 'web';
 
-    protected $fillable = ['name', 'email', 'phone', 'password', 'terms_accepted_at'];
+    protected $fillable = ['name', 'email', 'phone', 'password', 'terms_accepted_at', 'legal_acceptances'];
 
     protected $hidden = ['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'];
 
@@ -39,6 +39,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
         return [
             'email_verified_at' => 'datetime',
             'terms_accepted_at' => 'datetime',
+            'legal_acceptances' => 'array',
             'password' => 'hashed',
             'app_authentication_secret' => 'encrypted',
             'app_authentication_recovery_codes' => 'encrypted:array',

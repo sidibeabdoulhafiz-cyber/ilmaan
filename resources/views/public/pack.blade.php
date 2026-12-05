@@ -4,14 +4,16 @@
         '@context' => 'https://schema.org',
         '@type' => 'Service',
         'name' => $pack->name,
-        'description' => $pack->tagline,
+        'description' => $pack->seo_description ?: $pack->tagline,
         'provider' => ['@type' => 'Organization', 'name' => $entity->name, 'url' => url($entity->publicPath())],
     ];
     if ($pack->price) {
         $offer['offers'] = ['@type' => 'Offer', 'price' => (string) $pack->price, 'priceCurrency' => 'XOF'];
     }
 @endphp
-<x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal" :title="$pack->name.' — '.$entity->name">
+<x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
+    :title="$pack->seo_title ?: $pack->name.' — '.$entity->name" :description="$pack->seo_description ?: $pack->tagline" :canonical="$pack->publicUrl()"
+    :breadcrumbs="[[$entity->name, url($entity->publicPath())], [$pack->name, $pack->publicUrl()]]">
     <script type="application/ld+json">{!! json_encode($offer, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     <section class="hero hero--aurora" aria-labelledby="pack-title">
         <div class="container-page grid gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">

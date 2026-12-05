@@ -25,14 +25,32 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property TrackingMode $tracking_mode
  * @property bool $is_featured
  * @property bool $is_published
+ * @property string|null $seo_title
+ * @property string|null $seo_description
  */
 class Pack extends Model
 {
     protected $fillable = [
         'entity_id', 'name', 'slug', 'tagline', 'description', 'features', 'price', 'delivery_label',
         'delivery_days', 'logo_proposals', 'revisions_included', 'extra_revision_price', 'tracking_mode',
-        'is_featured', 'is_published', 'sort_order',
+        'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description',
     ];
+
+    protected static function booted(): void
+    {
+        // CDC 5: a changed address keeps working through a 301 redirect.
+        static::updated(function (Pack $pack): void {
+            if ($pack->wasChanged('slug')) {
+                $entity = $pack->entity;
+                Redirect::recordMove($entity->slug.'/packs/'.$pack->getOriginal('slug'), $entity->slug.'/packs/'.$pack->slug);
+            }
+        });
+    }
+
+    public function publicUrl(): string
+    {
+        return url($this->entity->slug.'/packs/'.$this->slug);
+    }
 
     protected function casts(): array
     {

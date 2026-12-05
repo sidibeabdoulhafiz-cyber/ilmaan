@@ -1,7 +1,14 @@
-@props(['entity', 'settings', 'entities', 'portal', 'title' => null, 'description' => null, 'canonical' => null])
+@props([
+    'entity', 'settings', 'entities', 'portal', 'title' => null, 'description' => null, 'canonical' => null,
+    'image' => null, 'robots' => null, 'ogType' => 'website', 'breadcrumbs' => [],
+])
 @php
+    // CDC 5: per-page tags with generated defaults (entity settings are editable in the admin).
     $seoTitle = $title ?? $settings->get('seo.title', $entity->name);
     $seoDescription = $description ?? $settings->get('seo.description', $settings->get('signature'));
+    $seoCanonical = $canonical ?? url($entity->publicPath());
+    $seoImage = \App\Support\StructuredData::absolute($image) ?? \App\Support\StructuredData::absolute($settings->get('seo.share_image'));
+    $graph = \App\Support\StructuredData::graph($entity, $settings, $portal, $entities, $breadcrumbs);
     $tokens = $settings->themeTokens();
 @endphp
 <!DOCTYPE html>
@@ -13,7 +20,30 @@
     @if ($seoDescription)
         <meta name="description" content="{{ $seoDescription }}">
     @endif
-    <link rel="canonical" href="{{ $canonical ?? url($entity->publicPath()) }}">
+    @if ($robots)
+        <meta name="robots" content="{{ $robots }}">
+    @endif
+    <link rel="canonical" href="{{ $seoCanonical }}">
+    <meta property="og:type" content="{{ $ogType }}">
+    <meta property="og:site_name" content="{{ $entity->name }}">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    @if ($seoDescription)
+        <meta property="og:description" content="{{ $seoDescription }}">
+    @endif
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    @if ($seoImage)
+        <meta property="og:image" content="{{ $seoImage }}">
+    @endif
+    <meta name="twitter:card" content="{{ $seoImage ? 'summary_large_image' : 'summary' }}">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    @if ($seoDescription)
+        <meta name="twitter:description" content="{{ $seoDescription }}">
+    @endif
+    @if ($seoImage)
+        <meta name="twitter:image" content="{{ $seoImage }}">
+    @endif
+    <script type="application/ld+json">{!! json_encode($graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     <meta name="theme-color" content="#0b1220">
     <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
