@@ -97,3 +97,9 @@ it('applies the hero background style chosen in the settings', function () {
 
     $this->get('/academy')->assertDontSee('hero--aurora', false);
 });
+
+it('never lists an entity twice in the menu', function () {
+    // The group menu already links every entity: no second "Nos entités" list.
+    expect(substr_count($this->get('/')->getContent(), 'menu-link px-0'))->toBe(0)
+        ->and(substr_count($this->get('/creative')->getContent(), 'menu-link px-0'))->toBeGreaterThan(0);
+});
