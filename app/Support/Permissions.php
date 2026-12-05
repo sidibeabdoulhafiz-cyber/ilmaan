@@ -19,6 +19,7 @@ final class Permissions
         'forms' => 'Formulaires et demandes',
         'briefs' => 'Briefs',
         'projects' => 'Projets',
+        'portfolio' => 'Portfolio',
         'quotes' => 'Devis',
         'invoices' => 'Factures',
         'payments' => 'Paiements et frais',

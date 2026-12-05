@@ -41,6 +41,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permissions::for(['forms'], ['view', 'create', 'update', 'export']),
                 Permissions::for(['briefs'], ['view', 'update', 'export']),
                 Permissions::for(['projects'], ['view']),
+                Permissions::for(['portfolio'], ['view', 'create', 'update', 'delete', 'publish', 'export']),
             ));
             $manager->entities()->sync(Entity::query()->where('slug', $slug)->pluck('id'));
         }
@@ -60,7 +61,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $role('communication-manager', 'Responsable communication', true, true)
             ->syncPermissions(Permissions::for(['settings'], ['view', 'update', 'publish']));
         $editor = $role('editor', 'Éditeur', true);
-        $editor->syncPermissions(Permissions::for(['settings'], ['view', 'update']));
+        $editor->syncPermissions(array_merge(Permissions::for(['settings'], ['view', 'update']), Permissions::for(['portfolio'], ['view', 'update'])));
         $editor->entities()->sync(Entity::query()->where('slug', 'creative')->pluck('id'));
     }
 }

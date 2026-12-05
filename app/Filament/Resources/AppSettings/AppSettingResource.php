@@ -55,7 +55,8 @@ class AppSettingResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table
+        // Settings groups grow with every module (CDC 6.3): one page shows them all.
+        return $table->paginationPageOptions([50, 100])->defaultPaginationPageOption(50)
             ->columns([
                 TextColumn::make('entity.name')->label('Entité')->placeholder('Groupe'),
                 TextColumn::make('key')->label('Clé')->searchable(),

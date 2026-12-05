@@ -39,7 +39,7 @@
         </a>
 
         @if ($menu)
-            <nav class="hidden lg:block" aria-label="{{ $settings->get('labels.main_menu', 'Menu principal') }}">
+            <nav class="hidden xl:block" aria-label="{{ $settings->get('labels.main_menu', 'Menu principal') }}">
                 <ul class="flex items-center">
                     @foreach ($menu as $item)
                         <li><a href="{{ $item['url'] ?? '#' }}" class="nav-link" @if (request()->is(ltrim($item['url'] ?? '', '/'))) aria-current="page" @endif>{{ $item['label'] ?? '' }}</a></li>
@@ -49,7 +49,7 @@
         @endif
 
         <div class="ml-auto flex items-center gap-1 sm:gap-2">
-            <details class="relative hidden lg:block" data-menu>
+            <details class="relative hidden xl:block" data-menu>
                 <summary class="nav-link cursor-pointer list-none gap-1.5">{{ $groupLabel }}<svg aria-hidden="true" viewBox="0 0 20 20" class="size-4" fill="currentColor"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z"/></svg></summary>
                 <div class="menu-panel">
                     <p class="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
@@ -64,7 +64,7 @@
             @if (is_array($cta) && filled($cta['label'] ?? null))
                 <a href="{{ $cta['url'] ?? '#' }}" class="btn btn-primary btn-sm hidden sm:inline-flex">{{ $cta['label'] }}<x-ui.icon name="arrow" class="nudge" /></a>
             @endif
-            <button type="button" class="btn btn-ghost btn-sm -mr-2 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" data-open-menu>
+            <button type="button" class="btn btn-ghost btn-sm -mr-2 xl:hidden" aria-controls="mobile-menu" aria-expanded="false" data-open-menu>
                 <span class="sr-only">Ouvrir le menu</span><x-ui.icon name="menu" class="size-6" />
             </button>
         </div>

@@ -80,6 +80,7 @@ class EntitySeeder extends Seeder
                 'menu' => [
                     ['label' => 'Packs', 'url' => '/creative#packs'],
                     ['label' => 'Services', 'url' => '/creative#services'],
+                    ['label' => 'Portfolio', 'url' => '/creative/portfolio'],
                     ['label' => 'Demander un devis', 'url' => '/creative/formulaires/devis'],
                     ['label' => 'Contact', 'url' => '/creative#contact'],
                 ],
@@ -93,6 +94,15 @@ class EntitySeeder extends Seeder
                 'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative/brief'],
                 'secondary_cta' => ['label' => 'Voir les packs', 'url' => '/creative#packs'],
             ],
+            // CDC 10: filter types and the fixed cover ratio, editable in the settings.
+            'portfolio' => [
+                'label' => 'Portfolio',
+                'title' => 'Nos réalisations',
+                'lead' => 'Des marques accompagnées du logo au système complet.',
+                'categories' => ['Logo', 'Charte graphique', 'Affiche', 'Réseaux sociaux'],
+                'cover_ratio' => '4/3',
+                'empty' => 'Nos premières réalisations arrivent bientôt. En attendant, parlez-nous de votre projet.',
+            ],
             'sections' => ['ai' => ['title' => 'ILMAAN et l’IA', 'text' => 'Nous utilisons l’IA pour explorer plus d’idées et gagner du temps. Chaque création est pensée, choisie et validée par nos designers.']],
             'contacts' => ['email' => 'contact.ilmaancreative@gmail.com', 'phones' => ['+225 01 73 34 63 78', '+225 01 42 51 23 47'], 'whatsapp' => null], // whatsapp: Q19
             'footer' => [
@@ -100,6 +110,7 @@ class EntitySeeder extends Seeder
                 'columns' => [['title' => 'Creative', 'links' => [
                     ['label' => 'Nos packs', 'url' => '/creative#packs'],
                     ['label' => 'Nos services', 'url' => '/creative#services'],
+                    ['label' => 'Portfolio', 'url' => '/creative/portfolio'],
                     ['label' => 'Démarrer mon brief', 'url' => '/creative/brief'],
                 ]]],
             ],

@@ -26,7 +26,7 @@
         @endif
     </section>
 
-    <section class="rise rise-2 grid gap-3 sm:grid-cols-3" aria-label="Raccourcis">
+    <section class="rise rise-2 grid gap-3 sm:grid-cols-2" aria-label="Raccourcis">
         <a href="{{ route('client.projects') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
             <span><span class="block text-sm text-muted">Projets</span><span class="text-2xl font-bold tabular-nums">{{ $projectCount }}</span></span>
             <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
@@ -38,6 +38,10 @@
         <a href="{{ route('client.billing') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
             <span><span class="block text-sm text-muted">Reste à payer</span><span class="text-2xl font-bold tabular-nums">{{ Money::fcfa($unpaidTotal) }}</span></span>
             <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+        </a>
+        <a href="{{ route('client.favorites') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+            <span><span class="block text-sm text-muted">Mes favoris</span><span class="text-2xl font-bold tabular-nums">{{ $favoriteCount }}</span></span>
+            <span class="arrow-link"><x-ui.icon name="heart" class="size-5" /></span>
         </a>
     </section>
 </x-layouts.client>

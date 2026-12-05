@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\EntityStatus;
 use App\Models\Entity;
 use App\Models\Pack;
+use App\Models\PortfolioItem;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use Illuminate\Http\Request;
@@ -34,6 +35,8 @@ class PublicSiteController extends Controller
             'entities' => Entity::query()->publiclyListed()->get(),
             'portal' => $this->current->portal(),
             'packs' => Pack::query()->published()->where('entity_id', $entity->id)->get(),
+            'portfolioItems' => PortfolioItem::query()->published()->where('entity_id', $entity->id)
+                ->with('cover', 'entity')->withCount('reactions')->limit(6)->get(),
         ]);
     }
 

@@ -5,11 +5,13 @@ use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\BillingController;
 use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
+use App\Http\Controllers\Client\FavoriteController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\PaymentWebhookController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\WaitlistController;
@@ -42,6 +44,8 @@ Route::middleware('auth:web')->group(function () {
         Route::get('/espace/projets/{project}/etapes/{stage}/apercu', 'preview')->name('client.projects.preview');
         Route::get('/espace/projets/{project}/livraison', 'download')->middleware('throttle:20,1')->name('client.projects.download');
     });
+    Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
+    Route::post('/portfolio/{item}/coeur', [PortfolioController::class, 'react'])->middleware('throttle:30,1')->name('portfolio.react');
     Route::get('/espace/paiements/{payment}/retour', PaymentReturnController::class)
         ->middleware('throttle:30,1')->name('client.payments.return');
 });
@@ -63,6 +67,9 @@ Route::middleware(['signed', 'throttle:30,1'])->group(function () {
     Route::get('/validation/{stage}/apercu', [ProjectValidationController::class, 'preview'])->name('validation.preview');
 });
 
+// CDC 10 view counter: a beacon from the page (no CSRF token on a beacon; counting is harmless and rate-limited).
+Route::post('/portfolio/{item}/vue', [PortfolioController::class, 'view'])->middleware('throttle:60,1')->name('portfolio.view');
+
 Route::get('/paiement-test/{session}', [FakeCheckoutController::class, 'show'])->name('fake-checkout.show');
 Route::post('/paiement-test/{session}', [FakeCheckoutController::class, 'complete'])->name('fake-checkout.complete');
 
@@ -83,6 +90,9 @@ Route::post('/{entitySlug}/formulaires/{formSlug}', [FormController::class, 'sto
     ->where(['entitySlug' => '[a-z0-9-]+', 'formSlug' => '[a-z0-9-]+'])
     ->name('forms.store');
 
+Route::get('/{entitySlug}/portfolio', [PortfolioController::class, 'index'])->where('entitySlug', '[a-z0-9-]+')->name('portfolio.index');
+Route::get('/{entitySlug}/portfolio/{itemSlug}', [PortfolioController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'itemSlug' => '[a-z0-9-]+'])->name('portfolio.show');
 Route::get('/{entitySlug}/brief', BriefLandingController::class)->where('entitySlug', '[a-z0-9-]+')->name('brief.landing');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])

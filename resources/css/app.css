@@ -201,8 +201,8 @@
     .site-header { @apply sticky top-0 z-40 border-b border-transparent bg-surface/90 backdrop-blur-md transition-[border-color] duration-200; }
     .site-header[data-scrolled] { @apply border-line; }
     .brand-mark { @apply grid size-9 place-items-center rounded-[0.4rem] bg-ink text-[0.8rem] font-extrabold tracking-tight text-white; }
-    .nav-link { @apply relative inline-flex min-h-11 items-center px-3 text-[0.95rem] font-medium text-ink-soft transition-colors duration-200 hover:text-ink; }
-    .nav-link::after { content: ''; @apply absolute inset-x-3 bottom-2 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-200 ease-brand; }
+    .nav-link { @apply relative inline-flex min-h-11 items-center px-2.5 whitespace-nowrap text-[0.95rem] font-medium text-ink-soft transition-colors duration-200 hover:text-ink; }
+    .nav-link::after { content: ''; @apply absolute inset-x-2.5 bottom-2 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-200 ease-brand; }
     .nav-link:hover::after, .nav-link[aria-current='page']::after { @apply scale-x-100; }
     .menu-panel { @apply absolute right-0 mt-2 w-72 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-2; box-shadow: var(--ilm-shadow-overlay); }
     .menu-link { @apply flex min-h-11 w-full items-center justify-between rounded-md px-3 font-medium text-ink-soft hover:bg-surface-alt hover:text-ink; }
@@ -258,6 +258,37 @@
     .data-table th { @apply pb-2 text-xs font-semibold tracking-wide text-muted uppercase; }
     .data-table td { @apply border-t border-line py-3; }
     .empty-state { @apply grid justify-items-start gap-2 rounded-[var(--ilm-radius-lg)] border border-dashed border-ink/20 p-6 text-muted; }
+
+    /* ---------- Portfolio (CDC 10) ---------- */
+    .filter-bar { @apply -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0; scrollbar-width: none; }
+    .filter-chip { @apply inline-flex min-h-10 shrink-0 items-center rounded-[var(--ilm-radius)] border border-ink/15 px-3.5 text-sm font-medium text-ink-soft transition-colors duration-150 hover:border-ink/40 hover:text-ink; }
+    .filter-chip[aria-current='true'] { @apply border-ink bg-ink text-white; }
+    .work-grid { @apply grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3; }
+    .work-card { @apply relative grid content-start gap-3; }
+    .work-media { @apply relative overflow-hidden rounded-[var(--ilm-radius-lg)] bg-surface-alt bg-cover bg-center; aspect-ratio: var(--cover-ratio, 4 / 3); }
+    .work-media img { @apply size-full object-cover; transition: transform 600ms var(--ilm-ease); }
+    .work-card:hover .work-media img { transform: scale(1.03); }
+    .seen-dot { @apply absolute top-3 left-3 hidden items-center gap-1.5 rounded-[var(--ilm-radius)] bg-surface/90 px-2 py-1 text-xs font-semibold text-ink backdrop-blur; }
+    .work-card[data-seen] .seen-dot { @apply inline-flex; }
+    .mosaic { columns: 1; column-gap: 1rem; }
+    @media (min-width: 640px) { .mosaic { columns: 2; } }
+    @media (min-width: 1024px) { .mosaic { columns: 3; } .mosaic--wide { columns: 2; } }
+    .mosaic > * { @apply mb-4 block break-inside-avoid; }
+    .mosaic button { @apply block w-full cursor-zoom-in overflow-hidden rounded-[var(--ilm-radius-lg)] bg-surface-alt bg-cover bg-center; }
+    .mosaic img { @apply h-auto w-full; }
+    .before-after { @apply relative overflow-hidden rounded-[var(--ilm-radius-lg)] bg-surface-alt select-none; }
+    .before-after > img { @apply block h-auto w-full; }
+    .before-after .after { @apply absolute inset-0 size-full object-cover; clip-path: inset(0 0 0 var(--split, 50%)); }
+    .before-after .divider { @apply pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow; left: var(--split, 50%); }
+    .before-after input { @apply absolute inset-0 size-full cursor-ew-resize opacity-0; }
+    .before-after .tag { @apply absolute bottom-3 rounded-[var(--ilm-radius)] bg-ink/80 px-2 py-1 text-xs font-semibold text-white; }
+    .lightbox { @apply m-0 size-full max-h-none max-w-none overflow-hidden bg-night/95 p-0 text-white; }
+    .lightbox::backdrop { background: rgb(11 18 32 / 0.9); }
+    .lightbox[open] { @apply grid grid-rows-[auto_1fr_auto]; }
+    .lightbox figure { @apply grid min-h-0 place-items-center px-3 sm:px-16; touch-action: pan-y; }
+    .lightbox img { @apply max-h-[calc(100dvh-9rem)] w-auto max-w-full object-contain; }
+    .lightbox .lb-btn { @apply grid size-12 place-items-center rounded-full text-white transition-colors hover:bg-white/10; }
+    .heart[aria-pressed='true'] svg { fill: currentColor; @apply text-danger; }
 
     /* ---------- Motion ---------- */
     .reveal { opacity: 1; }
