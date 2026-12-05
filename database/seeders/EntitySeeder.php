@@ -59,7 +59,7 @@ class EntitySeeder extends Seeder
                 'background' => 'aurora',
                 'title' => 'ILMAAN : la connaissance au service de la recherche, de l’innovation et des solutions.',
                 'mobile_title' => 'La connaissance au service des solutions.',
-                'text' => 'Un groupe, quatre entités : le branding avec Creative, la formation avec Academy et bientôt l’événementiel avec Sawa et les solutions numériques avec Soft.',
+                'text' => 'Un groupe, quatre entités : le branding avec Creative, la formation avec Academy, les solutions numériques avec Soft et bientôt l’événementiel avec Sawa.',
                 'cta' => ['label' => 'Découvrir nos entités', 'url' => '#entities-title'],
                 'secondary_cta' => ['label' => 'Nous contacter', 'url' => '/formulaires/contact'],
             ],
@@ -152,22 +152,30 @@ class EntitySeeder extends Seeder
             ],
         ]);
 
-        // Given by the owner (05/12/2026): digital products (apps, SaaS, websites). Launch status, texts and palette: Q42.
-        $this->entity('ILMAAN Soft', 'soft', EntityStatus::ComingSoon, 4, false, [
+        // Given by the owner (05/12/2026): digital products (apps, SaaS, websites), open since 05/12/2026. Texts: Q42.
+        $this->entity('ILMAAN Soft', 'soft', EntityStatus::Active, 4, false, [
             'theme' => ['primary' => '#1d5eb8', 'primary-contrast' => '#ffffff', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
-            'seo' => ['title' => 'ILMAAN Soft — Bientôt'],
+            'seo' => ['title' => 'ILMAAN Soft — Applications, SaaS et sites web'],
             'summary' => 'Création de solutions numériques : applications, SaaS et sites web.',
-            'header' => ['logo_text' => 'ILMAAN Soft'],
+            'header' => [
+                'logo_text' => 'ILMAAN Soft',
+                'menu' => [
+                    ['label' => 'Réalisations', 'url' => '/soft/portfolio'],
+                    ['label' => 'Contact', 'url' => '/soft#contact'],
+                ],
+                'cta' => ['label' => 'Parler de mon projet', 'url' => '/soft#contact'],
+            ],
             'hero' => [
                 'background' => 'aurora',
-                'title' => 'ILMAAN Soft arrive bientôt',
-                'text' => 'La création de solutions numériques : applications, SaaS et sites web.',
+                'title' => 'Applications, SaaS et sites web',
+                'text' => 'La création de solutions numériques, de l’idée à la mise en ligne.',
+                'cta' => ['label' => 'Parler de mon projet', 'url' => '/soft#contact'],
+                'secondary_cta' => ['label' => 'Voir nos réalisations', 'url' => '/soft/portfolio'],
             ],
-            'waitlist' => [
-                'title' => 'Soyez prévenu du lancement',
-                'text' => 'Laissez votre email : nous vous écrirons dès l’ouverture.',
-                'cta' => 'M’inscrire à la liste d’attente',
-                'success' => 'Merci, votre inscription est enregistrée.',
+            'portfolio' => [
+                'label' => 'Réalisations',
+                'title' => 'Des plateformes en ligne',
+                'cover_ratio' => '16/10',
             ],
         ]);
 
