@@ -53,6 +53,7 @@ class EntitySeeder extends Seeder
                 ['label' => 'Creative', 'url' => '/creative'],
                 ['label' => 'Academy', 'url' => '/academy'],
                 ['label' => 'Sawa', 'url' => '/sawa'],
+                ['label' => 'Soft', 'url' => '/soft'],
             ]],
             'hero' => [
                 'background' => 'aurora',
@@ -173,19 +174,20 @@ class EntitySeeder extends Seeder
     private function global(array $groups): void
     {
         foreach ($groups as $key => $value) {
-            AppSetting::query()->updateOrCreate(['entity_id' => null, 'key' => $key], ['group' => 'global', 'value' => $value]);
+            // Starting values only: never overwrite what was edited in the admin.
+            AppSetting::query()->firstOrCreate(['entity_id' => null, 'key' => $key], ['group' => 'global', 'value' => $value]);
         }
     }
 
     /** @param  array<string, mixed>  $groups */
     private function entity(string $name, string $slug, EntityStatus $status, int $order, bool $portal, array $groups): Entity
     {
-        $entity = Entity::query()->updateOrCreate(['slug' => $slug], [
+        $entity = Entity::query()->firstOrCreate(['slug' => $slug], [
             'name' => $name, 'status' => $status, 'sort_order' => $order, 'is_portal' => $portal,
         ]);
 
         foreach ($groups as $key => $value) {
-            AppSetting::query()->updateOrCreate(['entity_id' => $entity->id, 'key' => $key], ['group' => $key, 'value' => $value]);
+            AppSetting::query()->firstOrCreate(['entity_id' => $entity->id, 'key' => $key], ['group' => $key, 'value' => $value]);
         }
 
         return $entity;

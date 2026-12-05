@@ -22,7 +22,7 @@
             <nav class="mt-10 grid gap-3" aria-label="Filtrer les réalisations">
                 @if ($categories->count() > 1)
                     <div class="filter-bar">
-                        <a href="{{ $link(['secteur' => $sector]) }}" class="filter-chip" aria-current="{{ $type ? 'false' : 'true' }}">Tous les types</a>
+                        <a href="{{ $link(['secteur' => $sector]) }}" class="filter-chip" aria-current="{{ $type ? 'false' : 'true' }}">{{ $settings->text('portfolio.all_types') }}</a>
                         @foreach ($categories as $category)
                             <a href="{{ $link(['type' => $category, 'secteur' => $sector]) }}" class="filter-chip" aria-current="{{ $type === $category ? 'true' : 'false' }}">{{ $category }}</a>
                         @endforeach
@@ -30,7 +30,7 @@
                 @endif
                 @if ($sectors->count() > 1)
                     <div class="filter-bar">
-                        <a href="{{ $link(['type' => $type]) }}" class="filter-chip" aria-current="{{ $sector ? 'false' : 'true' }}">Tous les secteurs</a>
+                        <a href="{{ $link(['type' => $type]) }}" class="filter-chip" aria-current="{{ $sector ? 'false' : 'true' }}">{{ $settings->text('portfolio.all_sectors') }}</a>
                         @foreach ($sectors as $item)
                             <a href="{{ $link(['type' => $type, 'secteur' => $item]) }}" class="filter-chip" aria-current="{{ $sector === $item ? 'true' : 'false' }}">{{ $item }}</a>
                         @endforeach
@@ -48,13 +48,13 @@
                 </div>
             @elseif ($type || $sector)
                 <div class="empty-state">
-                    <p>Aucune réalisation pour ce filtre.</p>
-                    <a href="{{ $base }}" class="link">Voir toutes les réalisations</a>
+                    <p>{{ $settings->text('portfolio.no_match') }}</p>
+                    <a href="{{ $base }}" class="link">{{ $settings->text('portfolio.see_all') }}</a>
                 </div>
             @else
                 <div class="empty-state">
                     <p>{{ $p['empty'] ?? 'Nos réalisations arrivent bientôt.' }}</p>
-                    <a href="{{ url($entity->slug.'/brief') }}" class="btn btn-primary mt-2">Démarrer mon brief<x-ui.icon name="arrow" class="nudge" /></a>
+                    <a href="{{ url($entity->slug.'/brief') }}" class="btn btn-primary mt-2">{{ $settings->text('portfolio.start_brief') }}<x-ui.icon name="arrow" class="nudge" /></a>
                 </div>
             @endif
         </div>

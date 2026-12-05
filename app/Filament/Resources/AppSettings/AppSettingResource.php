@@ -24,8 +24,8 @@ use Illuminate\Support\Facades\Auth;
 use UnitEnum;
 
 /**
- * Phase 0: raw editor for header / hero / footer / theme settings per entity.
- * Phase 1 replaces it with dedicated forms (CDC 6).
+ * Advanced raw editor (JSON), kept for the administrator only. Day-to-day editing goes through
+ * "Contenus du site" on each entity (EditEntityContent).
  */
 class AppSettingResource extends Resource
 {
@@ -37,7 +37,16 @@ class AppSettingResource extends Resource
 
     protected static ?string $modelLabel = 'réglage';
 
-    protected static ?string $pluralModelLabel = 'réglages';
+    protected static ?string $pluralModelLabel = 'réglages avancés';
+
+    protected static ?string $navigationLabel = 'Réglages avancés';
+
+    protected static ?int $navigationSort = 99;
+
+    public static function canAccess(): bool
+    {
+        return Auth::guard('staff')->user() instanceof User && self::user()->isAdmin();
+    }
 
     public static function form(Schema $schema): Schema
     {

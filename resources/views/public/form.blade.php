@@ -5,7 +5,7 @@
                 <p class="eyebrow rise">{{ $form->request_type->label() }}</p>
                 <h1 class="section-title rise rise-1 mt-3 text-balance">{{ $form->name }}</h1>
                 @if ($form->intro)<p class="rise rise-2 mt-4 text-lg text-muted">{{ $form->intro }}</p>@endif
-                <p class="rise rise-2 mt-6 hidden text-sm text-muted lg:block"><span aria-hidden="true" class="text-accent-text">*</span> Champ obligatoire</p>
+                <p class="rise rise-2 mt-6 hidden text-sm text-muted lg:block"><span aria-hidden="true" class="text-accent-text">*</span> {{ $settings->text('form.required') }}</p>
             </div>
         </header>
 
@@ -14,7 +14,7 @@
             <div role="status" class="card rise grid justify-items-start gap-3 py-10">
                 <span class="grid size-12 place-items-center rounded-full bg-success-soft text-success"><x-ui.icon name="check" class="size-6" /></span>
                 <p class="text-xl font-semibold">{{ $form->confirmation_message ?: 'Merci, votre demande a bien été envoyée.' }}</p>
-                <a href="{{ url($entity->publicPath()) }}" class="arrow-link">Retour au site<x-ui.icon name="arrow" class="nudge" /></a>
+                <a href="{{ url($entity->publicPath()) }}" class="arrow-link">{{ $settings->text('form.back') }}<x-ui.icon name="arrow" class="nudge" /></a>
             </div>
         @else
             <form method="POST" action="{{ $form->publicUrl(submit: true) }}" enctype="multipart/form-data" class="card rise rise-1 grid gap-6 sm:p-8" novalidate data-dynamic-form data-busy>
@@ -26,7 +26,7 @@
                 <div class="hidden" aria-hidden="true"><label>Site web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
                 @if ($errors->any())
-                    <p role="alert" class="alert alert-danger"><x-ui.icon name="alert" class="size-5 shrink-0" />Merci de corriger les champs signalés.</p>
+                    <p role="alert" class="alert alert-danger"><x-ui.icon name="alert" class="size-5 shrink-0" />{{ $settings->text('form.errors') }}</p>
                 @endif
 
                 @foreach ($form->fields as $field)

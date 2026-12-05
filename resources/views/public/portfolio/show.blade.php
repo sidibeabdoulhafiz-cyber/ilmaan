@@ -61,7 +61,7 @@
         <section class="section container-page grid gap-12 lg:grid-cols-12" aria-label="Le projet">
             <div class="lg:col-span-7">
                 @if ($item->mission)
-                    <h2 class="eyebrow">Mission</h2>
+                    <h2 class="eyebrow">{{ $settings->text('portfolio.mission') }}</h2>
                     <p class="mt-4 text-xl leading-relaxed text-ink-soft whitespace-pre-line">{{ $item->mission }}</p>
                 @endif
                 @if ($item->testimonial)
@@ -76,7 +76,7 @@
                     <div class="flex justify-between gap-4 border-t border-line py-4"><dt class="text-muted">{{ $label }}</dt><dd class="text-right font-semibold">{{ $value }}</dd></div>
                 @endforeach
                 @if ($item->deliverables)
-                    <div class="border-t border-line py-4"><dt class="text-muted">Livrables</dt>
+                    <div class="border-t border-line py-4"><dt class="text-muted">{{ $settings->text('portfolio.deliverables') }}</dt>
                         <dd class="mt-2 flex flex-wrap gap-2">@foreach ($item->deliverables as $deliverable)<span class="badge">{{ $deliverable }}</span>@endforeach</dd></div>
                 @endif
             </dl>
@@ -95,8 +95,8 @@
                         <img src="{{ $before->url(1200) }}" srcset="{{ $before->srcset() }}" sizes="(min-width:1024px) 1024px, 100vw" width="{{ $before->width }}" height="{{ $before->height }}" alt="{{ $before->alt }}" loading="lazy" decoding="async">
                         <img class="after" src="{{ $after->url(1200) }}" srcset="{{ $after->srcset() }}" sizes="(min-width:1024px) 1024px, 100vw" alt="{{ $after->alt }}" loading="lazy" decoding="async">
                         <span class="divider" aria-hidden="true"></span>
-                        <span class="tag left-3">Avant</span><span class="tag right-3">Après</span>
-                        <label class="sr-only" for="ba-{{ $album->id }}">Comparer avant et après</label>
+                        <span class="tag left-3">{{ $settings->text('portfolio.before') }}</span><span class="tag right-3">{{ $settings->text('portfolio.after') }}</span>
+                        <label class="sr-only" for="ba-{{ $album->id }}">{{ $settings->text('portfolio.compare') }}</label>
                         <input id="ba-{{ $album->id }}" type="range" min="0" max="100" value="50">
                     </div>
                 @else
@@ -118,7 +118,7 @@
 
     @if ($related->isNotEmpty())
         <section class="section border-t border-line container-page" aria-labelledby="related-title" style="--cover-ratio: {{ $ratio }}">
-            <h2 id="related-title" class="section-title">Autres réalisations</h2>
+            <h2 id="related-title" class="section-title">{{ $settings->text('portfolio.related') }}</h2>
             <div class="work-grid mt-10">
                 @foreach ($related as $other)@include('partials.portfolio-card', ['item' => $other])@endforeach
             </div>

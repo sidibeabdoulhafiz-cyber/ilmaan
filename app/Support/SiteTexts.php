@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Short public texts written in the page templates, made editable per entity (setting "texts").
+ * Each entry: section => [key => [admin label, default text]]. An empty field falls back to the default.
+ */
+final class SiteTexts
+{
+    /** @var array<string, array{label: string, texts: array<string, array{0: string, 1: string}>}> */
+    public const SECTIONS = [
+        'brief' => ['label' => 'Page « Démarrer mon brief »', 'texts' => [
+            'eyebrow' => ['Petit titre', 'Brief'],
+            'title' => ['Titre', 'Parlez-nous de votre projet'],
+            'lead' => ['Introduction', 'Une question à la fois, environ 10 minutes. Vos réponses sont enregistrées au fur et à mesure : vous pouvez reprendre plus tard.'],
+            'sign_in_note' => ['Note de connexion', 'Vous serez invité à vous connecter ou à créer votre compte avant de commencer.'],
+            'choose' => ['Titre de la liste', 'Choisissez votre besoin'],
+            'chosen_pack' => ['Pack choisi (avant le nom)', 'Pack choisi :'],
+        ]],
+        'portfolio' => ['label' => 'Portfolio', 'texts' => [
+            'all_types' => ['Filtre : tous les types', 'Tous les types'],
+            'all_sectors' => ['Filtre : tous les secteurs', 'Tous les secteurs'],
+            'no_match' => ['Aucun résultat pour un filtre', 'Aucune réalisation pour ce filtre.'],
+            'see_all' => ['Lien : toutes les réalisations', 'Voir toutes les réalisations'],
+            'start_brief' => ['Bouton : démarrer un brief', 'Démarrer mon brief'],
+            'mission' => ['Titre : mission', 'Mission'],
+            'deliverables' => ['Titre : livrables', 'Livrables'],
+            'before' => ['Étiquette : avant', 'Avant'],
+            'after' => ['Étiquette : après', 'Après'],
+            'compare' => ['Curseur avant / après (lecteurs d’écran)', 'Comparer avant et après'],
+            'related' => ['Titre : autres réalisations', 'Autres réalisations'],
+            'home_link' => ['Lien de la section d’accueil', 'Tout le portfolio'],
+        ]],
+        'contact' => ['label' => 'Bandeau contact', 'texts' => [
+            'title' => ['Titre', 'Parlons de votre projet.'],
+            'brief_label' => ['Bouton brief', 'Démarrer mon brief'],
+        ]],
+        'form' => ['label' => 'Formulaires', 'texts' => [
+            'required' => ['Mention des champs obligatoires', 'Champ obligatoire'],
+            'back' => ['Lien de retour', 'Retour au site'],
+            'errors' => ['Message d’erreur', 'Merci de corriger les champs signalés.'],
+        ]],
+        'legal' => ['label' => 'Pages légales', 'texts' => [
+            'nav_title' => ['Titre du menu latéral', 'Informations légales'],
+            'pending_title' => ['Texte en attente : titre', 'Ce texte est en cours de rédaction.'],
+            'pending_text' => ['Texte en attente : explication', 'Il sera publié ici après relecture.'],
+            'pending_contact' => ['Texte en attente : contact', 'Pour toute question, écrivez-nous :'],
+            'updated' => ['Date de mise à jour (avant la date)', 'Dernière mise à jour le'],
+            'addition' => ['Titre des dispositions de l’entité (avant le nom)', 'Dispositions propres à'],
+        ]],
+    ];
+
+    public static function default(string $key): string
+    {
+        [$section, $name] = array_pad(explode('.', $key, 2), 2, '');
+
+        return self::SECTIONS[$section]['texts'][$name][1] ?? '';
+    }
+}
