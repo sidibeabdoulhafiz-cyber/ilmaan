@@ -79,6 +79,7 @@ class SubmitBrief
         $staff = User::permission('briefs.update')->get()
             ->filter(fn (User $u): bool => $u->isTeamMember() && $u->canAccessEntity($brief->entity_id));
 
-        return $staff->isNotEmpty() ? $staff->values() : User::role(Role::ADMIN)->get();
+        // Administrators always receive every brief too (owner, 05/12/2026).
+        return $staff->merge(User::role(Role::ADMIN)->get())->unique('id')->values();
     }
 }

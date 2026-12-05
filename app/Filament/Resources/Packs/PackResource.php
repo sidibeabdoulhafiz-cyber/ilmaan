@@ -8,6 +8,7 @@ use App\Filament\Components\SeoSection;
 use App\Filament\Resources\Packs\Pages\CreatePack;
 use App\Filament\Resources\Packs\Pages\EditPack;
 use App\Filament\Resources\Packs\Pages\ListPacks;
+use App\Models\BriefTemplate;
 use App\Models\Entity;
 use App\Models\Pack;
 use App\Models\PackCategory;
@@ -54,6 +55,10 @@ class PackResource extends Resource
                     ->options(fn (callable $get) => PackCategory::query()->where('entity_id', $get('entity_id'))->orderBy('sort_order')->pluck('name', 'id'))
                     ->rule(fn (callable $get) => Rule::exists('pack_categories', 'id')->where('entity_id', $get('entity_id')))
                     ->helperText('Les packs sont regroupés par catégorie sur le site.'),
+                Select::make('brief_template_id')->label('Questionnaire du brief')
+                    ->options(fn (callable $get) => BriefTemplate::query()->where('entity_id', $get('entity_id'))->orderBy('sort_order')->pluck('name', 'id'))
+                    ->rule(fn (callable $get) => Rule::exists('brief_templates', 'id')->where('entity_id', $get('entity_id')))
+                    ->helperText('Le client qui choisit ce pack arrive directement sur ce questionnaire. Vide : celui de la catégorie s’il n’y en a qu’un, sinon le client choisit.'),
                 TextInput::make('name')->label('Nom')->required()->maxLength(80),
                 TextInput::make('slug')->label('Adresse')->required()->regex('/^[a-z0-9-]+$/')->maxLength(80),
                 TextInput::make('tagline')->label('Promesse')->maxLength(160),

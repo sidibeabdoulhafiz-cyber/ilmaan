@@ -38,6 +38,7 @@ Route::middleware('auth:web')->group(function () {
         Route::get('/espace/briefs/nouveau', 'start')->middleware('throttle:20,1')->name('client.briefs.start');
         Route::get('/espace/briefs/{brief}', 'show')->name('client.briefs.show');
         Route::get('/espace/briefs/{brief}/synthese', 'pdf')->name('client.briefs.pdf');
+        Route::delete('/espace/briefs/{brief}', 'destroy')->name('client.briefs.destroy');
     });
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/espace/projets', 'index')->name('client.projects');

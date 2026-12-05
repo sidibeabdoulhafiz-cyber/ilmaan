@@ -37,6 +37,8 @@ class CreativeCatalogSeeder extends Seeder
         foreach ($packs as $i => [$name, $slug, $tagline, $delivery, $days, $logos, $revisions]) {
             Pack::query()->firstOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
                 'pack_category_id' => $branding->id,
+                // The brief a chosen pack opens directly, read from its promise: a logo, or a full identity (D026).
+                'brief_template_id' => BriefTemplate::query()->where('entity_id', $creative->id)->where('slug', $slug === 'starter' ? 'logo' : 'identite-complete')->value('id'),
                 'name' => $name,
                 'tagline' => $tagline,
                 'features' => null, // detailed deliverables: TODO(owner) Q03

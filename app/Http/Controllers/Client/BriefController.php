@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class BriefController extends Controller
@@ -54,6 +55,16 @@ class BriefController extends Controller
             'brief' => $brief->load('template', 'pack'),
             'summary' => $brief->isEditable() ? [] : BriefSummary::sections($brief),
         ]);
+    }
+
+    /** Deletes an unsent draft with its answers (cascade) and its uploaded files. */
+    public function destroy(Brief $brief): RedirectResponse
+    {
+        Gate::authorize('delete', $brief);
+        Storage::disk('local')->deleteDirectory('brief-uploads/'.$brief->id);
+        $brief->delete();
+
+        return redirect()->route('client.briefs')->with('status', __('client.brief_deleted'));
     }
 
     public function pdf(Brief $brief): Response

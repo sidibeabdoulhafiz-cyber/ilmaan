@@ -35,6 +35,10 @@
                     <div>
                         <p class="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{{ $settings->get('labels.contact', 'Contact') }}</p>
                         <ul class="mt-3 grid gap-1 text-sm">
+                            {{-- WhatsApp first: the channel clients use most (owner, 05/12/2026). Number set in the admin (Q19). --}}
+                            @if (filled($contacts['whatsapp'] ?? null))
+                                <li><a href="https://wa.me/{{ preg_replace('/\D/', '', (string) $contacts['whatsapp']) }}" target="_blank" rel="noopener noreferrer" class="tap inline-flex items-center gap-2 font-semibold text-white tabular-nums" aria-label="{{ $settings->get('labels.whatsapp', 'Écrire sur WhatsApp') }} : {{ $contacts['whatsapp'] }}"><x-ui.icon name="whatsapp" class="size-5" />{{ $contacts['whatsapp'] }}</a></li>
+                            @endif
                             @if (! empty($contacts['email']))<li><a href="mailto:{{ $contacts['email'] }}" class="tap [overflow-wrap:anywhere]">{{ $contacts['email'] }}</a></li>@endif
                             @foreach ((array) ($contacts['phones'] ?? []) as $phone)
                                 <li><a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" class="tap tabular-nums">{{ $phone }}</a></li>
