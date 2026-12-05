@@ -120,4 +120,11 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    | Team panel: the authenticator app (TOTP) is always required in production.
+    | Elsewhere it is optional, unless this is set to true (staging, tests).
+    */
+
+    'staff_mfa_required' => (bool) env('STAFF_MFA_REQUIRED', false),
+
 ];
