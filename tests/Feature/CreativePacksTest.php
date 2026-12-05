@@ -51,12 +51,13 @@ it('groups packs by category and never mixes branding with the tournament packs'
 });
 
 it('only offers the questionnaires and packs that fit the chosen pack category', function () {
-    $this->get('/creative/brief?pack=tournoi-royal')->assertOk()
-        ->assertSee('Pack choisi : Royal')
-        ->assertSee('Tournoi')
-        ->assertDontSee('Charte graphique');
-
     $tournament = BriefTemplate::where('slug', 'tournoi')->firstOrFail();
+    $royal = Pack::where('slug', 'tournoi-royal')->firstOrFail();
+
+    // The category's only questionnaire opens straight away (D026).
+    $this->get('/creative/brief?pack=tournoi-royal')
+        ->assertRedirect(route('client.briefs.start', ['template' => $tournament->id, 'pack' => $royal->id]));
+
     $other = BriefTemplate::where('slug', 'autre')->firstOrFail();
 
     expect(Pack::query()->forBriefTemplate($tournament->id)->pluck('slug')->all())

@@ -103,3 +103,13 @@ it('never lists an entity twice in the menu', function () {
     expect(substr_count($this->get('/')->getContent(), 'menu-link px-0'))->toBe(0)
         ->and(substr_count($this->get('/creative')->getContent(), 'menu-link px-0'))->toBeGreaterThan(0);
 });
+
+it('shows a WhatsApp button in the footer only once a number is set', function () {
+    $this->get('/creative')->assertDontSee('wa.me/', false);
+
+    $creative = Entity::where('slug', 'creative')->firstOrFail();
+    $contacts = AppSetting::where('entity_id', $creative->id)->where('key', 'contacts')->firstOrFail();
+    $contacts->update(['value' => [...$contacts->value, 'whatsapp' => '+225 07 00 00 00 00']]);
+
+    $this->get('/creative')->assertSee('https://wa.me/2250700000000', false);
+});

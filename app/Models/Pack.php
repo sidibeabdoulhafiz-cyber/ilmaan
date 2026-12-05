@@ -28,13 +28,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $pack_category_id
  * @property string|null $volume_label
  * @property-read PackCategory|null $category
+ * @property int|null $brief_template_id
+ * @property-read BriefTemplate|null $briefTemplate
  * @property string|null $seo_title
  * @property string|null $seo_description
  */
 class Pack extends Model
 {
     protected $fillable = [
-        'entity_id', 'pack_category_id', 'name', 'slug', 'tagline', 'description', 'features', 'price', 'delivery_label',
+        'entity_id', 'pack_category_id', 'brief_template_id', 'name', 'slug', 'tagline', 'description', 'features', 'price', 'delivery_label',
         'delivery_days', 'logo_proposals', 'revisions_included', 'extra_revision_price', 'tracking_mode',
         'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description', 'volume_label',
     ];
@@ -76,6 +78,26 @@ class Pack extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(PackCategory::class, 'pack_category_id');
+    }
+
+    /** @return BelongsTo<BriefTemplate, $this> */
+    public function briefTemplate(): BelongsTo
+    {
+        return $this->belongsTo(BriefTemplate::class);
+    }
+
+    /**
+     * The questionnaire this pack opens: its own, or the only one of its category. Null when the client must choose.
+     */
+    public function directBriefTemplate(): ?BriefTemplate
+    {
+        $own = $this->briefTemplate;
+        if ($own !== null && $own->is_active) {
+            return $own;
+        }
+        $linked = $this->category?->briefTemplates->where('is_active', true)->values();
+
+        return $linked !== null && $linked->count() === 1 ? $linked->first() : null;
     }
 
     /**

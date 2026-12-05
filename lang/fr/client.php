@@ -29,6 +29,11 @@ return [
     'brief_pack' => 'Pack : :name',
     'brief_sent' => 'Envoyé le :date. Nous revenons vers vous rapidement.',
     'brief_pdf' => 'Télécharger la synthèse (PDF)',
+    'brief_delete' => 'Supprimer',
+    'brief_delete_label' => 'Supprimer le brouillon « :name »',
+    'brief_delete_confirm' => 'Confirmer la suppression',
+    'brief_delete_hint' => 'Le brouillon et ses réponses seront effacés.',
+    'brief_deleted' => 'Brouillon supprimé.',
 
     // Projects
     'projects_title' => 'Mes projets',

@@ -114,3 +114,13 @@ Le bandeau fin aux trois couleurs essayé en haut des pages a été retiré à l
 Quand le client vient d'un pack, le pack et le budget ne sont pas redemandés. Un questionnaire avec lequel un brief a déjà été envoyé n'est pas modifié par la migration : les réponses envoyées restent lisibles.
 
 Le brief logo depuis un pack compte 8 à 9 questions, et le brief tournoi depuis un pack 7 à 8 (au lieu d'environ 20).
+
+## D026 — Pack choisi : brief direct, réponse de l'admin, brouillons supprimables (05/12/2026)
+
+Quand un visiteur choisit un pack, il arrive directement sur le questionnaire du pack, sans écran de choix. Chaque pack peut désigner son questionnaire dans l'admin (« Questionnaire du brief »). Sans questionnaire désigné, on prend celui de sa catégorie s'il n'y en a qu'un ; sinon, l'écran de choix reste. Valeurs de départ, lues dans la promesse des packs : Starter → Logo ; Essentiel, Premium et Signature → Identité complète ; packs tournoi → Tournoi.
+
+Chaque brief envoyé est notifié à l'équipe de l'entité et, toujours, aux administrateurs. Depuis la fiche du brief, l'admin peut « Répondre au client » : le message rejoint la discussion du projet et le client le reçoit par email.
+
+Le client peut supprimer ses brouillons (réponses et fichiers compris). Un brief envoyé ne se supprime pas : il a ouvert un devis et un projet.
+
+Le pied de page affiche un bouton WhatsApp dès qu'un numéro est saisi dans l'admin (Contacts). Le numéro reste à confirmer (Q19).

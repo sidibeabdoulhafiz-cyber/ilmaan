@@ -5,7 +5,7 @@ namespace App\Policies;
 use App\Models\Brief;
 use App\Models\User;
 
-/** The client edits only their own draft; staff read briefs of their entities. */
+/** The client edits or deletes only their own draft; staff read briefs of their entities. */
 class BriefPolicy
 {
     public function viewAny(User $user): bool
@@ -35,8 +35,9 @@ class BriefPolicy
         return false;
     }
 
+    /** The client may throw away their own unsent draft; a sent brief is kept (it opened a quote and a project). */
     public function delete(User $user, Brief $brief): bool
     {
-        return false;
+        return $brief->user_id === $user->id && $brief->isEditable();
     }
 }

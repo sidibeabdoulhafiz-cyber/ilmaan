@@ -8,9 +8,11 @@ use App\Livewire\BriefWizard;
 use App\Models\Brief;
 use App\Models\BriefTemplate;
 use App\Models\Pack;
+use App\Models\Project;
 use App\Models\Quote;
 use App\Models\User;
 use App\Notifications\BriefSubmitted;
+use App\Notifications\ProjectMessage;
 use App\Support\BriefSummary;
 use Database\Seeders\DatabaseSeeder;
 use Filament\Facades\Filament;
@@ -37,7 +39,11 @@ function startBrief(User $client, BriefTemplate $template, ?Pack $pack = null): 
 
 it('lists the service templates and sends guests to sign in before starting', function () {
     $this->get('/creative/brief')->assertOk()->assertSee('Logo')->assertSee('Affiche');
-    // A branding pack only opens the branding questionnaires.
+    // A chosen pack goes straight to its own questionnaire, with no screen in between (D026).
+    $starter = Pack::where('slug', 'starter')->firstOrFail();
+    $this->get('/creative/brief?pack=starter')->assertRedirect(route('client.briefs.start', ['template' => $this->logo->id, 'pack' => $starter->id]));
+    // A pack with no questionnaire of its own and several possible ones still shows the choice.
+    $starter->update(['brief_template_id' => null]);
     $this->get('/creative/brief?pack=starter')->assertOk()->assertSee('Logo')->assertDontSee('Affiche')->assertSee('Pack choisi : Starter');
     $this->get(route('client.briefs.start', ['template' => $this->logo->id]))->assertRedirect(route('login'));
 });
@@ -144,6 +150,7 @@ it('submits a complete brief: locked, team notified, draft quote from the pack, 
         ->and($brief->quote_id)->toBe($quote->id)
         ->and($quote->total)->toBe(150000);
     Notification::assertSentTo(User::where('email', 'creative@ilmaan.test')->firstOrFail(), BriefSubmitted::class);
+    Notification::assertSentTo(User::where('email', 'admin@ilmaan.test')->firstOrFail(), BriefSubmitted::class); // every brief reaches the admin
 
     $this->get(route('client.briefs.show', $brief))->assertOk()->assertSee('Moderne, Minimaliste');
     $this->get(route('client.briefs.pdf', $brief))->assertOk()->assertHeader('content-type', 'application/pdf');
@@ -190,4 +197,37 @@ it('shows submitted briefs to the entity team with their answers', function () {
     livewire(ListBriefs::class)->assertCanSeeTableRecords([$brief]);
     livewire(ViewBrief::class, ['record' => $brief->id])->assertSee('Maison Awa')->callAction('validate');
     expect($brief->fresh()->status)->toBe(BriefStatus::Validated);
+});
+
+it('lets the administrator answer a brief: the reply joins the project thread and the client is emailed', function () {
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
+    $brief = startBrief($this->client, $this->logo);
+    foreach (['company_name' => 'Maison Awa', 'activity' => 'Jus', 'logo_text' => 'Maison Awa', 'has_logo' => 'Non'] as $name => $value) {
+        $brief->answers()->create(['brief_question_id' => $this->logo->questions()->where('name', $name)->value('id'), 'value' => $value]);
+    }
+    app(SubmitBrief::class)($brief);
+    $project = Project::where('brief_id', $brief->id)->sole();
+
+    $this->actingAs(User::where('email', 'admin@ilmaan.test')->firstOrFail(), 'staff');
+    livewire(ViewBrief::class, ['record' => $brief->id])
+        ->callAction('reply', ['body' => 'Merci, nous démarrons lundi.'])
+        ->assertHasNoActionErrors();
+
+    expect($project->comments()->sole())->body->toBe('Merci, nous démarrons lundi.')->from_team->toBeTrue();
+    Notification::assertSentTo($this->client, ProjectMessage::class);
+});
+
+it('lets a client delete their own draft, never a sent brief or someone else’s', function () {
+    $brief = startBrief($this->client, $this->logo);
+    Storage::disk('local')->put('brief-uploads/'.$brief->id.'/logo.png', 'x');
+
+    $this->actingAs(User::factory()->create())->delete(route('client.briefs.destroy', $brief))->assertForbidden();
+    $this->actingAs($this->client)->get(route('client.briefs'))->assertSee('Supprimer');
+    $this->delete(route('client.briefs.destroy', $brief))->assertRedirect(route('client.briefs'));
+    expect(Brief::find($brief->id))->toBeNull();
+    Storage::disk('local')->assertMissing('brief-uploads/'.$brief->id.'/logo.png');
+
+    $sent = startBrief($this->client, $this->logo);
+    $sent->forceFill(['status' => BriefStatus::Submitted])->save();
+    $this->delete(route('client.briefs.destroy', $sent))->assertForbidden();
 });
