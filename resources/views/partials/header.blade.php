@@ -9,6 +9,10 @@
     $accountUrl = auth('web')->check() ? route('client.dashboard') : route('login');
     $accountLabel = $settings->get('labels.account', 'Espace client');
     $groupLabel = $settings->get('labels.group_switcher', 'Groupe ILMAAN');
+    // The entity switcher only lists what the menu does not already link to (the group menu links every entity).
+    $menuPaths = collect($menu)->map(fn ($item): string => '/'.trim((string) parse_url((string) ($item['url'] ?? ''), PHP_URL_PATH), '/'))->all();
+    $switcher = $entities->reject(fn ($other): bool => in_array('/'.trim($other->publicPath(), '/'), $menuPaths, true));
+    $showSwitcher = $switcher->reject(fn ($other): bool => $other->is($entity))->isNotEmpty();
 @endphp
 @if ($badgeVisible)
     <div class="topbar">
@@ -47,17 +51,19 @@
         @endif
 
         <div class="ml-auto flex items-center gap-1 sm:gap-2">
+            @if ($showSwitcher)
             <details class="relative hidden xl:block" data-menu>
                 <summary class="nav-link cursor-pointer list-none gap-1.5">{{ $groupLabel }}<svg aria-hidden="true" viewBox="0 0 20 20" class="size-4" fill="currentColor"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z"/></svg></summary>
                 <div class="menu-panel">
                     <p class="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
                     <ul class="grid">
-                        @foreach ($entities as $other)
+                        @foreach ($switcher as $other)
                             <li><a href="{{ url($other->publicPath()) }}" class="menu-link" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
                         @endforeach
                     </ul>
                 </div>
             </details>
+            @endif
             <a href="{{ $accountUrl }}" class="nav-link hidden sm:inline-flex">{{ $accountLabel }}</a>
             @if (is_array($cta) && filled($cta['label'] ?? null))
                 <a href="{{ $cta['url'] ?? '#' }}" class="btn btn-primary btn-sm hidden sm:inline-flex">{{ $cta['label'] }}<x-ui.icon name="arrow" class="nudge" /></a>
@@ -82,12 +88,14 @@
             @endforeach
             <li><a href="{{ $accountUrl }}" class="sheet-link">{{ $accountLabel }}<x-ui.icon name="arrow" class="size-5 text-muted" /></a></li>
         </ul>
-        <p class="mt-8 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
-        <ul class="mt-2 grid gap-1">
-            @foreach ($entities as $other)
-                <li><a href="{{ url($other->publicPath()) }}" class="menu-link px-0 text-base" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
-            @endforeach
-        </ul>
+        @if ($showSwitcher)
+            <p class="mt-8 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
+            <ul class="mt-2 grid gap-1">
+                @foreach ($switcher as $other)
+                    <li><a href="{{ url($other->publicPath()) }}" class="menu-link px-0 text-base" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
+                @endforeach
+            </ul>
+        @endif
     </nav>
     @if (is_array($cta) && filled($cta['label'] ?? null))
         <div class="container-page border-t border-line py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
