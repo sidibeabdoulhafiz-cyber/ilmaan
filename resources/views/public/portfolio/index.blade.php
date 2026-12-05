@@ -7,7 +7,7 @@
     $sector = $filters['secteur'] ?? null;
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
-    :title="($p['title'] ?? 'Portfolio').' — '.$entity->name" :description="$p['lead'] ?? null" :canonical="$base"
+    :title="($p['title'] ?? 'Portfolio').' — '.$entity->name" :description="($p['lead'] ?? null) ?: ($p['title'] ?? 'Réalisations').(preg_match('/^[aeiouyhâéèêîôû]/iu', $entity->name) ? ' d’' : ' de ').$entity->name.($items->isNotEmpty() ? ' : '.$items->take(3)->pluck('title')->join(', ').'.' : '.')" :canonical="$base"
     :breadcrumbs="[[$entity->name, url($entity->publicPath())], [$p['label'] ?? 'Portfolio', $base]]">
     <section class="section container-page" aria-labelledby="portfolio-title" style="--cover-ratio: {{ $ratio }}">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">

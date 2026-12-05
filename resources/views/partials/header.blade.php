@@ -9,10 +9,14 @@
     $accountUrl = auth('web')->check() ? route('client.dashboard') : route('login');
     $accountLabel = $settings->get('labels.account', 'Espace client');
     $groupLabel = $settings->get('labels.group_switcher', 'Groupe ILMAAN');
-    // The entity switcher only lists what the menu does not already link to (the group menu links every entity).
+    // The entity switcher only lists what is not already in sight: not the current entity (the logo links to it),
+    // not what the menu already links to. A single entity left is a plain link, not a one-item drop-down.
     $menuPaths = collect($menu)->map(fn ($item): string => '/'.trim((string) parse_url((string) ($item['url'] ?? ''), PHP_URL_PATH), '/'))->all();
-    $switcher = $entities->reject(fn ($other): bool => in_array('/'.trim($other->publicPath(), '/'), $menuPaths, true));
-    $showSwitcher = $switcher->reject(fn ($other): bool => $other->is($entity))->isNotEmpty();
+    $switcher = $entities->reject(fn ($other): bool => $other->is($entity) || in_array('/'.trim($other->publicPath(), '/'), $menuPaths, true))->values();
+    $showSwitcher = $switcher->count() > 1;
+    $extraEntity = $switcher->count() === 1 ? $switcher->first() : null;
+    // Written like the menu next to it ("Company", not "ILMAAN Company" beside "Creative").
+    $extraLabel = $extraEntity ? (\Illuminate\Support\Str::after($extraEntity->name, \Illuminate\Support\Str::before($logoText, ' ').' ') ?: $extraEntity->name) : null;
 @endphp
 @if ($badgeVisible)
     <div class="topbar">
@@ -46,6 +50,9 @@
                     @foreach ($menu as $item)
                         <li><a href="{{ $item['url'] ?? '#' }}" class="nav-link" @if (request()->is(ltrim($item['url'] ?? '', '/'))) aria-current="page" @endif>{{ $item['label'] ?? '' }}</a></li>
                     @endforeach
+                    @if ($extraEntity)
+                        <li><a href="{{ url($extraEntity->publicPath()) }}" class="nav-link">{{ $extraLabel }}</a></li>
+                    @endif
                 </ul>
             </nav>
         @endif
@@ -58,7 +65,7 @@
                     <p class="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
                     <ul class="grid">
                         @foreach ($switcher as $other)
-                            <li><a href="{{ url($other->publicPath()) }}" class="menu-link" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
+                            <li><a href="{{ url($other->publicPath()) }}" class="menu-link">{{ $other->name }}</a></li>
                         @endforeach
                     </ul>
                 </div>
@@ -86,13 +93,16 @@
             @foreach ($menu as $item)
                 <li><a href="{{ $item['url'] ?? '#' }}" class="sheet-link" data-close-menu>{{ $item['label'] ?? '' }}<x-ui.icon name="arrow" class="size-5 text-muted" /></a></li>
             @endforeach
+            @if ($extraEntity)
+                <li><a href="{{ url($extraEntity->publicPath()) }}" class="sheet-link">{{ $extraLabel }}<x-ui.icon name="arrow" class="size-5 text-muted" /></a></li>
+            @endif
             <li><a href="{{ $accountUrl }}" class="sheet-link">{{ $accountLabel }}<x-ui.icon name="arrow" class="size-5 text-muted" /></a></li>
         </ul>
         @if ($showSwitcher)
             <p class="mt-8 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{{ $settings->get('labels.our_entities', 'Nos entités') }}</p>
             <ul class="mt-2 grid gap-1">
                 @foreach ($switcher as $other)
-                    <li><a href="{{ url($other->publicPath()) }}" class="menu-link px-0 text-base" @if ($other->is($entity)) aria-current="page" @endif>{{ $other->name }}</a></li>
+                    <li><a href="{{ url($other->publicPath()) }}" class="menu-link px-0 text-base">{{ $other->name }}</a></li>
                 @endforeach
             </ul>
         @endif

@@ -5,7 +5,9 @@
 @php
     // CDC 5: per-page tags with generated defaults (entity settings are editable in the admin).
     $seoTitle = $title ?? $settings->get('seo.title', $entity->name);
-    $seoDescription = $description ?? $settings->get('seo.description', $settings->get('signature'));
+    // Each page its own description: the page's, else the entity's (SEO field, then its hero text), the group signature last.
+    $seoDescription = $description ?: ($settings->get('seo.description') ?: ($settings->get('hero.text') ?: $settings->get('signature')));
+    $seoDescription = $seoDescription ? \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $seoDescription))), 160) : null;
     $seoCanonical = $canonical ?? url($entity->publicPath());
     $seoImage = \App\Support\StructuredData::absolute($image) ?? \App\Support\StructuredData::absolute($settings->get('seo.share_image'));
     // No picture uploaded: the one drawn in the entity's colours (Q40), so every shared link shows a large image.
