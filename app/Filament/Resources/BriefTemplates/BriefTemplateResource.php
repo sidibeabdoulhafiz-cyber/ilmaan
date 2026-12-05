@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\BriefTemplates;
 
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\BriefTemplates\Pages\CreateBriefTemplate;
 use App\Filament\Resources\BriefTemplates\Pages\EditBriefTemplate;
 use App\Filament\Resources\BriefTemplates\Pages\ListBriefTemplates;
@@ -29,6 +30,8 @@ use UnitEnum;
 /** CDC 8.2: brief templates per service — questions, order, conditions, help and examples. */
 class BriefTemplateResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = BriefTemplate::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
@@ -38,6 +41,8 @@ class BriefTemplateResource extends Resource
     protected static ?string $modelLabel = 'modèle de brief';
 
     protected static ?string $pluralModelLabel = 'modèles de brief';
+
+    protected static ?string $navigationLabel = 'Modèles de brief';
 
     protected static ?int $navigationSort = 4;
 

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\FormSubmissions;
 use App\Actions\Forms\ConvertSubmissionToQuote;
 use App\Enums\FieldType;
 use App\Enums\SubmissionStatus;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\FormSubmissions\Pages\ListFormSubmissions;
 use App\Filament\Resources\FormSubmissions\Pages\ViewFormSubmission;
 use App\Filament\Resources\Quotes\QuoteResource;
@@ -33,6 +34,8 @@ use UnitEnum;
 /** CDC 8.1 follow-up: statuses, internal notes, one-click conversion, CSV export. */
 class FormSubmissionResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = FormSubmission::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedInboxArrowDown;
@@ -40,6 +43,8 @@ class FormSubmissionResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Demandes';
 
     protected static ?string $modelLabel = 'demande';
+
+    protected static ?string $navigationLabel = 'Messages reçus';
 
     protected static ?int $navigationSort = 1;
 

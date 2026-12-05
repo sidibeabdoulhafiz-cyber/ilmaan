@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\PackCategories;
 
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\PackCategories\Pages\ManagePackCategories;
 use App\Models\Entity;
 use App\Models\PackCategory;
@@ -24,6 +25,8 @@ use UnitEnum;
 /** Families of packs (branding, tournament graphics…), each shown as its own group on the site. */
 class PackCategoryResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = PackCategory::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleGroup;
@@ -33,6 +36,8 @@ class PackCategoryResource extends Resource
     protected static ?string $modelLabel = 'catégorie de packs';
 
     protected static ?string $pluralModelLabel = 'catégories de packs';
+
+    protected static ?string $navigationLabel = 'Catégories de packs';
 
     public static function form(Schema $schema): Schema
     {

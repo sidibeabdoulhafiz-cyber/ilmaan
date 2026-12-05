@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\LegalPages;
 
 use App\Enums\LegalPageKey;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\LegalPages\Pages\CreateLegalPage;
 use App\Filament\Resources\LegalPages\Pages\EditLegalPage;
 use App\Filament\Resources\LegalPages\Pages\ListLegalPages;
@@ -29,6 +30,8 @@ use UnitEnum;
 /** CDC 6.1: legal pages with version history; group texts plus optional per-entity additions. */
 class LegalPageResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = LegalPage::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedScale;
@@ -38,6 +41,8 @@ class LegalPageResource extends Resource
     protected static ?string $modelLabel = 'page légale';
 
     protected static ?string $pluralModelLabel = 'pages légales';
+
+    protected static ?string $navigationLabel = 'Pages légales';
 
     public static function form(Schema $schema): Schema
     {

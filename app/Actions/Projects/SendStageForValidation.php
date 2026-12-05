@@ -17,7 +17,7 @@ class SendStageForValidation
     /** @param  UploadedFile|string|null  $preview  an upload, or a path on the private disk */
     public function __invoke(ProjectStage $stage, UploadedFile|string|null $preview = null, ?string $externalUrl = null, ?string $note = null, bool $notifyClient = true): string
     {
-        if (in_array($stage->status, [StageStatus::Approved, StageStatus::Pending], true) || $stage->stage === ProjectStageKey::Delivery) {
+        if (in_array($stage->status, [StageStatus::Approved, StageStatus::Pending], true) || in_array($stage->stage, [ProjectStageKey::BriefValidated, ProjectStageKey::Delivery], true)) {
             throw ValidationException::withMessages(['stage' => 'Cette étape ne peut pas être envoyée au client.']);
         }
 

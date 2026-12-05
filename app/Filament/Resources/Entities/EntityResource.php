@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Entities;
 
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Entities\Pages\CreateEntity;
 use App\Filament\Resources\Entities\Pages\EditEntity;
 use App\Filament\Resources\Entities\Pages\EditEntityContent;
@@ -21,6 +22,8 @@ use UnitEnum;
 
 class EntityResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Entity::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;

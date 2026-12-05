@@ -23,7 +23,7 @@ class ProjectBoard extends Page
 
     protected static ?string $title = 'Tableau des projets';
 
-    protected static ?string $navigationLabel = 'Tableau';
+    protected static ?string $navigationLabel = 'Tableau des projets';
 
     protected static ?string $slug = 'projets-tableau';
 

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Packs;
 use App\Enums\TrackingMode;
 use App\Filament\Components\PriceHelper;
 use App\Filament\Components\SeoSection;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Packs\Pages\CreatePack;
 use App\Filament\Resources\Packs\Pages\EditPack;
 use App\Filament\Resources\Packs\Pages\ListPacks;
@@ -37,6 +38,8 @@ use UnitEnum;
 
 class PackResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Pack::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSwatch;

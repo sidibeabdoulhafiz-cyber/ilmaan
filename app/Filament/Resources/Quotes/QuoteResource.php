@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Quotes;
 use App\Actions\Billing\IssueBalanceInvoice;
 use App\Actions\Billing\SendQuote;
 use App\Enums\QuoteStatus;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Quotes\Pages\CreateQuote;
 use App\Filament\Resources\Quotes\Pages\EditQuote;
 use App\Filament\Resources\Quotes\Pages\ListQuotes;
@@ -38,6 +39,8 @@ use UnitEnum;
 /** CDC 12: quotes built from lines; the total is always recomputed on the server. */
 class QuoteResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Quote::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;

@@ -188,7 +188,11 @@ final class EntityContentForm
                 TextInput::make('contacts.address.street')->label('Rue, quartier')->maxLength(190),
                 TextInput::make('contacts.address.city')->label('Ville')->maxLength(80)->placeholder('Abidjan'),
                 TextInput::make('contacts.address.country')->label('Code pays')->maxLength(2)->placeholder('CI'),
-                TextInput::make('contacts.opening_hours')->label('Horaires')->maxLength(120)->placeholder('Mo-Fr 08:00-18:00'),
+                // Opening hours, picked in plain words; Google reads them (local SEO, CDC 5).
+                Select::make('contacts.hours.days')->label('Jours d’ouverture')->placeholder('Non renseigné')
+                    ->options(['Mo-Fr' => 'Du lundi au vendredi', 'Mo-Sa' => 'Du lundi au samedi', 'Mo-Su' => 'Tous les jours']),
+                Select::make('contacts.hours.opens')->label('Ouverture')->options(self::hours())->placeholder('—'),
+                Select::make('contacts.hours.closes')->label('Fermeture')->options(self::hours())->placeholder('—'),
                 TextInput::make('contacts.map_url')->label('Lien vers la carte')->url()->maxLength(500)->columnSpanFull(),
             ])->columns(2),
             Repeater::make('socials')->label('Réseaux sociaux')->schema([
@@ -257,8 +261,6 @@ final class EntityContentForm
                 TextInput::make('global.labels.contact')->label('Titre « Contact »')->maxLength(40),
                 TextInput::make('global.labels.coming_soon')->label('Étiquette « Bientôt »')->maxLength(30),
                 TextInput::make('global.labels.home')->label('Lien « Accueil »')->maxLength(30),
-                TextInput::make('global.labels.main_menu')->label('Nom du menu (lecteurs d’écran)')->maxLength(40),
-                TextInput::make('global.labels.skip_link')->label('Lien d’évitement (lecteurs d’écran)')->maxLength(40),
             ]),
             Section::make('Espace client')->collapsible()->schema([
                 TextInput::make('global.client.next_action_title')->label('Titre « prochaine action »')->maxLength(60),
@@ -273,6 +275,17 @@ final class EntityContentForm
                 TextInput::make('global.projects.link_validity_days')->label('Validité du lien de validation (jours)')->integer()->minValue(1)->maxValue(90),
             ]),
         ]);
+    }
+
+    /** @return array<string, string> "08:00" => "8 h 00", every half hour from 6 h to 22 h. */
+    private static function hours(): array
+    {
+        $hours = [];
+        for ($minutes = 6 * 60; $minutes <= 22 * 60; $minutes += 30) {
+            $hours[sprintf('%02d:%02d', intdiv($minutes, 60), $minutes % 60)] = sprintf('%d h %02d', intdiv($minutes, 60), $minutes % 60);
+        }
+
+        return $hours;
     }
 
     /**

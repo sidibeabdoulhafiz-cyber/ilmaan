@@ -6,6 +6,7 @@ use App\Actions\Projects\CompleteStage;
 use App\Enums\BriefStatus;
 use App\Enums\ProjectStageKey;
 use App\Enums\StageStatus;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Briefs\Pages\ListBriefs;
 use App\Filament\Resources\Briefs\Pages\ViewBrief;
 use App\Filament\Resources\Quotes\QuoteResource;
@@ -30,6 +31,8 @@ use UnitEnum;
 
 class BriefResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Brief::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLightBulb;

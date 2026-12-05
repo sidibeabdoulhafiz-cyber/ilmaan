@@ -79,24 +79,24 @@ it('opens a project with the six stages when a brief is submitted, only once, an
 
 it('lets the client validate a stage from a signed link without signing in, once', function () {
     $project = newProject($this->client);
-    $stage = stageOf($project, ProjectStageKey::BriefValidated);
+    $stage = stageOf($project, ProjectStageKey::Research);
     $url = app(SendStageForValidation::class)($stage, UploadedFile::fake()->image('piste.png', 2400, 1200), null, 'Deux pistes');
     Notification::assertSentTo($this->client, ProjectMessage::class, fn (ProjectMessage $n) => $n->event === 'awaiting_client' && $n->actionUrl === $url);
 
-    $this->get($url)->assertOk()->assertSee('Brief validé')->assertSee('Je valide cette étape');
+    $this->get($url)->assertOk()->assertSee('Recherche')->assertSee('Je valide cette étape');
     $this->post($url, ['decision' => 'approved'])->assertRedirect();
 
     $decision = $project->decisions()->sole();
     expect($decision->channel)->toBe(DecisionChannel::Link)->and($decision->author_name)->toBe($this->client->name)
         ->and($stage->fresh()->status)->toBe(StageStatus::Approved)
-        ->and(stageOf($project, ProjectStageKey::Research)->status)->toBe(StageStatus::InProgress);
+        ->and(stageOf($project, ProjectStageKey::CreativeDirections)->status)->toBe(StageStatus::InProgress);
     $this->get($url)->assertOk()->assertSee('Votre réponse pour cette étape est enregistrée');
     $this->post($url, ['decision' => 'approved'])->assertSessionHasErrors('decision');
     expect($project->decisions()->count())->toBe(1);
 });
 
 it('refuses a tampered or expired validation link', function () {
-    $stage = stageOf(newProject($this->client), ProjectStageKey::BriefValidated);
+    $stage = stageOf(newProject($this->client), ProjectStageKey::Research);
     $url = app(SendStageForValidation::class)($stage, null, 'https://example.com/share');
 
     $this->get($url.'x')->assertForbidden();
@@ -105,7 +105,7 @@ it('refuses a tampered or expired validation link', function () {
 });
 
 it('stores previews as small WebP images on the private disk', function () {
-    $stage = stageOf(newProject($this->client), ProjectStageKey::BriefValidated);
+    $stage = stageOf(newProject($this->client), ProjectStageKey::Research);
     app(SendStageForValidation::class)($stage, UploadedFile::fake()->image('big.jpg', 3200, 2400));
 
     $path = $stage->fresh()->preview_path;
@@ -116,7 +116,7 @@ it('stores previews as small WebP images on the private disk', function () {
 
 it('requires a comment to ask for changes and counts the revisions used', function () {
     $project = newProject($this->client);
-    $stage = stageOf($project, ProjectStageKey::BriefValidated);
+    $stage = stageOf($project, ProjectStageKey::Research);
     app(SendStageForValidation::class)($stage, null, 'https://example.com/share');
     $this->actingAs($this->client);
 
@@ -130,7 +130,7 @@ it('requires a comment to ask for changes and counts the revisions used', functi
 
 it('never shows a project to another client, and only the owner decides', function () {
     $project = newProject($this->client);
-    $stage = stageOf($project, ProjectStageKey::BriefValidated);
+    $stage = stageOf($project, ProjectStageKey::Research);
     app(SendStageForValidation::class)($stage, null, 'https://example.com/share');
 
     $this->actingAs(User::factory()->create())->get(route('client.projects.show', $project))->assertForbidden();
@@ -192,7 +192,7 @@ it('refuses delivery before every stage is validated', function () {
 
 it('reminds the client after three days, once per period, then purges previews after delivery', function () {
     $project = newProject($this->client);
-    $stage = stageOf($project, ProjectStageKey::BriefValidated);
+    $stage = stageOf($project, ProjectStageKey::Research);
     app(SendStageForValidation::class)($stage, UploadedFile::fake()->image('a.png'));
     Notification::fake();
 
@@ -221,8 +221,28 @@ it('sends client messages to the team and team messages to the client', function
 });
 
 it('puts the stage to review first on the client dashboard', function () {
-    $stage = stageOf(newProject($this->client), ProjectStageKey::BriefValidated);
+    $stage = stageOf(newProject($this->client), ProjectStageKey::Research);
     app(SendStageForValidation::class)($stage, null, 'https://example.com/share');
 
-    $this->actingAs($this->client)->get('/espace')->assertOk()->assertSee('Valider l’étape « Brief validé »', false);
+    $this->actingAs($this->client)->get('/espace')->assertOk()->assertSee('Valider l’étape « Recherche »', false);
+});
+
+it('validates the brief once, from the project page, and never sends that step to the client', function () {
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
+    $logo = BriefTemplate::where('slug', 'logo')->firstOrFail();
+    $brief = Brief::create(['entity_id' => $logo->entity_id, 'user_id' => $this->client->id, 'brief_template_id' => $logo->id, 'status' => BriefStatus::Submitted, 'submitted_at' => now()]);
+    $project = app(CreateProjectFromBrief::class)($brief);
+    $this->actingAs($this->chief, 'staff');
+
+    livewire(ViewProject::class, ['record' => $project->id])
+        ->assertActionHidden('send_stage')
+        ->assertActionHidden('record_decision')
+        ->callAction('complete_stage');
+
+    expect($brief->fresh()->status)->toBe(BriefStatus::Validated)
+        ->and($project->fresh()->currentStage()->stage)->toBe(ProjectStageKey::Research);
+});
+
+it('starts a project opened without a brief at research', function () {
+    expect(newProject($this->client)->currentStage()->stage)->toBe(ProjectStageKey::Research);
 });

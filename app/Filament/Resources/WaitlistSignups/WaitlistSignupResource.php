@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\WaitlistSignups;
 
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\WaitlistSignups\Pages\ListWaitlistSignups;
 use App\Models\User;
 use App\Models\WaitlistSignup;
@@ -16,6 +17,8 @@ use UnitEnum;
 
 class WaitlistSignupResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = WaitlistSignup::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
@@ -25,6 +28,8 @@ class WaitlistSignupResource extends Resource
     protected static ?string $modelLabel = 'inscription';
 
     protected static ?string $pluralModelLabel = 'listes d’attente';
+
+    protected static ?string $navigationLabel = 'Listes d’attente';
 
     public static function table(Table $table): Table
     {
