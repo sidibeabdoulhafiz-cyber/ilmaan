@@ -36,6 +36,17 @@ class BriefTemplateSeeder extends Seeder
                 ['Votre projet', 'textarea', 'poster_content', 'Quelles informations doivent figurer sur l’affiche ?', true, 'Titre, date, lieu, prix, contacts…', null, 'Concert du 14 février, Palais de la culture, 20 h'],
                 ['Votre projet', 'select', 'poster_format', 'Format', false, null, ['A3', 'A2', 'Format réseaux sociaux', 'Je ne sais pas']],
             ]],
+            // Owner's tournament packs (05/12/2026): the brief collects what the tournament visuals need.
+            ['tournoi', 'Tournoi', 'Affiches, poules, classements et visuels de votre tournoi.', [
+                ['Votre tournoi', 'text', 'tournament_name', 'Quel est le nom exact du tournoi ?', true, null, null, 'Tournoi de la Paix 2026'],
+                ['Votre tournoi', 'text', 'discipline', 'Quelle discipline ?', true, null, null, 'Football, basket, maracana…'],
+                ['Votre tournoi', 'text', 'dates', 'Quelles sont les dates du tournoi ?', true, null, null, 'Du 3 au 18 août 2026'],
+                ['Votre tournoi', 'text', 'venue', 'Où se déroule-t-il ?', false, null, null, 'Stade municipal de Yopougon'],
+                ['Votre tournoi', 'text', 'teams', 'Combien d’équipes participent ?', false, null, null, '16 équipes'],
+                ['Votre tournoi', 'select', 'has_tournament_logo', 'Le tournoi a-t-il déjà un logo ?', true, null, ['Oui', 'Non']],
+                ['Votre tournoi', 'file', 'tournament_logo', 'Envoyez le logo du tournoi', false, 'Image ou PDF.', null, null, [['field' => 'has_tournament_logo', 'values' => ['Oui']]]],
+                ['Votre tournoi', 'textarea', 'sponsors', 'Quels sponsors faut-il mettre en avant ?', false, 'Leurs noms ; vous pourrez envoyer leurs logos ensuite.'],
+            ]],
             ['autre', 'Autre projet', 'Décrivez librement votre besoin.', [
                 ['Votre projet', 'textarea', 'need', 'Quel est votre besoin ?', true],
             ]],

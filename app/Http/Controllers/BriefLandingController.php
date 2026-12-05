@@ -20,7 +20,14 @@ class BriefLandingController extends Controller
         abort_if($templates->isEmpty(), 404);
 
         $packSlug = $request->query('pack');
-        $pack = is_string($packSlug) ? Pack::query()->published()->where('entity_id', $entity->id)->where('slug', $packSlug)->first() : null;
+        $pack = is_string($packSlug) ? Pack::query()->published()->where('entity_id', $entity->id)->where('slug', $packSlug)->with('category.briefTemplates')->first() : null;
+
+        // A pack only leads to the questionnaires of its category (a tournament pack never opens a logo brief).
+        $linked = $pack?->category?->briefTemplates->pluck('id');
+        $matching = $linked !== null ? $templates->whereIn('id', $linked)->values() : collect();
+        if ($matching->isNotEmpty()) {
+            $templates = $matching;
+        }
 
         return view('public.brief', [
             'entity' => $entity,

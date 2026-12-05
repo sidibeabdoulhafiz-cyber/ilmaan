@@ -35,7 +35,9 @@ function startBrief(User $client, BriefTemplate $template, ?Pack $pack = null): 
 }
 
 it('lists the service templates and sends guests to sign in before starting', function () {
-    $this->get('/creative/brief?pack=starter')->assertOk()->assertSee('Logo')->assertSee('Affiche')->assertSee('Pack choisi : Starter');
+    $this->get('/creative/brief')->assertOk()->assertSee('Logo')->assertSee('Affiche');
+    // A branding pack only opens the branding questionnaires.
+    $this->get('/creative/brief?pack=starter')->assertOk()->assertSee('Logo')->assertDontSee('Affiche')->assertSee('Pack choisi : Starter');
     $this->get(route('client.briefs.start', ['template' => $this->logo->id]))->assertRedirect(route('login'));
 });
 

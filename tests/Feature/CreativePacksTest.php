@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\BriefTemplate;
 use App\Models\Pack;
 use App\Support\Money;
 use Database\Seeders\DatabaseSeeder;
@@ -26,10 +27,39 @@ it('shows a pack page with structured data and the price once set', function () 
 it('hides unpublished packs', function () {
     Pack::where('slug', 'premium')->update(['is_published' => false]);
 
-    $this->get('/creative')->assertDontSee('Premium');
+    $this->get('/creative')->assertDontSee(url('creative/packs/premium').'"', false);
     $this->get('/creative/packs/premium')->assertNotFound();
 });
 
 it('does not show Creative packs on Academy', function () {
     $this->get('/academy')->assertDontSee('Signature');
+});
+
+it('groups packs by category and never mixes branding with the tournament packs', function () {
+    $this->get('/creative')->assertOk()
+        ->assertSeeInOrder([
+            'Branding et identité visuelle', 'Starter', 'Essentiel', 'Premium', 'Signature',
+            'Infographie spécial tournoi', 'Starter', Money::fcfa(70000), '15 créations maximum',
+            'Dynamique', Money::fcfa(150000), 'Premium', Money::fcfa(300000), 'Royal', Money::fcfa(500000), '150 créations maximum',
+        ])
+        ->assertSee('href="#packs-tournoi"', false);
+
+    $this->get('/creative/packs/tournoi-royal')->assertOk()
+        ->assertSee('Infographie spécial tournoi')
+        ->assertSee('Teaser vidéo animé')
+        ->assertSee('150 créations maximum');
+});
+
+it('only offers the questionnaires and packs that fit the chosen pack category', function () {
+    $this->get('/creative/brief?pack=tournoi-royal')->assertOk()
+        ->assertSee('Pack choisi : Royal')
+        ->assertSee('Tournoi')
+        ->assertDontSee('Charte graphique');
+
+    $tournament = BriefTemplate::where('slug', 'tournoi')->firstOrFail();
+    $other = BriefTemplate::where('slug', 'autre')->firstOrFail();
+
+    expect(Pack::query()->forBriefTemplate($tournament->id)->pluck('slug')->all())
+        ->toEqualCanonicalizing(['tournoi-starter', 'tournoi-dynamique', 'tournoi-premium', 'tournoi-royal'])
+        ->and(Pack::query()->forBriefTemplate($other->id)->count())->toBe(8);
 });

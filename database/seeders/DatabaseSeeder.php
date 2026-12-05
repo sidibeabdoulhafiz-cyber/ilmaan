@@ -10,10 +10,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             EntitySeeder::class,
+            BriefTemplateSeeder::class, // before the catalogue: pack categories link to questionnaires
             CreativeCatalogSeeder::class,
             FormSeeder::class,
             LegalPageSeeder::class,
-            BriefTemplateSeeder::class,
             RolesAndPermissionsSeeder::class,
             DemoUserSeeder::class,
         ]);

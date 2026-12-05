@@ -1,4 +1,5 @@
-<x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal" :title="'Démarrer mon brief — '.$entity->name">
+<x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal" :title="'Démarrer mon brief — '.$entity->name"
+    :canonical="url($entity->slug.'/brief')">
     <section class="container-page grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12" aria-labelledby="brief-title">
         <header class="lg:col-span-5">
             <div class="lg:sticky lg:top-28">

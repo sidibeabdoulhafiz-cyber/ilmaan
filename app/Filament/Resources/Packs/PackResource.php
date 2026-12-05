@@ -10,6 +10,7 @@ use App\Filament\Resources\Packs\Pages\EditPack;
 use App\Filament\Resources\Packs\Pages\ListPacks;
 use App\Models\Entity;
 use App\Models\Pack;
+use App\Models\PackCategory;
 use App\Models\User;
 use App\Support\Money;
 use BackedEnum;
@@ -26,9 +27,11 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use UnitEnum;
 
 class PackResource extends Resource
@@ -45,8 +48,12 @@ class PackResource extends Resource
     {
         return $schema->components([
             Section::make('Pack')->columns(2)->schema([
-                Select::make('entity_id')->label('Entité')->required()
+                Select::make('entity_id')->label('Entité')->required()->live()
                     ->options(fn () => Entity::query()->accessibleBy(self::user())->where('is_portal', false)->pluck('name', 'id')),
+                Select::make('pack_category_id')->label('Catégorie')
+                    ->options(fn (callable $get) => PackCategory::query()->where('entity_id', $get('entity_id'))->orderBy('sort_order')->pluck('name', 'id'))
+                    ->rule(fn (callable $get) => Rule::exists('pack_categories', 'id')->where('entity_id', $get('entity_id')))
+                    ->helperText('Les packs sont regroupés par catégorie sur le site.'),
                 TextInput::make('name')->label('Nom')->required()->maxLength(80),
                 TextInput::make('slug')->label('Adresse')->required()->regex('/^[a-z0-9-]+$/')->maxLength(80),
                 TextInput::make('tagline')->label('Promesse')->maxLength(160),
@@ -61,6 +68,7 @@ class PackResource extends Resource
             ]),
             Section::make('Production')->columns(3)->schema([
                 TextInput::make('delivery_label')->label('Délai affiché')->maxLength(40),
+                TextInput::make('volume_label')->label('Volume affiché')->maxLength(80)->placeholder('15 créations maximum'),
                 TextInput::make('delivery_days')->label('Délai max (jours ouvrés)')->integer()->minValue(1),
                 TextInput::make('logo_proposals')->label('Propositions de logo')->integer()->minValue(0),
                 TextInput::make('revisions_included')->label('Révisions incluses')->integer()->minValue(0)->required()->default(2),
@@ -88,11 +96,15 @@ class PackResource extends Resource
         return $table->defaultSort('sort_order')->reorderable('sort_order')
             ->columns([
                 TextColumn::make('name')->label('Pack')->searchable(),
+                TextColumn::make('category.name')->label('Catégorie')->placeholder('—'),
                 TextColumn::make('entity.name')->label('Entité'),
                 TextColumn::make('price')->label('Prix')->formatStateUsing(fn (?int $state) => Money::fcfa($state))->placeholder('Sur devis'),
                 TextColumn::make('delivery_label')->label('Délai'),
                 TextColumn::make('revisions_included')->label('Révisions'),
                 IconColumn::make('is_published')->label('Publié')->boolean(),
+            ])
+            ->filters([
+                SelectFilter::make('pack_category_id')->label('Catégorie')->relationship('category', 'name'),
             ])
             ->recordActions([EditAction::make()]);
     }
