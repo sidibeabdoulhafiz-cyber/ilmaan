@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Entities\Schemas;
 
 use App\Enums\EntityStatus;
+use App\Enums\LogoType;
 use App\Models\Entity;
 use App\Support\SiteTexts;
 use Closure;
@@ -14,6 +15,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -29,7 +31,7 @@ use Filament\Schemas\Schema;
 final class EntityContentForm
 {
     /** Settings stored per entity. */
-    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'footer', 'socials', 'seo', 'theme', 'texts'];
+    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects'];
@@ -147,6 +149,19 @@ final class EntityContentForm
                     TextInput::make('packs_section.other')->label('Groupe des packs sans catégorie')->maxLength(40)->placeholder('Autres packs'),
                 ]),
             ])->collapsible(),
+            // CDC 6.5: the scrolling band of client and partner logos (the logos themselves: Contenus › Clients et partenaires).
+            Section::make('Clients et partenaires')->visible(! $entity->is_portal)->schema([
+                Toggle::make('logo_band.enabled')->label('Afficher le bandeau de logos'),
+                Select::make('logo_band.position')->label('Emplacement sur l’accueil')->selectablePlaceholder(false)->default('before_contact')
+                    ->options(['after_hero' => 'Juste sous la bannière', 'before_contact' => 'Avant le contact']),
+                Toggle::make('logo_band.split_by_type')->label('Un bandeau par type (clients, partenaires, institutionnels)'),
+                Toggle::make('logo_band.grayscale')->label('Logos en gris, en couleur au survol'),
+                Grid::make(3)->schema([
+                    TextInput::make('logo_band.titles.client')->label('Titre des clients')->maxLength(80)->placeholder(LogoType::Client->defaultTitle()),
+                    TextInput::make('logo_band.titles.partner')->label('Titre des partenaires')->maxLength(80)->placeholder(LogoType::Partner->defaultTitle()),
+                    TextInput::make('logo_band.titles.institutional')->label('Titre des institutionnels')->maxLength(80)->placeholder(LogoType::Institutional->defaultTitle()),
+                ]),
+            ])->columns(2)->collapsible(),
             Section::make('Portfolio')->visible(! $entity->is_portal)->schema([
                 Grid::make(3)->schema([
                     TextInput::make('portfolio.label')->label('Petit titre')->maxLength(40),

@@ -141,3 +141,13 @@ Le pied de page affiche un bouton WhatsApp dès qu'un numéro est saisi dans l'a
 Le référencement est la priorité du propriétaire. Tant qu'aucune image de partage n'est déposée pour une entité, le site en dessine une : 1200 × 630 px, couleurs de l'entité, son nom, son accroche (titre du héros) et l'adresse de sa page. Elle sert aux réseaux sociaux et aux messageries (grande image au lieu d'une vignette). Elle change d'elle-même quand le nom, les couleurs ou l'accroche changent dans l'admin. Une image déposée dans « Contenus du site → Référencement » la remplace.
 
 Police Poppins (fichiers TTF du dépôt officiel Google Fonts, licence SIL OFL 1.1, dans `resources/fonts/poppins/` avec sa licence), téléchargée avec l'accord du propriétaire le 06/12/2026.
+
+## D029 — Contacts au même endroit (06/12/2026)
+
+Tous les contacts de l'application se modifient dans un seul écran, « Contenus › Contacts » : ceux du groupe ILMAAN, puis ceux de chaque entité. Un champ laissé vide sur une entité reprend celui du groupe. L'onglet de chaque entité ne garde que les réseaux sociaux. Seul un compte qui voit toutes les entités modifie les contacts du groupe ; un responsable d'entité ne voit que la sienne.
+
+## D030 — Bandeau clients et partenaires (CDC 6.5, 06/12/2026)
+
+Écran « Contenus › Clients et partenaires » : nom, logo, type (client, partenaire, partenaire institutionnel), entités où il s'affiche, lien ou réalisation du portfolio, ordre. Un logo ne se publie qu'une fois l'accord d'affichage de la marque coché ; la règle est vérifiée côté serveur. Le logo déposé (PNG, WebP ou JPEG) est converti en WebP léger (160 px de haut au plus) ; le SVG est refusé pour la sécurité.
+
+Sur le site : à partir de six logos, le bandeau défile en boucle. Il s'arrête au survol, au clavier et avec un bouton « Mettre en pause ». Il reste immobile si le visiteur a demandé moins d'animations. Sous six logos, c'est une rangée fixe. Réglages par entité (onglet Sections) : afficher ou non, emplacement (sous la bannière ou avant le contact), un bandeau par type, logos en gris, titres. Activé pour Creative et Academy, et affiché aussi sur le portfolio. Rien ne s'affiche tant qu'aucun logo n'est publié.

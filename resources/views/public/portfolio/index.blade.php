@@ -60,6 +60,7 @@
             @endif
         </div>
     </section>
+    @include('partials.logo-band')
     @include('sections.contact')
     @include('partials.portfolio-seen')
 </x-layouts.public>

@@ -75,6 +75,7 @@ class EntitySeeder extends Seeder
             'theme' => ['primary' => '#f39200', 'primary-contrast' => '#14181f', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Creative — Branding et identité visuelle'],
             'summary' => 'Agence de branding : logo, identité visuelle, design graphique et contenus.',
+            'logo_band' => ['enabled' => true, 'position' => 'before_contact', 'split_by_type' => false, 'grayscale' => true], // CDC 6.5: shown once logos are published
             'header' => [
                 'logo_text' => 'ILMAAN Creative',
                 'menu' => [
@@ -120,6 +121,7 @@ class EntitySeeder extends Seeder
             'theme' => ['primary' => '#3fa535', 'primary-contrast' => '#14181f', 'accent' => '#f39200', 'accent-contrast' => '#14181f', 'accent-text' => '#a35a00', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Academy — Formations'],
             'summary' => 'Formations pratiques, dont l’intelligence artificielle, et produits numériques.',
+            'logo_band' => ['enabled' => true, 'position' => 'before_contact', 'split_by_type' => false, 'grayscale' => true], // CDC 6.5: shown once logos are published
             'header' => [
                 'logo_text' => 'ILMAAN Academy',
                 'menu' => [['label' => 'Formations', 'url' => '/academy#formations'], ['label' => 'Sessions', 'url' => '/academy#sessions']],

@@ -205,6 +205,28 @@
     .menu-panel { @apply absolute right-0 mt-2 w-72 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-2; box-shadow: var(--ilm-shadow-overlay); }
     .share-panel { @apply absolute left-0 z-30 mt-2 w-56 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-2 text-ink; box-shadow: var(--ilm-shadow-overlay); }
     .share--end .share-panel { @apply lg:right-0 lg:left-auto; }
+
+    /* ---------- Client and partner logos (CDC 6.5) ---------- */
+    .logo-band { padding-block: calc(var(--ilm-section) * 0.6); }
+    .logo-band-title { @apply text-center text-sm font-semibold tracking-wide text-muted uppercase; }
+    .logo-list { @apply flex items-center gap-10 sm:gap-14; }
+    .logo-grid { @apply mt-8 flex-wrap justify-center gap-x-10 gap-y-8; }
+    .logo-item img { @apply h-10 w-auto max-w-40 object-contain sm:h-12; }
+    .logo-item a { @apply block rounded-sm; }
+    .logo-item--dark { @apply rounded-[var(--ilm-radius-lg)] bg-ink px-4 py-2; }
+    .logo-band--mono .logo-item img { filter: grayscale(1); opacity: .7; transition: filter 200ms var(--ilm-ease), opacity 200ms var(--ilm-ease); }
+    .logo-band--mono .logo-item:hover img, .logo-band--mono .logo-item:focus-within img { filter: none; opacity: 1; }
+    .logo-marquee { @apply relative mt-8 overflow-hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .logo-marquee-track { @apply flex w-max gap-10 sm:gap-14; animation: ilm-marquee var(--logo-duration, 40s) linear infinite; }
+    .logo-marquee:hover .logo-marquee-track, .logo-marquee:focus-within .logo-marquee-track, .logo-marquee.is-paused .logo-marquee-track { animation-play-state: paused; }
+    .logo-marquee-toggle { @apply mx-auto mt-6 flex items-center gap-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline; }
+    @keyframes ilm-marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
+    @media (min-width: 40rem) { @keyframes ilm-marquee { to { transform: translateX(calc(-50% - 1.75rem)); } } }
+    @media (prefers-reduced-motion: reduce) {
+        .logo-marquee { mask-image: none; }
+        .logo-marquee-track { @apply w-auto flex-wrap justify-center; animation: none; }
+        .logo-marquee-track > [aria-hidden], .logo-marquee-toggle { display: none; }
+    }
     .menu-link { @apply flex min-h-11 w-full items-center justify-between rounded-md px-3 font-medium text-ink-soft hover:bg-surface-alt hover:text-ink; }
     .menu-link[aria-current='page'] { @apply text-ink; }
     .menu-link[aria-current='page']::after { content: ''; @apply size-1.5 rounded-full bg-accent; }
