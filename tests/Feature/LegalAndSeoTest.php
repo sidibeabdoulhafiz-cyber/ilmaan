@@ -14,6 +14,7 @@ use App\Models\Redirect;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Filament\Facades\Filament;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Livewire\livewire;
 
@@ -171,4 +172,22 @@ it('turns the plain opening hours chosen in the admin into local business data f
     ]]);
 
     $this->get('/creative')->assertOk()->assertSee('"openingHours":"Mo-Sa 08:00-18:00"', false);
+});
+
+it('draws a share picture in the entity colours while none is uploaded, and uses the uploaded one otherwise', function () {
+    Storage::fake('local');
+    $response = $this->get('/partage/creative.png')->assertOk()->assertHeader('content-type', 'image/png');
+    $size = getimagesizefromstring($response->getContent());
+    expect([$size[0], $size[1]])->toBe([1200, 630]);
+
+    $this->get('/creative')->assertSee('<meta property="og:image" content="'.route('share-image', 'creative').'">', false)
+        ->assertSee('<meta property="og:image:width" content="1200">', false)
+        ->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
+
+    $creative = Entity::where('slug', 'creative')->firstOrFail();
+    AppSetting::updateOrCreate(['entity_id' => $creative->id, 'key' => 'seo'], ['group' => 'seo', 'value' => ['share_image' => '/site/partage/creative.jpg']]);
+    $this->get('/creative')->assertSee('content="'.url('/site/partage/creative.jpg').'"', false)->assertDontSee('og:image:width', false);
+
+    $creative->update(['status' => 'hidden']);
+    $this->get('/partage/creative.png')->assertNotFound();
 });

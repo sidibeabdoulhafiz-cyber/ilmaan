@@ -17,6 +17,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\SeoController;
+use App\Http\Controllers\ShareImageController;
 use App\Http\Controllers\WaitlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -94,6 +95,10 @@ Route::post('/{entitySlug}/liste-attente', [WaitlistController::class, 'store'])
 Route::get('/formulaires/{formSlug}', [FormController::class, 'showPortal'])->where('formSlug', '[a-z0-9-]+')->name('forms.portal.show');
 Route::post('/formulaires/{formSlug}', [FormController::class, 'storePortal'])->middleware('throttle:5,1')
     ->where('formSlug', '[a-z0-9-]+')->name('forms.portal.store');
+// Generated share picture (Q40), before the entity routes so "/partage/..." is never read as an entity page.
+Route::get('/partage/{entitySlug}.png', ShareImageController::class)->where('entitySlug', '[a-z0-9-]+')
+    ->middleware('throttle:60,1')->name('share-image');
+
 Route::get('/{entitySlug}/formulaires/{formSlug}', [FormController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'formSlug' => '[a-z0-9-]+'])
     ->name('forms.show');

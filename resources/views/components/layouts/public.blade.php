@@ -8,6 +8,9 @@
     $seoDescription = $description ?? $settings->get('seo.description', $settings->get('signature'));
     $seoCanonical = $canonical ?? url($entity->publicPath());
     $seoImage = \App\Support\StructuredData::absolute($image) ?? \App\Support\StructuredData::absolute($settings->get('seo.share_image'));
+    // No picture uploaded: the one drawn in the entity's colours (Q40), so every shared link shows a large image.
+    $generatedImage = $seoImage === null;
+    $seoImage ??= route('share-image', $entity->slug);
     $graph = \App\Support\StructuredData::graph($entity, $settings, $portal, $entities, $breadcrumbs);
     $tokens = $settings->themeTokens();
 @endphp
@@ -34,6 +37,12 @@
     <meta property="og:url" content="{{ $seoCanonical }}">
     @if ($seoImage)
         <meta property="og:image" content="{{ $seoImage }}">
+        @if ($generatedImage)
+            <meta property="og:image:width" content="{{ \App\Support\ShareImage::WIDTH }}">
+            <meta property="og:image:height" content="{{ \App\Support\ShareImage::HEIGHT }}">
+            <meta property="og:image:type" content="image/png">
+        @endif
+        <meta property="og:image:alt" content="{{ $entity->name }}">
     @endif
     <meta name="twitter:card" content="{{ $seoImage ? 'summary_large_image' : 'summary' }}">
     <meta name="twitter:title" content="{{ $seoTitle }}">

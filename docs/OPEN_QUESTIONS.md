@@ -88,6 +88,6 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q37 | Révision au-delà du forfait : l'équipe est alertée, le client est prévenu qu'elle peut être facturée, et l'équipe ajoute la ligne au devis elle-même. Pas de ligne automatique, pour ne pas fausser un devis déjà accepté. | Prix par pack : Creative → Packs |
 | Q38 | Cœur avec compte (contre les abus), « Vu » gardé dans le navigateur. | — |
 | Q39 | Vignettes du portfolio au format 4/3. | Contenus du site → Sections → Portfolio |
-| Q40 | Image de partage : une image par entité, 1200 × 630 px. Proposition : générer automatiquement une image aux couleurs de l'entité tant qu'aucune n'est déposée (demande d'ajouter un fichier de police au projet). | Contenus du site → Référencement |
+| Q40 | Image de partage générée automatiquement aux couleurs de chaque entité (nom, accroche, adresse), 1200 × 630 px (appliqué le 06/12/2026). Une image déposée dans l'admin la remplace. | Contenus du site → Référencement |
 | Q41 | Adresse, jours et heures d'ouverture, lien de carte : à saisir ; ils alimentent les informations lues par Google. | Contenus du site → Contacts et réseaux |
 | Q43 | Délai des packs tournoi : à saisir par le propriétaire ; révisions 2 par défaut. | Creative → Packs |

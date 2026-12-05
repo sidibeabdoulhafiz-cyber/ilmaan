@@ -135,3 +135,9 @@ Le pied de page affiche un bouton WhatsApp dès qu'un numéro est saisi dans l'a
 - Un projet créé sans brief démarre directement à « Recherche ».
 - Les textes manquants de l'admin sont traduits (plus de clés techniques à l'écran).
 - Onglets renommés en clair : « Messages reçus » (demandes des formulaires), « Tableau des projets », « Pages déplacées (SEO) » avec une phrase d'explication. Les titres prennent une seule majuscule (« Pages légales »).
+
+## D028 — Image de partage générée (06/12/2026)
+
+Le référencement est la priorité du propriétaire. Tant qu'aucune image de partage n'est déposée pour une entité, le site en dessine une : 1200 × 630 px, couleurs de l'entité, son nom, son accroche (titre du héros) et l'adresse de sa page. Elle sert aux réseaux sociaux et aux messageries (grande image au lieu d'une vignette). Elle change d'elle-même quand le nom, les couleurs ou l'accroche changent dans l'admin. Une image déposée dans « Contenus du site → Référencement » la remplace.
+
+Police Poppins (fichiers TTF du dépôt officiel Google Fonts, licence SIL OFL 1.1, dans `resources/fonts/poppins/` avec sa licence), téléchargée avec l'accord du propriétaire le 06/12/2026.
