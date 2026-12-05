@@ -31,7 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->multiFactorAuthentication([
                 AppAuthentication::make()->recoverable(),
-            ], isRequired: true) // CDC 15: TOTP mandatory for the team
+            ], isRequired: app()->isProduction() || (bool) config('auth.staff_mfa_required')) // CDC 15: TOTP mandatory for the team in production; optional on a local machine
             ->brandName('ILMAAN')
             ->colors(['primary' => Color::hex('#1d5eb8')])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

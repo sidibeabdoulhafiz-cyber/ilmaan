@@ -14,7 +14,6 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-full bg-surface-alt text-ink antialiased">
-    <div class="brand-band" aria-hidden="true"></div>
     <header class="border-b border-line bg-surface">
         <div class="mx-auto flex min-h-16 max-w-3xl items-center gap-2.5 px-5">
             <span class="leading-none"><span class="block font-bold">{{ $settings->get('header.logo_text', $project->entity->name) }}</span><span class="block text-xs text-muted">{{ __('client.validation_label') }}</span></span>

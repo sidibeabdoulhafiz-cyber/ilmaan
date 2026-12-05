@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'brevo' => [
+        // Email goes through SMTP (config/mail.php); this key serves the Brevo API (contacts, transactional).
+        'api_key' => env('BREVO_API_KEY'),
+    ],
 ];

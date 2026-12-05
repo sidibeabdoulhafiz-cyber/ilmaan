@@ -9,7 +9,7 @@ return [
     ],
 
     'saspay' => [
-        'base_url' => env('SASPAY_BASE_URL', 'https://sandbox-api.saspay.me/api/v1'),
+        'base_url' => env('SASPAY_BASE_URL', 'https://api.saspay.me/api/v1'),
         'api_key' => env('SASPAY_API_KEY'),
         'webhook_secret' => env('SASPAY_WEBHOOK_SECRET'),
         'timeout' => 20,

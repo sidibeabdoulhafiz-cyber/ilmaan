@@ -14,7 +14,6 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-full bg-surface text-ink antialiased">
-    <div class="brand-band" aria-hidden="true"></div>
     <div class="grid min-h-dvh lg:grid-cols-2">
         {{-- Brand panel (desktop): the signature, not a stock illustration. --}}
         <aside class="hero hero--aurora hidden flex-col justify-between p-12 lg:flex" aria-hidden="true">

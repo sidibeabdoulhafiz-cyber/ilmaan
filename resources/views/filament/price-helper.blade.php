@@ -18,6 +18,8 @@
             <li>Prix minimal exact : <strong>{{ $f::format($suggestions['exact']['price']) }}</strong> (net {{ $f::format(floor($suggestions['exact']['net'])) }})</li>
             <li>Arrondi à {{ $step }} : <strong>{{ $f::format($suggestions['step']['price']) }}</strong> (net {{ $f::format(floor($suggestions['step']['net'])) }})</li>
             <li>Centaine supérieure : <strong>{{ $f::format($suggestions['hundred']['price']) }}</strong> (net {{ $f::format(floor($suggestions['hundred']['net'])) }})</li>
+            <li>Millier supérieur : <strong>{{ $f::format($suggestions['thousand']['price']) }}</strong> (net {{ $f::format(floor($suggestions['thousand']['net'])) }})</li>
         </ul>
     </div>
+    <p class="text-gray-500">Conseil : intégrez le montant arrondi directement dans le prix plutôt que d’afficher une ligne « frais » au moment du paiement. Les clients valident plus facilement un prix clair, tout compris.</p>
 </div>
