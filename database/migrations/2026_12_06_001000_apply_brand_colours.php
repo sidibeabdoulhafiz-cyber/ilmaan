@@ -15,7 +15,7 @@ return new class extends Migration
         'ilmaan' => ['#14306b', '#1d5eb8', '#f39200'],
         'creative' => ['#0a4dad', '#f39200', '#3fa535'],
         'academy' => ['#0f5a4a', '#3fa535', '#f39200'],
-        'sawa' => ['#6b2d14', '#3fa535', '#3fa535'],
+        'sawa' => ['#6b2d14', '#f39200', '#3fa535'],
         'soft' => [null, '#1d5eb8', '#3fa535'],
     ];
 
