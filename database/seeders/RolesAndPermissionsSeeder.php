@@ -31,7 +31,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $contentOnly = Permissions::for(['entities', 'settings'], ['view', 'update', 'publish']);
 
-        foreach (['creative' => 'Responsable ILMAAN Creative', 'academy' => 'Responsable ILMAAN Academy', 'sawa' => 'Responsable ILMAAN Sawa'] as $slug => $label) {
+        foreach (['creative' => 'Responsable ILMAAN Creative', 'academy' => 'Responsable ILMAAN Academy', 'sawa' => 'Responsable ILMAAN Sawa', 'soft' => 'Responsable ILMAAN Soft'] as $slug => $label) {
             $manager = $role($slug.'-manager', $label, true);
             $manager->syncPermissions(array_merge(
                 $contentOnly,

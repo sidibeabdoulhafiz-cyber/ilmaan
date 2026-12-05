@@ -51,7 +51,7 @@ class FormSeeder extends Seeder
                 ['text', 'name', 'Votre nom', true],
                 ['email', 'email', 'Votre email', true],
                 ['phone', 'phone', 'Votre téléphone', false],
-                ['select', 'topic', 'Sujet', true, null, ['Creative', 'Academy', 'Sawa', 'Partenariat', 'Autre']],
+                ['select', 'topic', 'Sujet', true, null, ['Creative', 'Academy', 'Sawa', 'Soft', 'Partenariat', 'Autre']],
                 ['textarea', 'message', 'Votre message', true],
             ]);
         }
