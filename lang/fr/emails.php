@@ -29,6 +29,8 @@ return [
     'delivered_line' => 'Les fichiers finaux de votre projet « :title » sont prêts.',
     'delivered_locked' => 'Ils seront téléchargeables dès le règlement du solde.',
     'delivered_action' => 'Voir mon projet',
+    'delivery_reminder_subject' => 'Projet :number : téléchargez vos fichiers',
+    'delivery_reminder_line' => 'Les fichiers finaux de « :title » seront retirés de notre serveur le :date. Pensez à les télécharger d’ici là.',
 
     'brief_subject' => 'Nouveau brief : :template',
     'brief_line' => ':client a envoyé un brief « :template ».',
