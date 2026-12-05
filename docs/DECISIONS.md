@@ -159,3 +159,13 @@ Sur le site : à partir de six logos, le bandeau défile en boucle. Il s'arrête
 Le client saisit le code sur son devis avant de l'accepter, ou suit un lien du site se terminant par `?promo=CODE` : le code est gardé pendant la visite et ajouté au premier devis auquel il s'applique. Le total est recalculé sur le serveur (lignes moins la remise) ; l'acompte part de ce total. Toutes les conditions sont vérifiées à nouveau à l'acceptation : un code devenu invalide est retiré et le client voit le nouveau total. L'utilisation est enregistrée à l'acceptation (remise accordée visible dans la liste des codes).
 
 Reportés en phase 2, avec le parrainage et les partenaires (section 11.2–11.3) : le public « partenaires » et le cumul de plusieurs avantages (un seul code par devis en phase 1). La bannière liée à un code arrive avec les annonces.
+
+## D032 — Annonces et bannières (CDC 6, 06/12/2026)
+
+Écran « Contenus › Annonces ». Quatre emplacements : barre tout en haut, fenêtre (popup), bannière d'offre sous le menu, bandeau fixe en bas sur mobile. Champs : titre, texte, image, bouton, code promo lié (ajouté au lien en `?promo=CODE`), compte à rebours jusqu'à la date de fin, couleurs de la palette (principale, accent, sombre, clair). Quatre modèles prêts (offre éclair, nouveauté, parrainage, événement) remplissent le formulaire, tout reste modifiable.
+
+Planification : début, fin, priorité (une seule annonce par emplacement : la plus prioritaire), fréquence (à chaque page, une fois par visite, une fois par jour, une seule fois) ; la fermeture est mémorisée dans le navigateur, et une annonce modifiée réapparaît. Ciblage : site (ou tous), pages (avec `*`), visiteurs ou clients connectés, mobile ou ordinateur. Publication réservée au droit « publier » des réglages.
+
+Aperçu mobile et ordinateur côte à côte avant publication (lien signé valable 30 minutes ; seul ce lien peut être affiché dans un cadre). L'ancienne barre d'annonce de chaque entité est devenue une annonce « barre tout en haut » ; le champ a quitté l'onglet En-tête.
+
+Non couvert ici : le ciblage par rôle (les clients n'ont pas de rôle en phase 1) et l'historique des versions des annonces.

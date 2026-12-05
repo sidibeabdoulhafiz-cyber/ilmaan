@@ -86,7 +86,6 @@ class EntitySeeder extends Seeder
                     ['label' => 'Contact', 'url' => '/creative#contact'],
                 ],
                 'cta' => ['label' => 'Démarrer mon brief', 'url' => '/creative/brief'],
-                'badge' => ['text' => 'Session Academy ouverte', 'url' => '/academy', 'starts_at' => null, 'ends_at' => null],
             ],
             'hero' => [
                 'background' => 'aurora',

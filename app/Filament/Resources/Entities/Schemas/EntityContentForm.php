@@ -8,7 +8,6 @@ use App\Models\Entity;
 use App\Support\SiteTexts;
 use Closure;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -79,12 +78,7 @@ final class EntityContentForm
                 ->reorderable()->defaultItems(0)->maxItems(8)->addActionLabel('Ajouter un lien')
                 ->helperText('Six liens au plus pour que le menu tienne sur une ligne.'),
             Fieldset::make('Bouton principal (en haut à droite)')->schema(self::link('header.cta', false))->columns(2),
-            Fieldset::make('Bandeau d’annonce (tout en haut)')->schema([
-                TextInput::make('header.badge.text')->label('Texte')->maxLength(80),
-                TextInput::make('header.badge.url')->label('Lien')->maxLength(255)->rules([fn (): Closure => self::urlRule()]),
-                DateTimePicker::make('header.badge.starts_at')->label('Affiché à partir du')->seconds(false),
-                DateTimePicker::make('header.badge.ends_at')->label('Jusqu’au')->seconds(false)->afterOrEqual('header.badge.starts_at'),
-            ])->columns(2),
+            Text::make('La barre d’annonce tout en haut, les popups et les bannières se règlent dans Contenus › Annonces.'),
         ]);
     }
 

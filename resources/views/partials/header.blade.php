@@ -1,8 +1,4 @@
 @php
-    $badge = $settings->get('header.badge');
-    $badgeVisible = is_array($badge) && filled($badge['text'] ?? null)
-        && (empty($badge['starts_at']) || now()->gte($badge['starts_at']))
-        && (empty($badge['ends_at']) || now()->lte($badge['ends_at']));
     $cta = $settings->get('header.cta');
     $menu = $settings->list('header.menu');
     $logoText = $settings->get('header.logo_text', $entity->name);
@@ -18,18 +14,6 @@
     // Written like the menu next to it ("Company", not "ILMAAN Company" beside "Creative").
     $extraLabel = $extraEntity ? (\Illuminate\Support\Str::after($extraEntity->name, \Illuminate\Support\Str::before($logoText, ' ').' ') ?: $extraEntity->name) : null;
 @endphp
-@if ($badgeVisible)
-    <div class="topbar">
-        <div class="container-page flex min-h-10 items-center justify-center gap-3 text-center sm:justify-between">
-            <a href="{{ $badge['url'] ?? '#' }}" class="group inline-flex items-center gap-2 py-2 font-medium">
-                <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-                {{ $badge['text'] }}
-                <x-ui.icon name="arrow" class="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
-            <span class="hidden text-white/50 sm:inline">{{ $groupLabel }}</span>
-        </div>
-    </div>
-@endif
 <header class="site-header">
     <div class="container-page flex min-h-[4.25rem] items-center gap-6">
         <a href="{{ url($entity->publicPath()) }}" class="flex shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
