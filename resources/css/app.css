@@ -199,7 +199,6 @@
     .topbar { @apply bg-night text-sm text-white/85; }
     .site-header { @apply sticky top-0 z-40 border-b border-transparent bg-surface/90 backdrop-blur-md transition-[border-color] duration-200; }
     .site-header[data-scrolled] { @apply border-line; }
-    .brand-mark { @apply grid size-9 place-items-center rounded-[0.4rem] bg-ink text-[0.8rem] font-extrabold tracking-tight text-white; }
     .nav-link { @apply relative inline-flex min-h-11 items-center px-2.5 whitespace-nowrap text-[0.95rem] font-medium text-ink-soft transition-colors duration-200 hover:text-ink; }
     .nav-link::after { content: ''; @apply absolute inset-x-2.5 bottom-2 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-200 ease-brand; }
     .nav-link:hover::after, .nav-link[aria-current='page']::after { @apply scale-x-100; }

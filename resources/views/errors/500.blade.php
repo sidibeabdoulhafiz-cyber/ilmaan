@@ -1,4 +1,4 @@
 @extends('errors.minimal')
 
-@section('title', 'Une erreur est survenue')
-@section('message', 'Nous avons été prévenus. Réessayez dans quelques minutes.')
+@section('title', __('errors.500_title'))
+@section('message', __('errors.500_message'))

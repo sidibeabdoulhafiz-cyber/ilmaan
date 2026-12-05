@@ -1,4 +1,4 @@
 @extends('errors.minimal')
 
-@section('title', 'Session expirée')
-@section('message', 'Rechargez la page puis réessayez.')
+@section('title', __('errors.419_title'))
+@section('message', __('errors.419_message'))

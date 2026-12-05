@@ -1,4 +1,4 @@
 @extends('errors.minimal')
 
-@section('title', 'Page introuvable')
-@section('message', 'Cette page n’existe pas ou a été déplacée.')
+@section('title', __('errors.404_title'))
+@section('message', __('errors.404_message'))

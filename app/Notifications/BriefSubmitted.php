@@ -23,8 +23,8 @@ class BriefSubmitted extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Nouveau brief : '.$this->brief->template->name)
-            ->line($this->brief->client->name.' a envoyé un brief « '.$this->brief->template->name.' ».')
-            ->action('Ouvrir le brief', url('/admin/briefs/'.$this->brief->id));
+            ->subject(__('emails.brief_subject', ['template' => $this->brief->template->name]))
+            ->line(__('emails.brief_line', ['client' => $this->brief->client->name, 'template' => $this->brief->template->name]))
+            ->action(__('emails.brief_action'), url('/admin/briefs/'.$this->brief->id));
     }
 }

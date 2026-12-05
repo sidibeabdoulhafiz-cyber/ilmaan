@@ -9,7 +9,7 @@
         <div class="grid gap-1">
             <label class="flex min-h-12 items-start gap-3">
                 <input type="checkbox" name="terms" value="1" class="mt-1 size-5" @error('terms') aria-invalid="true" aria-describedby="terms-error" @enderror>
-                <span>J’accepte les <a href="{{ \App\Models\LegalPage::urlFor(\App\Enums\LegalPageKey::TermsOfUse) }}" class="link" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="{{ \App\Models\LegalPage::urlFor(\App\Enums\LegalPageKey::Privacy) }}" class="link" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+                <span>{{ __('auth_ui.terms_before') }} <a href="{{ \App\Models\LegalPage::urlFor(\App\Enums\LegalPageKey::TermsOfUse) }}" class="link" target="_blank" rel="noopener">{{ __('auth_ui.terms_link') }}</a> {{ __('auth_ui.terms_and') }} <a href="{{ \App\Models\LegalPage::urlFor(\App\Enums\LegalPageKey::Privacy) }}" class="link" target="_blank" rel="noopener">{{ __('auth_ui.privacy_link') }}</a>.</span>
             </label>
             @error('terms')<p id="terms-error" class="field-error">{{ $message }}</p>@enderror
         </div>

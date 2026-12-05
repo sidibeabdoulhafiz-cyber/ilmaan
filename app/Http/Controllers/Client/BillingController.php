@@ -72,6 +72,6 @@ class BillingController extends Controller
 
         $invoice = $accept($quote);
 
-        return redirect()->route('client.invoices.show', $invoice)->with('status', 'Devis accepté. Vous pouvez régler l’acompte.');
+        return redirect()->route('client.invoices.show', $invoice)->with('status', __('client.quote_accepted'));
     }
 }

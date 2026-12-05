@@ -45,9 +45,9 @@ class CreateProject
 
         Notification::send(ProjectTeam::of($project), new ProjectMessage(
             'created',
-            'Nouveau projet '.$project->number.' : '.$project->title,
-            [$project->client->name.' — '.$project->title.'.', 'Assignez le projet pour lancer le travail.'],
-            'Ouvrir le projet',
+            __('emails.created_subject', ['number' => $project->number, 'title' => $project->title]),
+            [__('emails.created_line', ['client' => $project->client->name, 'title' => $project->title]), __('emails.created_assign')],
+            __('emails.open_project'),
             url('/admin/projects/'.$project->id),
         ));
 

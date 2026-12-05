@@ -21,7 +21,7 @@ class EntitySettings
 
     public function __construct(public readonly Entity $entity)
     {
-        $version = (int) Cache::get(self::VERSION_KEY, 1);
+        $version = self::version();
 
         $this->values = Cache::rememberForever(
             self::CACHE_PREFIX.$version.':'.$entity->id,
@@ -70,6 +70,12 @@ class EntitySettings
         }
 
         return $tokens;
+    }
+
+    /** Bumped on every settings change, so every cached read is renewed. */
+    public static function version(): int
+    {
+        return (int) Cache::get(self::VERSION_KEY, 1);
     }
 
     public static function flush(): void

@@ -1,6 +1,6 @@
-<x-layouts.client title="Mes projets" active="/espace/projets">
-    <h1 class="rise text-3xl font-bold tracking-tight">Mes projets</h1>
-    <section class="card rise rise-1" aria-label="Liste des projets">
+<x-layouts.client :title="__('client.projects_title')" active="/espace/projets">
+    <h1 class="rise text-3xl font-bold tracking-tight">{{ __('client.projects_title') }}</h1>
+    <section class="card rise rise-1" aria-label="{{ __('client.projects_list') }}">
         @forelse ($projects as $project)
             @php $current = $project->currentStage(); @endphp
             <a href="{{ route('client.projects.show', $project) }}" class="list-row">
@@ -9,13 +9,13 @@
                     <span class="text-sm text-muted">{{ $project->number }}@if ($current) · {{ $current->label() }}@endif</span>
                 </span>
                 @if ($current?->isAwaitingClient())
-                    <span class="status status-warning">Votre avis est attendu</span>
+                    <span class="status status-warning">{{ __('client.awaiting_you') }}</span>
                 @else
                     <x-ui.status :status="$project->status" />
                 @endif
             </a>
         @empty
-            <p class="empty-state">Aucun projet pour le moment. Votre projet s’ouvre dès l’envoi de votre brief.</p>
+            <p class="empty-state">{{ __('client.projects_empty') }}</p>
         @endforelse
     </section>
 </x-layouts.client>

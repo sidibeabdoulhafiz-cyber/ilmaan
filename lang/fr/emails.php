@@ -1,0 +1,45 @@
+<?php
+
+// Email wording. Every line can be reworded in the admin (« Textes de l’interface »).
+return [
+    'greeting' => 'Bonjour,',
+    'open_project' => 'Ouvrir le projet',
+
+    'created_subject' => 'Nouveau projet :number : :title',
+    'created_line' => ':client — :title.',
+    'created_assign' => 'Assignez le projet pour lancer le travail.',
+
+    'review_subject' => 'Votre avis est attendu : :stage (:number)',
+    'review_line' => 'L’étape « :stage » de votre projet « :title » est prête.',
+    'review_help' => 'Ouvrez le lien pour valider ou demander une modification. Aucune connexion n’est nécessaire.',
+    'review_action' => 'Voir et donner mon avis',
+
+    'reminder_subject' => 'Rappel : votre avis est attendu (:number)',
+    'reminder_line' => 'L’étape « :stage » de votre projet « :title » attend toujours votre réponse.',
+
+    'decision_subject' => 'Projet :number : :decision',
+    'decision_line' => ':author : :decision — étape « :stage » (:channel).',
+    'decision_over' => 'Attention : les révisions incluses dans le pack sont dépassées (:used / :included).',
+
+    'comment_subject' => 'Nouveau message sur votre projet :number',
+    'comment_action' => 'Répondre',
+    'comment_team_subject' => 'Message du client — :number',
+
+    'delivered_subject' => 'Votre projet :number est livré',
+    'delivered_line' => 'Les fichiers finaux de votre projet « :title » sont prêts.',
+    'delivered_locked' => 'Ils seront téléchargeables dès le règlement du solde.',
+    'delivered_action' => 'Voir mon projet',
+
+    'brief_subject' => 'Nouveau brief : :template',
+    'brief_line' => ':client a envoyé un brief « :template ».',
+    'brief_action' => 'Ouvrir le brief',
+
+    'form_subject' => 'Nouvelle demande : :form',
+    'form_sla' => 'Délai de réponse visé : :hours h.',
+    'form_action' => 'Ouvrir dans l’admin',
+
+    'payment_subject' => 'Paiement reçu — facture :number',
+    'payment_line' => 'Nous avons bien reçu votre paiement de :amount pour la facture :number.',
+    'payment_action' => 'Voir la facture et le reçu',
+    'payment_salutation' => 'Merci de votre confiance.',
+];

@@ -1,4 +1,4 @@
 @extends('errors.minimal')
 
-@section('title', 'Accès refusé')
-@section('message', 'Vous n’avez pas accès à cette page.')
+@section('title', __('errors.403_title'))
+@section('message', __('errors.403_message'))

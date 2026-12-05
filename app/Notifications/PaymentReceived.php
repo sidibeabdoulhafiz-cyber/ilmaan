@@ -26,10 +26,10 @@ class PaymentReceived extends Notification implements ShouldQueue
         $invoice = $this->payment->invoice;
 
         return (new MailMessage)
-            ->subject('Paiement reçu — facture '.$invoice->number)
-            ->greeting('Bonjour,')
-            ->line('Nous avons bien reçu votre paiement de '.Money::fcfa($this->payment->amount).' pour la facture '.$invoice->number.'.')
-            ->action('Voir la facture et le reçu', route('client.invoices.show', $invoice))
-            ->salutation('Merci de votre confiance.');
+            ->subject(__('emails.payment_subject', ['number' => $invoice->number]))
+            ->greeting(__('emails.greeting'))
+            ->line(__('emails.payment_line', ['amount' => Money::fcfa($this->payment->amount), 'number' => $invoice->number]))
+            ->action(__('emails.payment_action'), route('client.invoices.show', $invoice))
+            ->salutation(__('emails.payment_salutation'));
     }
 }

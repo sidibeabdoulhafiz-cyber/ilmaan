@@ -42,11 +42,11 @@ class DeliverProject
         $project->forceFill($attributes)->save();
         ($this->complete)($current);
 
-        $lines = ['Les fichiers finaux de votre projet « '.$project->title.' » sont prêts.'];
+        $lines = [__('emails.delivered_line', ['title' => $project->title])];
         if (! $project->isPaidUp()) {
-            $lines[] = 'Ils seront téléchargeables dès le règlement du solde.';
+            $lines[] = __('emails.delivered_locked');
         }
-        $project->client->notify(new ProjectMessage('delivered', 'Votre projet '.$project->number.' est livré', $lines, 'Voir mon projet', route('client.projects.show', $project)));
+        $project->client->notify(new ProjectMessage('delivered', __('emails.delivered_subject', ['number' => $project->number]), $lines, __('emails.delivered_action'), route('client.projects.show', $project)));
 
         return $project;
     }

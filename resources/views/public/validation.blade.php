@@ -16,8 +16,7 @@
 <body class="min-h-full bg-surface-alt text-ink antialiased">
     <header class="border-b border-line bg-surface">
         <div class="mx-auto flex min-h-16 max-w-3xl items-center gap-2.5 px-5">
-            <span class="brand-mark size-8" aria-hidden="true">ilm</span>
-            <span class="leading-none"><span class="block font-bold">{{ $settings->get('header.logo_text', $project->entity->name) }}</span><span class="block text-xs text-muted">Validation de projet</span></span>
+            <span class="leading-none"><span class="block font-bold">{{ $settings->get('header.logo_text', $project->entity->name) }}</span><span class="block text-xs text-muted">{{ __('client.validation_label') }}</span></span>
         </div>
     </header>
     <main class="mx-auto grid max-w-3xl gap-6 px-5 py-8 sm:py-12">
@@ -27,14 +26,14 @@
         <header class="grid gap-2">
             <p class="eyebrow">{{ $project->number }} · {{ $project->title }}</p>
             <h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{{ $stage->label() }}</h1>
-            <p class="text-muted">Bonjour {{ \Illuminate\Support\Str::before($project->client->name, ' ') ?: $project->client->name }}, voici l’étape à valider.</p>
+            <p class="text-muted">{{ __('client.validation_hello', ['name' => \Illuminate\Support\Str::before($project->client->name, ' ') ?: $project->client->name]) }}</p>
         </header>
-        <section class="card sm:p-8" aria-label="Étape à valider">
+        <section class="card sm:p-8" aria-label="{{ __('client.validation_section') }}">
             @if ($answered)
                 <div class="grid justify-items-start gap-3">
                     <span class="grid size-12 place-items-center rounded-full bg-success-soft text-success"><x-ui.icon name="check" class="size-6" /></span>
-                    <p class="text-lg font-semibold">Votre réponse pour cette étape est enregistrée.</p>
-                    <p class="text-muted">Ce lien ne sert plus. Vous recevrez un nouveau lien à la prochaine étape.</p>
+                    <p class="text-lg font-semibold">{{ __('client.validation_done') }}</p>
+                    <p class="text-muted">{{ __('client.validation_done_text') }}</p>
                 </div>
             @else
                 @include('partials.stage-review', [
@@ -44,7 +43,7 @@
                 ])
             @endif
         </section>
-        <p class="text-sm text-muted">Vous avez un compte ? <a href="{{ route('client.projects.show', $project) }}" class="link">Suivez tout votre projet dans votre espace client</a>.</p>
+        <p class="text-sm text-muted">{{ __('client.validation_account') }} <a href="{{ route('client.projects.show', $project) }}" class="link">{{ __('client.validation_account_link') }}</a>.</p>
     </main>
     @include('partials.busy-forms')
 </body>
