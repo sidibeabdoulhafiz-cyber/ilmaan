@@ -32,6 +32,7 @@ class EntitySeeder extends Seeder
             'client' => [
                 'nav' => [
                     ['label' => 'Accueil', 'url' => '/espace'],
+                    ['label' => 'Projets', 'url' => '/espace/projets'],
                     ['label' => 'Briefs', 'url' => '/espace/briefs'],
                     ['label' => 'Paiements', 'url' => '/espace/factures'],
                     // Messages and profile return with their modules (no link to a page that does not exist yet).
@@ -40,6 +41,8 @@ class EntitySeeder extends Seeder
                 'empty_text' => 'Aucune action en attente pour le moment. Vos projets et paiements apparaîtront ici.',
             ],
             'billing' => ['deposit_percent' => 50, 'quote_validity_days' => 14], // CDC 12; editable (Q29)
+            // CDC 6.3: client reminder after 3 days, previews kept 30 days after delivery. TODO(owner): link validity (Q35).
+            'projects' => ['reminder_days' => 3, 'preview_retention_days' => 30, 'link_validity_days' => 14],
             'footer' => ['legal' => []], // TODO(owner): legal pages (Q09)
             'socials' => [], // TODO(owner): social links (Q15)
         ]);

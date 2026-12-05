@@ -6,9 +6,11 @@ use App\Http\Controllers\Client\BillingController;
 use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\PaymentReturnController;
+use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\PaymentWebhookController;
+use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\WaitlistController;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +34,14 @@ Route::middleware('auth:web')->group(function () {
         Route::get('/espace/briefs/{brief}', 'show')->name('client.briefs.show');
         Route::get('/espace/briefs/{brief}/synthese', 'pdf')->name('client.briefs.pdf');
     });
+    Route::controller(ProjectController::class)->group(function () {
+        Route::get('/espace/projets', 'index')->name('client.projects');
+        Route::get('/espace/projets/{project}', 'show')->name('client.projects.show');
+        Route::post('/espace/projets/{project}/etapes/{stage}/avis', 'decide')->middleware('throttle:10,1')->name('client.projects.decide');
+        Route::post('/espace/projets/{project}/messages', 'comment')->middleware('throttle:10,1')->name('client.projects.comment');
+        Route::get('/espace/projets/{project}/etapes/{stage}/apercu', 'preview')->name('client.projects.preview');
+        Route::get('/espace/projets/{project}/livraison', 'download')->middleware('throttle:20,1')->name('client.projects.download');
+    });
     Route::get('/espace/paiements/{payment}/retour', PaymentReturnController::class)
         ->middleware('throttle:30,1')->name('client.payments.return');
 });
@@ -46,6 +56,13 @@ Route::post('/webhooks/paiement/{gateway}', PaymentWebhookController::class)
     ->name('payments.webhook');
 
 // Sandbox checkout, refused in production by the controller.
+// CDC 9.2: signed, time-limited validation link (no sign-in).
+Route::middleware(['signed', 'throttle:30,1'])->group(function () {
+    Route::get('/validation/{stage}', [ProjectValidationController::class, 'show'])->name('validation.show');
+    Route::post('/validation/{stage}', [ProjectValidationController::class, 'decide'])->middleware('throttle:10,1')->name('validation.decide');
+    Route::get('/validation/{stage}/apercu', [ProjectValidationController::class, 'preview'])->name('validation.preview');
+});
+
 Route::get('/paiement-test/{session}', [FakeCheckoutController::class, 'show'])->name('fake-checkout.show');
 Route::post('/paiement-test/{session}', [FakeCheckoutController::class, 'complete'])->name('fake-checkout.complete');
 

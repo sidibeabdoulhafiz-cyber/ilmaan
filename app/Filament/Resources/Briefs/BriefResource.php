@@ -2,11 +2,15 @@
 
 namespace App\Filament\Resources\Briefs;
 
+use App\Actions\Projects\CompleteStage;
 use App\Enums\BriefStatus;
+use App\Enums\ProjectStageKey;
+use App\Enums\StageStatus;
 use App\Filament\Resources\Briefs\Pages\ListBriefs;
 use App\Filament\Resources\Briefs\Pages\ViewBrief;
 use App\Filament\Resources\Quotes\QuoteResource;
 use App\Models\Brief;
+use App\Models\Project;
 use App\Models\User;
 use App\Support\BriefSummary;
 use BackedEnum;
@@ -77,7 +81,14 @@ class BriefResource extends Resource
         return Action::make('validate')->label('Valider le brief')->icon(Heroicon::OutlinedCheckBadge)
             ->requiresConfirmation()
             ->visible(fn (Brief $record): bool => $record->status === BriefStatus::Submitted && self::user()->can('validate', $record))
-            ->action(fn (Brief $record) => $record->forceFill(['status' => BriefStatus::Validated, 'validated_at' => now()])->save());
+            ->action(function (Brief $record): void {
+                $record->forceFill(['status' => BriefStatus::Validated, 'validated_at' => now()])->save();
+                // The first Kanban column is "brief validated": the project moves on to research.
+                $stage = Project::query()->where('brief_id', $record->id)->first()?->stages()->where('stage', ProjectStageKey::BriefValidated->value)->first();
+                if ($stage !== null && $stage->status !== StageStatus::Approved) {
+                    app(CompleteStage::class)($stage);
+                }
+            });
     }
 
     /** @return Builder<Brief> */

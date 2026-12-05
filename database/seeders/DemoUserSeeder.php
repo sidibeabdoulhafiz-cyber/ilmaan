@@ -22,6 +22,8 @@ class DemoUserSeeder extends Seeder
         $users = [
             ['admin@ilmaan.test', 'Administrateur démo', 'admin', null],
             ['creative@ilmaan.test', 'Responsable Creative démo', 'creative-manager', null],
+            ['chef.designer@ilmaan.test', 'Chef designer démo', 'chief-designer', null],
+            ['designer@ilmaan.test', 'Designer démo', 'designer', null],
             ['client@ilmaan.test', 'Client démo', 'client', '+2250700000001'],
         ];
 

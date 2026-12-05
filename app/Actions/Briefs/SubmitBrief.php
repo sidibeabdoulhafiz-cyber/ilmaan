@@ -2,6 +2,7 @@
 
 namespace App\Actions\Briefs;
 
+use App\Actions\Projects\CreateProjectFromBrief;
 use App\Enums\BriefStatus;
 use App\Enums\FieldType;
 use App\Enums\QuoteStatus;
@@ -21,10 +22,12 @@ use Illuminate\Support\Facades\Validator;
 
 /**
  * CDC 8.2 output: the brief is locked, the team is notified and a draft quote is opened from the chosen pack.
- * Project creation is wired in the project tracking feature.
+ * The project opens at the same time (CDC 8.2).
  */
 class SubmitBrief
 {
+    public function __construct(private readonly CreateProjectFromBrief $createProject) {}
+
     public function __invoke(Brief $brief): Brief
     {
         if (! $brief->isEditable()) {
@@ -65,6 +68,7 @@ class SubmitBrief
         });
 
         Notification::send($this->team($brief), new BriefSubmitted($brief));
+        ($this->createProject)($brief->refresh());
 
         return $brief;
     }

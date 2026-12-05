@@ -18,6 +18,7 @@ final class Permissions
         'packs' => 'Packs',
         'forms' => 'Formulaires et demandes',
         'briefs' => 'Briefs',
+        'projects' => 'Projets',
         'quotes' => 'Devis',
         'invoices' => 'Factures',
         'payments' => 'Paiements et frais',

@@ -8,3 +8,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('payments:reconcile')->everyFiveMinutes()->withoutOverlapping();
+Schedule::command('projects:remind')->dailyAt('09:00')->withoutOverlapping();
+Schedule::command('projects:purge-previews')->dailyAt('03:30')->withoutOverlapping();

@@ -24,8 +24,8 @@ class AppServiceProvider extends ServiceProvider
         // Administrator bypasses permission checks, but never the explicit guard-rails (protected role, self delete).
         Gate::before(function (User $user, string $ability, array $arguments) {
             $target = $arguments[0] ?? null;
-            // Paying or accepting is reserved to the client who owns the document, even for the administrator.
-            if (in_array($ability, ['pay', 'accept'], true) || ($target instanceof Brief && $ability === 'update')) {
+            // Paying, accepting or deciding on a project stage is reserved to the client who owns the document, even for the administrator.
+            if (in_array($ability, ['pay', 'accept', 'decide'], true) || ($target instanceof Brief && $ability === 'update')) {
                 return null;
             }
             if ($target instanceof Role && $target->isProtected() && in_array($ability, ['update', 'delete'], true)) {
