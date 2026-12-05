@@ -7,6 +7,8 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+// Emails and other queued work: the cron runs the scheduler every minute, which empties the queue (shared hosting, no daemon).
+Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')->everyMinute()->withoutOverlapping();
 Schedule::command('payments:reconcile')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('projects:remind')->dailyAt('09:00')->withoutOverlapping();
 Schedule::command('projects:purge-previews')->dailyAt('03:30')->withoutOverlapping();

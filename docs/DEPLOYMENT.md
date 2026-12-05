@@ -27,7 +27,7 @@ CACHE_STORE=database
 QUEUE_CONNECTION=database
 MAIL_MAILER=log                          # Brevo en phase 1 (Q23)
 ```
-Le planificateur lancera `queue:work --stop-when-empty --max-time=50` chaque minute (phase 1, quand des files existeront).
+Le planificateur lance `queue:work --stop-when-empty --max-time=50 --tries=3` chaque minute : c'est lui qui envoie les emails. Sans la tâche cron, aucun email ne part.
 
 ## 3. Arborescence sur le serveur
 ```

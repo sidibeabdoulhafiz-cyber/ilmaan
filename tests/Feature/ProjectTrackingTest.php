@@ -7,10 +7,12 @@ use App\Actions\Projects\DeliverProject;
 use App\Actions\Projects\SendStageForValidation;
 use App\Enums\BriefStatus;
 use App\Enums\DecisionChannel;
+use App\Enums\InvoiceKind;
 use App\Enums\InvoiceStatus;
 use App\Enums\ProjectDecisionType;
 use App\Enums\ProjectStageKey;
 use App\Enums\ProjectStatus;
+use App\Enums\QuoteStatus;
 use App\Enums\StageStatus;
 use App\Filament\Pages\ProjectBoard;
 use App\Filament\Resources\Projects\Pages\ListProjects;
@@ -169,19 +171,24 @@ it('lets the chief designer assign, record a WhatsApp answer and see the board',
 });
 
 it('delivers final files that the client downloads only once the balance is paid', function () {
-    $quote = Quote::factory()->create(['entity_id' => $this->creative->id, 'user_id' => $this->client->id]);
-    $invoice = Invoice::factory()->create(['entity_id' => $this->creative->id, 'user_id' => $this->client->id, 'quote_id' => $quote->id]);
+    // Accepted quote of 200 000 FCFA, 50 % deposit paid, balance not invoiced yet (the usual state at delivery).
+    $quote = Quote::factory()->withLine(200000)->create(['entity_id' => $this->creative->id, 'user_id' => $this->client->id, 'status' => QuoteStatus::Accepted]);
+    Invoice::factory()->create(['entity_id' => $this->creative->id, 'user_id' => $this->client->id, 'quote_id' => $quote->id, 'amount' => 100000, 'status' => InvoiceStatus::Paid]);
     $project = newProject($this->client, ['quote_id' => $quote->id]);
     $project->stages()->where('stage', '!=', ProjectStageKey::Delivery->value)->update(['status' => StageStatus::Approved->value]);
 
     app(DeliverProject::class)($project->fresh(), UploadedFile::fake()->create('logo-final.zip', 200, 'application/zip'));
-    expect($project->fresh()->status)->toBe(ProjectStatus::Delivered);
+    expect($project->fresh()->status)->toBe(ProjectStatus::Delivered)->and($project->fresh()->isPaidUp())->toBeFalse();
+
+    // The balance is invoiced with the delivery.
+    $balance = Invoice::query()->where('quote_id', $quote->id)->where('kind', InvoiceKind::Balance->value)->sole();
+    expect($balance->amount)->toBe(100000)->and($balance->status)->toBe(InvoiceStatus::Unpaid);
 
     $this->actingAs($this->client);
     $this->get(route('client.projects.show', $project))->assertSee('dès le règlement du solde');
     $this->get(route('client.projects.download', $project))->assertForbidden();
 
-    $invoice->update(['status' => InvoiceStatus::Paid]);
+    $balance->update(['status' => InvoiceStatus::Paid]);
     $this->get(route('client.projects.download', $project))->assertOk()->assertDownload();
 });
 

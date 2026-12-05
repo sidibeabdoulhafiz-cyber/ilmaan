@@ -46,6 +46,8 @@ it('lists the service templates and sends guests to sign in before starting', fu
     $starter->update(['brief_template_id' => null]);
     $this->get('/creative/brief?pack=starter')->assertOk()->assertSee('Logo')->assertDontSee('Affiche')->assertSee('Pack choisi : Starter');
     $this->get(route('client.briefs.start', ['template' => $this->logo->id]))->assertRedirect(route('login'));
+    // The visitor is told why the brief asks for an account.
+    $this->get(route('login'))->assertSee('pour commencer votre brief');
 });
 
 it('resumes the same draft instead of opening a new brief', function () {

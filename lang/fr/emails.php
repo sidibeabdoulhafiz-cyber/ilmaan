@@ -40,6 +40,10 @@ return [
     'form_sla' => 'Délai de réponse visé : :hours h.',
     'form_action' => 'Ouvrir dans l’admin',
 
+    'quote_subject' => 'Votre devis :number — :entity',
+    'quote_line' => 'Votre devis :number est prêt : :amount, frais inclus.',
+    'quote_valid_until' => 'Il est valable jusqu’au :date. Vous pouvez l’accepter en ligne et régler l’acompte.',
+    'quote_action' => 'Voir le devis',
     'payment_subject' => 'Paiement reçu — facture :number',
     'payment_line' => 'Nous avons bien reçu votre paiement de :amount pour la facture :number.',
     'payment_action' => 'Voir la facture et le reçu',

@@ -55,7 +55,7 @@ class BriefResource extends Resource
                     ->url(fn (Brief $record): ?string => $record->quote_id ? QuoteResource::getUrl('edit', ['record' => $record->quote_id]) : null),
             ]),
             Section::make('Réponses')->schema([
-                TextEntry::make('summary')->hiddenLabel()->listWithLineBreaks()
+                TextEntry::make('summary')->label('Réponses du client')->hiddenLabel()->listWithLineBreaks()
                     ->state(fn (Brief $record): array => collect(BriefSummary::sections($record))
                         ->flatMap(fn (array $items, string $section): array => array_map(
                             fn (array $item): string => $section.' — '.$item['label'].' : '.$item['value'], $items))
