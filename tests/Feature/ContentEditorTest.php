@@ -32,7 +32,6 @@ it('edits an entity’s site content with plain fields and keeps keys the form d
         ->fillForm([
             'hero.title' => 'Des marques qui marquent',
             'header.menu' => [['label' => 'Packs', 'url' => '/creative#packs'], ['label' => 'Contact', 'url' => '#contact']],
-            'contacts.whatsapp' => '+225 07 16 64 05 78',
             'texts.brief.title' => 'Racontez-nous tout',
         ])
         ->call('save')
