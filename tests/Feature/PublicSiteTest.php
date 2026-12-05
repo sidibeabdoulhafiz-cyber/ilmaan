@@ -100,8 +100,16 @@ it('applies the hero background style chosen in the settings', function () {
 
 it('never lists an entity twice in the menu', function () {
     // The group menu already links every entity: no second "Nos entités" list.
-    expect(substr_count($this->get('/')->getContent(), 'menu-link px-0'))->toBe(0)
+    $portal = $this->get('/')->getContent();
+    expect(substr_count($portal, 'menu-link px-0'))->toBe(0)
+        ->and($portal)->not->toContain('Groupe ILMAAN<svg') // no drop-down repeating the logo
         ->and(substr_count($this->get('/creative')->getContent(), 'menu-link px-0'))->toBeGreaterThan(0);
+    // A label that repeats its title is not shown twice.
+    expect($portal)->not->toMatch('/<p class="eyebrow">\s*Nos entités\s*<\/p>/');
+
+    // An entity added in the admin and missing from the group menu is a plain link, named like its neighbours.
+    Entity::create(['name' => 'ILMAAN Company', 'slug' => 'company', 'status' => 'coming_soon', 'is_portal' => false, 'sort_order' => 9]);
+    $this->get('/')->assertSee('class="nav-link">Company</a>', false)->assertDontSee('Groupe ILMAAN<svg', false);
 });
 
 it('shows a WhatsApp button in the footer only once a number is set', function () {

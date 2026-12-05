@@ -1,10 +1,14 @@
 @php
     $l = (array) $settings->get('packs_section', []);
+    // A description for every pack: its own SEO text, else its promise, else what it contains and its price.
+    $packDescription = $pack->seo_description ?: ($pack->tagline ?: trim('Pack '.$pack->name.($pack->category ? ' · '.$pack->category->name : '')
+        .($pack->price ? ', '.\App\Support\Money::fcfa($pack->price) : '').($pack->volume_label ? ', '.$pack->volume_label : '').' : '
+        .collect((array) $pack->features)->take(3)->join(', ').'.'));
     $offer = [
         '@context' => 'https://schema.org',
         '@type' => 'Service',
         'name' => $pack->name,
-        'description' => $pack->seo_description ?: $pack->tagline,
+        'description' => $packDescription,
         'provider' => ['@type' => 'Organization', 'name' => $entity->name, 'url' => url($entity->publicPath())],
     ];
     if ($pack->price) {
@@ -12,7 +16,7 @@
     }
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
-    :title="$pack->seo_title ?: $pack->name.($pack->category ? ' · '.$pack->category->name : '').' — '.$entity->name" :description="$pack->seo_description ?: $pack->tagline" :canonical="$pack->publicUrl()"
+    :title="$pack->seo_title ?: $pack->name.($pack->category ? ' · '.$pack->category->name : '').' — '.$entity->name" :description="$packDescription" :canonical="$pack->publicUrl()"
     :breadcrumbs="array_values(array_filter([[$entity->name, url($entity->publicPath())], $pack->category ? [$pack->category->name, url($entity->slug.'#packs-'.$pack->category->slug)] : null, [$pack->name, $pack->publicUrl()]]))">
     <script type="application/ld+json">{!! json_encode($offer, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     <section class="hero hero--aurora" aria-labelledby="pack-title">

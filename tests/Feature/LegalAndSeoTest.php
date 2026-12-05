@@ -191,3 +191,14 @@ it('draws a share picture in the entity colours while none is uploaded, and uses
     $creative->update(['status' => 'hidden']);
     $this->get('/partage/creative.png')->assertNotFound();
 });
+
+it('gives every public page its own description and its own canonical address', function () {
+    $description = fn (string $path): string => preg_match('/<meta name="description" content="([^"]*)"/', $this->get($path)->getContent(), $m) ? $m[1] : '';
+
+    $pages = ['/', '/creative', '/academy', '/creative/brief', '/creative/formulaires/devis', '/creative/packs/tournoi-royal'];
+    $descriptions = array_map($description, $pages);
+    expect(array_unique($descriptions))->toHaveCount(count($pages))
+        ->and($description('/creative/packs/tournoi-royal'))->toMatch('/500.000 FCFA/u');
+
+    $this->get('/creative/formulaires/devis')->assertSee('<link rel="canonical" href="'.url('/creative/formulaires/devis').'">', false);
+});

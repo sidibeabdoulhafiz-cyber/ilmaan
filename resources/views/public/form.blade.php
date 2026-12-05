@@ -1,4 +1,5 @@
-<x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal" :title="$form->name.' — '.$entity->name">
+<x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal" :title="$form->name.' — '.$entity->name"
+    :description="$form->intro ?: $form->name.' : écrivez-nous, '.$entity->name.' vous répond rapidement.'" :canonical="url()->current()">
     <section class="container-page grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12">
         <header class="lg:col-span-4">
             <div class="lg:sticky lg:top-28">
