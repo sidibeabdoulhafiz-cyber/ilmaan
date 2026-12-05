@@ -24,18 +24,23 @@
 /* Tokens. Entity values (theme.*) from the admin override these on html:root. */
 :root {
     /* Brand */
-    --ilm-primary: #14306b;
+    /* The three group colours (D024): fixed, whatever the entity's palette. */
+    --ilm-brand-blue: #1d5eb8;
+    --ilm-brand-green: #3fa535;
+    --ilm-brand-orange: #f39200;
+
+    --ilm-primary: #1d5eb8;
     --ilm-primary-contrast: #ffffff;
-    --ilm-accent: #f28c00;
+    --ilm-accent: #f39200;
     --ilm-accent-contrast: #14181f;
-    --ilm-accent-text: #a05600; /* accent readable on light surfaces (WCAG AA) */
+    --ilm-accent-text: #a35a00; /* accent readable on light surfaces (WCAG AA) */
     /* Neutrals: warm paper, ink-navy */
     --ilm-ink: #0d1526;
     --ilm-ink-soft: #2a3346;
     --ilm-muted: #545d6e;
-    --ilm-line: #dcd8cf;
+    --ilm-line: #dde0e6;
     --ilm-surface: #ffffff;
-    --ilm-surface-alt: #f6f4ef;
+    --ilm-surface-alt: #f4f5f7;
     --ilm-night: #0b1220;
     /* Functional */
     --ilm-success: #127a4b;
@@ -137,7 +142,7 @@
     .btn:hover svg.nudge { transform: translateX(3px); }
     .btn-lg { @apply min-h-14 px-7 text-base; }
     .btn-sm { @apply min-h-10 px-4 text-sm; }
-    .btn-primary { @apply bg-ink text-white hover:bg-primary; }
+    .btn-primary { @apply bg-ink text-white hover:bg-primary hover:text-primary-contrast; }
     .btn-brand { @apply bg-primary text-primary-contrast hover:bg-ink; }
     .btn-accent { @apply bg-accent text-accent-contrast hover:brightness-95; }
     .btn-outline { @apply border border-ink/20 bg-transparent text-ink hover:border-ink; }
@@ -208,6 +213,9 @@
     .menu-link[aria-current='page']::after { content: ''; @apply size-1.5 rounded-full bg-accent; }
     .mobile-sheet { @apply fixed inset-0 z-50 flex flex-col bg-surface; }
     .mobile-sheet a.sheet-link { @apply flex min-h-14 items-center justify-between border-b border-line text-2xl font-semibold tracking-tight text-ink; }
+
+    /* Group signature: the three colours side by side, never a logo. */
+    .brand-band { height: 4px; background: linear-gradient(90deg, var(--ilm-brand-blue) 0 33.34%, var(--ilm-brand-green) 33.34% 66.67%, var(--ilm-brand-orange) 66.67%); }
 
     /* ---------- Hero ---------- */
     .hero { @apply relative isolate overflow-hidden bg-night text-white; }

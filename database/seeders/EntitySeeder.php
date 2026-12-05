@@ -47,7 +47,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $portal = $this->entity('ILMAAN', 'ilmaan', EntityStatus::Active, 0, true, [
-            'theme' => ['primary' => '#14306b', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#f6f4ef'],
+            'theme' => ['primary' => '#1d5eb8', 'primary-contrast' => '#ffffff', 'accent' => '#f39200', 'accent-contrast' => '#14181f', 'accent-text' => '#a35a00', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN — Groupe'],
             'header' => ['logo_text' => 'ILMAAN', 'menu' => [
                 ['label' => 'Creative', 'url' => '/creative'],
@@ -72,7 +72,7 @@ class EntitySeeder extends Seeder
 
         $this->entity('ILMAAN Creative', 'creative', EntityStatus::Active, 1, false, [
             // Colours read from the owner's visuals, to confirm (Q08, Q17).
-            'theme' => ['primary' => '#0a4dad', 'primary-contrast' => '#ffffff', 'accent' => '#f28c00', 'accent-contrast' => '#14181f', 'accent-text' => '#a05600', 'surface-alt' => '#f6f4ef'],
+            'theme' => ['primary' => '#f39200', 'primary-contrast' => '#14181f', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Creative — Branding et identité visuelle'],
             'summary' => 'Agence de branding : logo, identité visuelle, design graphique et contenus.',
             'header' => [
@@ -117,7 +117,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $this->entity('ILMAAN Academy', 'academy', EntityStatus::Active, 2, false, [ // name and slug: Q14
-            'theme' => ['primary' => '#0f5a4a', 'primary-contrast' => '#ffffff', 'accent' => '#f2b600', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5a00', 'surface-alt' => '#f6f4ef'], // demo values, Q17
+            'theme' => ['primary' => '#3fa535', 'primary-contrast' => '#14181f', 'accent' => '#f39200', 'accent-contrast' => '#14181f', 'accent-text' => '#a35a00', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Academy — Formations'],
             'summary' => 'Formations pratiques, dont l’intelligence artificielle, et produits numériques.',
             'header' => [
@@ -126,6 +126,7 @@ class EntitySeeder extends Seeder
                 'cta' => ['label' => 'Voir les formations', 'url' => '/academy#formations'],
             ],
             'hero' => [
+                'background' => 'aurora',
                 'title' => 'Des formations pratiques pour avancer',
                 'text' => 'Apprenez à utiliser l’intelligence artificielle et les bons outils dans votre activité.',
                 'cta' => ['label' => 'Voir les formations', 'url' => '/academy#formations'],
@@ -134,11 +135,12 @@ class EntitySeeder extends Seeder
         ]);
 
         $this->entity('ILMAAN Sawa', 'sawa', EntityStatus::ComingSoon, 3, false, [
-            'theme' => ['primary' => '#6b2d14', 'primary-contrast' => '#ffffff', 'accent' => '#e0a100', 'accent-contrast' => '#14181f', 'accent-text' => '#7a5600', 'surface-alt' => '#f6f4ef'], // demo values, Q17
+            'theme' => ['primary' => '#3fa535', 'primary-contrast' => '#14181f', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Sawa — Bientôt'],
             'summary' => 'Complexe d’événements : espaces, hébergement et réservations.',
             'header' => ['logo_text' => 'ILMAAN Sawa'],
             'hero' => [
+                'background' => 'aurora',
                 'title' => 'ILMAAN Sawa arrive bientôt',
                 'text' => 'Un complexe pour vos événements : espaces, hébergement et réservations.',
             ],
@@ -152,10 +154,12 @@ class EntitySeeder extends Seeder
 
         // Given by the owner (05/12/2026): digital products (apps, SaaS, websites). Launch status, texts and palette: Q42.
         $this->entity('ILMAAN Soft', 'soft', EntityStatus::ComingSoon, 4, false, [
+            'theme' => ['primary' => '#1d5eb8', 'primary-contrast' => '#ffffff', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Soft — Bientôt'],
             'summary' => 'Création de solutions numériques : applications, SaaS et sites web.',
             'header' => ['logo_text' => 'ILMAAN Soft'],
             'hero' => [
+                'background' => 'aurora',
                 'title' => 'ILMAAN Soft arrive bientôt',
                 'text' => 'La création de solutions numériques : applications, SaaS et sites web.',
             ],

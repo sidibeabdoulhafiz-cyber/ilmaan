@@ -24,7 +24,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q14 | Nom Academy | « ILMAAN Academy » ou « ILMAAN Académie », et l'adresse `/academy` ou `/academie`. Le slug est modifiable en base ; `/academy` est utilisé par défaut. | Phase 1 | ouvert |
 | Q15 | Réseaux sociaux | Liens exacts des pages Facebook ILMAAN Creative et ILMAAN Académie, et tout autre compte. Aucun lien n'est saisi dans les seeders. | Phase 1 | ouvert |
 | Q16 | Bandeau logos | Clients et partenaires à afficher pour Creative et Academy, avec l'accord de chaque marque. | Phase 1 | ouvert |
-| Q17 | Déclinaisons | Palette et logo propres à chaque entité. | Phase 1 | ouvert |
+| Q17 | Déclinaisons | Couleurs fournies le 05/12/2026 (bleu, vert, orange, D024), codes relevés sur l'image : confirmer les codes officiels (hexadécimal) et les combinaisons par entité. Le groupe n'a pas de logo ; un logo par entité peut être ajouté dans « Contenus du site ». | Phase 1 | ouvert |
 | Q18 | Academy | Vitrine dès la phase 1 (proposé) ou avec les modules en phase 2. | Phase 1 | ouvert |
 
 ## Points relevés pendant la phase 0
