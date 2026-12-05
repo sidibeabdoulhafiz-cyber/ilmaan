@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Client;
 
 use App\Actions\Billing\AcceptQuote;
+use App\Actions\Billing\ApplyCoupon;
 use App\Actions\Billing\StartPayment;
 use App\Enums\QuoteStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\RememberPromoCode;
 use App\Models\Invoice;
 use App\Models\Quote;
 use App\Models\User;
@@ -14,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class BillingController extends Controller
@@ -59,11 +62,40 @@ class BillingController extends Controller
             ->download('recu-'.$invoice->number.'.pdf');
     }
 
-    public function quote(Quote $quote): View
+    public function quote(Request $request, Quote $quote, ApplyCoupon $apply): View
     {
         Gate::authorize('view', $quote);
 
-        return view('client.billing.quote', ['quote' => $quote->load('lines', 'invoices', 'entity')]);
+        // A code kept from a ?promo= link is added to the first quote it fits.
+        $remembered = $request->session()->get(RememberPromoCode::SESSION_KEY);
+        if (is_string($remembered) && $quote->coupon_id === null && Gate::allows('accept', $quote)) {
+            try {
+                $apply($quote, $remembered);
+                $request->session()->forget(RememberPromoCode::SESSION_KEY);
+                $request->session()->now('status', __('client.coupon_applied', ['code' => $remembered]));
+            } catch (ValidationException) {
+                // The code does not fit this quote: it stays kept for another one, nothing to show.
+            }
+        }
+
+        return view('client.billing.quote', ['quote' => $quote->load('lines', 'invoices', 'entity', 'coupon')]);
+    }
+
+    public function applyCoupon(Request $request, Quote $quote, ApplyCoupon $apply): RedirectResponse
+    {
+        Gate::authorize('accept', $quote);
+        $request->validate(['code' => ['required', 'string', 'max:30']]);
+        $apply($quote, $request->string('code')->toString());
+
+        return redirect()->route('client.quotes.show', $quote)->with('status', __('client.coupon_applied', ['code' => $quote->coupon?->code]));
+    }
+
+    public function removeCoupon(Quote $quote): RedirectResponse
+    {
+        Gate::authorize('accept', $quote);
+        $quote->removeCoupon();
+
+        return redirect()->route('client.quotes.show', $quote)->with('status', __('client.coupon_removed'));
     }
 
     public function accept(Quote $quote, AcceptQuote $accept): RedirectResponse

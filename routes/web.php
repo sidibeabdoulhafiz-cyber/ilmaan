@@ -33,6 +33,8 @@ Route::middleware('auth:web')->group(function () {
         Route::get('/espace/factures/{invoice}/recu', 'receipt')->name('client.invoices.receipt');
         Route::get('/espace/devis/{quote}', 'quote')->name('client.quotes.show');
         Route::post('/espace/devis/{quote}/accepter', 'accept')->middleware('throttle:10,1')->name('client.quotes.accept');
+        Route::post('/espace/devis/{quote}/code', 'applyCoupon')->middleware('throttle:10,1')->name('client.quotes.coupon');
+        Route::delete('/espace/devis/{quote}/code', 'removeCoupon')->name('client.quotes.coupon.remove');
     });
     Route::controller(BriefController::class)->group(function () {
         Route::get('/espace/briefs', 'index')->name('client.briefs');

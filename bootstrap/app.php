@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\RedirectMovedPages;
+use App\Http\Middleware\RememberPromoCode;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
         $middleware->append(RedirectMovedPages::class); // global: also catches addresses no route matches
+        $middleware->web(append: [RememberPromoCode::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->validateCsrfTokens(except: ['webhooks/*', 'portfolio/*/vue']);
     })
