@@ -1,0 +1,16 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Enums\LegalPageKey;
+use App\Models\LegalPage;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/** @extends Factory<LegalPage> */
+class LegalPageFactory extends Factory
+{
+    public function definition(): array
+    {
+        return ['entity_id' => null, 'key' => LegalPageKey::LegalNotice];
+    }
+}

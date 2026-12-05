@@ -63,13 +63,12 @@
             @else
                 <span>{{ $entity->name }}</span>
             @endunless
-            @if ($legal = $settings->list('footer.legal'))
-                <ul class="flex flex-wrap gap-x-5 gap-y-1">
-                    @foreach ($legal as $link)
-                        <li><a href="{{ $link['url'] ?? '#' }}" class="tap">{{ $link['label'] ?? '' }}</a></li>
-                    @endforeach
-                </ul>
-            @endif
+            {{-- CDC 6.1: fixed links to the six legal pages, on every site. --}}
+            <ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Informations légales">
+                @foreach (\App\Enums\LegalPageKey::cases() as $legalKey)
+                    <li><a href="{{ \App\Models\LegalPage::urlFor($legalKey, $entity) }}" class="tap">{{ $legalKey->shortLabel() }}</a></li>
+                @endforeach
+            </ul>
         </div>
     </div>
 </footer>

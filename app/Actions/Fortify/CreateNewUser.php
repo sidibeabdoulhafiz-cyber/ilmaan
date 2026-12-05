@@ -2,6 +2,8 @@
 
 namespace App\Actions\Fortify;
 
+use App\Enums\LegalPageKey;
+use App\Models\LegalPage;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\Phone;
@@ -33,6 +35,8 @@ class CreateNewUser implements CreatesNewUsers
             'phone' => $input['phone'],
             'password' => $input['password'],
             'terms_accepted_at' => now(), // CDC 6.1: timestamped acceptance
+            // ...and the version numbers accepted (null while a text is not yet published).
+            'legal_acceptances' => LegalPage::versionsInForce([LegalPageKey::TermsOfUse, LegalPageKey::Privacy]),
         ]);
 
         if (Role::query()->where('name', Role::CLIENT)->exists()) {

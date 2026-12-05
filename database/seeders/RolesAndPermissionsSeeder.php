@@ -42,6 +42,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permissions::for(['briefs'], ['view', 'update', 'export']),
                 Permissions::for(['projects'], ['view']),
                 Permissions::for(['portfolio'], ['view', 'create', 'update', 'delete', 'publish', 'export']),
+                Permissions::for(['legal'], ['view', 'create', 'update']), // entity additions only (policy)
             ));
             $manager->entities()->sync(Entity::query()->where('slug', $slug)->pluck('id'));
         }
@@ -59,7 +60,11 @@ class RolesAndPermissionsSeeder extends Seeder
         $role('finance-manager', 'Gestionnaire finances', true, true)
             ->syncPermissions(Permissions::for(['quotes', 'invoices', 'payments'], Permissions::ACTIONS));
         $role('communication-manager', 'Responsable communication', true, true)
-            ->syncPermissions(Permissions::for(['settings'], ['view', 'update', 'publish']));
+            ->syncPermissions(array_merge(
+                Permissions::for(['settings'], ['view', 'update', 'publish']),
+                Permissions::for(['legal'], ['view', 'create', 'update', 'publish']),
+                Permissions::for(['seo'], ['view', 'create', 'update', 'delete']),
+            ));
         $editor = $role('editor', 'Éditeur', true);
         $editor->syncPermissions(array_merge(Permissions::for(['settings'], ['view', 'update']), Permissions::for(['portfolio'], ['view', 'update'])));
         $editor->entities()->sync(Entity::query()->where('slug', 'creative')->pluck('id'));

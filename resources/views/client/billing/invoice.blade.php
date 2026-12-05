@@ -24,6 +24,7 @@
             @csrf
             <p class="text-muted">Frais inclus. Vous serez redirigé vers la page de paiement sécurisée (mobile money ou carte).</p>
             <button class="btn btn-primary btn-lg w-full sm:w-auto sm:justify-self-start"><span class="spinner busy-spinner"></span>Payer {{ Money::fcfa($invoice->amount) }}<x-ui.icon name="arrow" class="nudge" /></button>
+            <p class="text-sm text-muted">En payant, vous acceptez nos <a href="{{ \App\Models\LegalPage::urlFor(\App\Enums\LegalPageKey::TermsOfSale) }}" class="link" target="_blank" rel="noopener">conditions de vente</a>.</p>
         </form>
     @endcan
 

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\PortfolioItems;
 
 use App\Actions\Portfolio\PublishPortfolioItem;
 use App\Enums\PortfolioStatus;
+use App\Filament\Components\SeoSection;
 use App\Filament\Resources\PortfolioItems\Pages\CreatePortfolioItem;
 use App\Filament\Resources\PortfolioItems\Pages\EditPortfolioItem;
 use App\Filament\Resources\PortfolioItems\Pages\ListPortfolioItems;
@@ -84,6 +85,7 @@ class PortfolioItemResource extends Resource
                     ->helperText('Obligatoire avant la publication (CDC 10).'),
                 TextInput::make('sort_order')->label('Ordre d’affichage')->integer()->minValue(0)->default(0),
             ]),
+            SeoSection::make('titre de la réalisation et nom de l’entité', 'début de la mission'),
         ]);
     }
 

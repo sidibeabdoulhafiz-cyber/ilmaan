@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\Brief;
+use App\Models\LegalPage;
+use App\Models\LegalPageVersion;
 use App\Models\Role;
 use App\Models\User;
 use App\Policies\RolePolicy;
@@ -32,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
                 return null;
             }
             if ($target instanceof User && $ability === 'delete' && $user->is($target)) {
+                return null;
+            }
+            // CDC 6.1: published legal versions are frozen and group legal pages are never deleted, whoever asks.
+            if (($target instanceof LegalPageVersion || $target instanceof LegalPage) && in_array($ability, ['update', 'delete'], true)) {
                 return null;
             }
 

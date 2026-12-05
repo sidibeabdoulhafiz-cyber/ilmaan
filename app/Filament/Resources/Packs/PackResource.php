@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Packs;
 
 use App\Enums\TrackingMode;
 use App\Filament\Components\PriceHelper;
+use App\Filament\Components\SeoSection;
 use App\Filament\Resources\Packs\Pages\CreatePack;
 use App\Filament\Resources\Packs\Pages\EditPack;
 use App\Filament\Resources\Packs\Pages\ListPacks;
@@ -78,6 +79,7 @@ class PackResource extends Resource
                 Toggle::make('is_published')->label('Publié')->disabled(fn (): bool => ! self::user()->can('packs.publish')),
                 TextInput::make('sort_order')->label('Ordre')->integer()->default(0),
             ]),
+            SeoSection::make('nom du pack et nom de l’entité', 'promesse du pack'),
         ]);
     }
 

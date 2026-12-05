@@ -35,6 +35,8 @@ use Illuminate\Support\Facades\Storage;
  * @property PortfolioStatus $status
  * @property Carbon|null $published_at
  * @property int $sort_order
+ * @property string|null $seo_title
+ * @property string|null $seo_description
  * @property-read Entity $entity
  * @property-read PortfolioImage|null $cover
  */
@@ -46,6 +48,7 @@ class PortfolioItem extends Model
     protected $fillable = [
         'entity_id', 'slug', 'title', 'client_name', 'client_logo_path', 'category', 'sector', 'mission', 'deliverables', 'tags',
         'realised_on', 'testimonial', 'testimonial_author', 'cover_image_id', 'client_consent', 'sort_order',
+        'seo_title', 'seo_description',
     ];
 
     protected function casts(): array
@@ -99,6 +102,16 @@ class PortfolioItem extends Model
     public function isPublished(): bool
     {
         return $this->status === PortfolioStatus::Published;
+    }
+
+    protected static function booted(): void
+    {
+        // CDC 5: a changed address keeps working through a 301 redirect.
+        static::updated(function (PortfolioItem $item): void {
+            if ($item->wasChanged('slug')) {
+                Redirect::recordMove($item->entity->slug.'/portfolio/'.$item->getOriginal('slug'), $item->entity->slug.'/portfolio/'.$item->slug);
+            }
+        });
     }
 
     public function publicUrl(): string

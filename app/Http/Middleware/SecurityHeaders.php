@@ -28,6 +28,10 @@ class SecurityHeaders
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
         $headers->set('Content-Security-Policy', $this->csp());
 
+        if (! app()->isProduction()) {
+            $headers->set('X-Robots-Tag', 'noindex, nofollow'); // recette and local copies stay out of search results
+        }
+
         if ($request->isSecure()) {
             $headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
