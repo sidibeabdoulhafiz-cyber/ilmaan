@@ -1,6 +1,11 @@
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal">
     @include('partials.hero')
 
+    {{-- Work already delivered, shown while the entity opens. --}}
+    @if ($portfolioItems->isNotEmpty())
+        @include('sections.portfolio')
+    @endif
+
     <section class="section container-page grid gap-8 lg:grid-cols-12" aria-labelledby="waitlist-title">
         <div class="lg:col-span-5">
             <h2 id="waitlist-title" class="section-title text-balance">{{ $settings->get('waitlist.title', 'Liste d’attente') }}</h2>
