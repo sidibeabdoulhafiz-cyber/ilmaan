@@ -62,3 +62,32 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q42 | ILMAAN Soft | Entité ajoutée le 05/12/2026 (création de solutions numériques : applications, SaaS, sites web), au statut « bientôt » avec liste d'attente. À fournir : date de lancement, offres, textes, palette et logo, liens sociaux. Dans une base existante, ajouter « Soft » aux sujets du formulaire de contact depuis l'admin. | Phase 1 | ouvert |
 | Q43 | Packs par domaine | Catégories en place (05/12/2026) : « Branding et identité visuelle » et « Infographie spécial tournoi » (packs, prix et contenus de l'affiche du propriétaire). À confirmer pour les packs tournoi : délai de livraison et nombre de révisions incluses (2 par défaut, CDC 6.3). Autres catégories (communication événementielle…) : à créer dans l'admin avec leur contenu. Le numéro WhatsApp de l'affiche (+225 07 16 64 05 78) est confirmé pour le site (06/12/2026). | Phase 1 | ouvert |
 | Q44 | Portfolio ILMAAN Soft | Plateformes COFFACI et Mondialito Sports ajoutées le 05/12/2026 avec des captures des sites en ligne, publiées sur la page « bientôt » de Soft. À confirmer : accord de publication des deux clients, date de réalisation, témoignage éventuel. | Phase 1 | ouvert |
+
+## Propositions par défaut (06/12/2026)
+
+À la demande du propriétaire, chaque question reçoit une proposition. Elle s'applique tout de suite quand elle ne dépend que d'un réglage, et se change dans l'admin sans développeur. Les questions qui demandent une information que seul le propriétaire possède (prix, textes légaux, clés, adresses, liens) restent ouvertes : le champ existe déjà dans l'admin, il suffit de le remplir.
+
+| # | Proposition | Où la changer dans l'admin |
+|---|---|---|
+| Q03 | Prix des packs de marque : à saisir par le propriétaire ; en attendant, « Tarif sur devis ». L'assistant de prix aide à arrondir. | Creative → Packs → chaque pack |
+| Q05, Q31 | Compte obligatoire avant le brief (reprise du brouillon, confidentialité). | Choix de fonctionnement (à revoir si les abandons sont nombreux) |
+| Q07 | Français seul en phase 1. | — |
+| Q09 | Textes légaux : modèles à faire relire par un juriste ; aucun texte inventé. | Contenus → Pages légales |
+| Q13 | Un seul domaine avec des chemins (`/creative`, `/academy`…) : toute l'autorité de référencement reste sur un domaine. | Réglage d'hébergement |
+| Q14 | « ILMAAN Academy », adresse `/academy`. | Groupe → Entités |
+| Q15 | Liens des réseaux à saisir. | Groupe → Entités → Contenus du site → Contacts et réseaux |
+| Q16 | Bandeau des clients et partenaires (CDC 6.5) : à construire, logos ajoutés depuis l'admin avec l'accord de chaque marque. | À venir |
+| Q17 | Couleurs actuelles (bleu `#1d5eb8`, vert `#3fa535`, orange `#f39200`) gardées. | Groupe → Entités → Contenus du site → Couleurs |
+| Q18 | Vitrine Academy dès la phase 1 (déjà en ligne). | — |
+| Q24 | Signature du CDC 1.1 gardée. | Groupe → Entités → ILMAAN → Contenus du site → Commun au groupe |
+| Q26 | Révisions : 2, 3, 3 et 3 comme sur le visuel du propriétaire. | Creative → Packs → « Révisions incluses » |
+| Q29 | Acompte 50 %, devis valable 14 jours. | Entités → ILMAAN → Contenus du site → Commun au groupe → Facturation et projets |
+| Q33 | Pas de lecture automatique de documents (OCR) en phase 1 : page plus légère. | — |
+| Q35 | Lien de validation valable 14 jours. | Entités → ILMAAN → Contenus du site → Commun au groupe → Facturation et projets |
+| Q36 | Fichiers livrés gardés 90 jours, rappel au client 7 jours avant leur retrait (appliqué). Vide = jamais supprimés. | Entités → ILMAAN → Contenus du site → Commun au groupe → Facturation et projets |
+| Q37 | Révision au-delà du forfait : l'équipe est alertée, le client est prévenu qu'elle peut être facturée, et l'équipe ajoute la ligne au devis elle-même. Pas de ligne automatique, pour ne pas fausser un devis déjà accepté. | Prix par pack : Creative → Packs |
+| Q38 | Cœur avec compte (contre les abus), « Vu » gardé dans le navigateur. | — |
+| Q39 | Vignettes du portfolio au format 4/3. | Contenus du site → Sections → Portfolio |
+| Q40 | Image de partage : une image par entité, 1200 × 630 px. Proposition : générer automatiquement une image aux couleurs de l'entité tant qu'aucune n'est déposée (demande d'ajouter un fichier de police au projet). | Contenus du site → Référencement |
+| Q41 | Adresse, jours et heures d'ouverture, lien de carte : à saisir ; ils alimentent les informations lues par Google. | Contenus du site → Contacts et réseaux |
+| Q43 | Délai des packs tournoi : à saisir par le propriétaire ; révisions 2 par défaut. | Creative → Packs |

@@ -42,7 +42,7 @@ class EntitySeeder extends Seeder
             ],
             'billing' => ['deposit_percent' => 50, 'quote_validity_days' => 14], // CDC 12; editable (Q29)
             // CDC 6.3: client reminder after 3 days, previews kept 30 days after delivery. TODO(owner): link validity (Q35).
-            'projects' => ['reminder_days' => 3, 'preview_retention_days' => 30, 'link_validity_days' => 14],
+            'projects' => ['reminder_days' => 3, 'preview_retention_days' => 30, 'link_validity_days' => 14, 'delivery_retention_days' => 90, 'delivery_reminder_days' => 7], // delivery: proposal Q36
             'socials' => [], // TODO(owner): social links (Q15)
         ]);
 

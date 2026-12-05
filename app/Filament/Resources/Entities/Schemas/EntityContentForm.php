@@ -272,6 +272,9 @@ final class EntityContentForm
                 TextInput::make('global.billing.quote_validity_days')->label('Validité d’un devis (jours)')->integer()->minValue(1)->maxValue(365),
                 TextInput::make('global.projects.reminder_days')->label('Relance du client après (jours)')->integer()->minValue(1)->maxValue(60),
                 TextInput::make('global.projects.preview_retention_days')->label('Conservation des aperçus après livraison (jours)')->integer()->minValue(1)->maxValue(365),
+                TextInput::make('global.projects.delivery_retention_days')->label('Fichiers livrés gardés sur le serveur (jours)')->integer()->minValue(1)->maxValue(730)
+                    ->helperText('Vide : jamais supprimés. Les liens externes ne sont pas concernés.'),
+                TextInput::make('global.projects.delivery_reminder_days')->label('Rappel au client avant suppression (jours)')->integer()->minValue(0)->maxValue(60),
                 TextInput::make('global.projects.link_validity_days')->label('Validité du lien de validation (jours)')->integer()->minValue(1)->maxValue(90),
             ]),
         ]);

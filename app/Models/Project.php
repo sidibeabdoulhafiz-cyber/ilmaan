@@ -32,6 +32,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $delivery_url
  * @property string|null $delivery_path
  * @property Carbon|null $delivered_at
+ * @property Carbon|null $delivery_reminded_at
  * @property Carbon|null $created_at
  */
 class Project extends Model
@@ -52,6 +53,7 @@ class Project extends Model
             'revisions_included' => 'integer',
             'due_on' => 'date',
             'delivered_at' => 'datetime',
+            'delivery_reminded_at' => 'datetime',
         ];
     }
 

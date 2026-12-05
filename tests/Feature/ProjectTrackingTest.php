@@ -246,3 +246,22 @@ it('validates the brief once, from the project page, and never sends that step t
 it('starts a project opened without a brief at research', function () {
     expect(newProject($this->client)->currentStage()->stage)->toBe(ProjectStageKey::Research);
 });
+
+it('reminds the client before deleting delivered files after the delay set in the admin, and keeps external links', function () {
+    $project = newProject($this->client);
+    Storage::disk('local')->put('project-deliveries/'.$project->id.'/logo.zip', 'zip');
+    $project->forceFill(['delivery_path' => 'project-deliveries/'.$project->id.'/logo.zip', 'delivered_at' => now()->subDays(85), 'status' => ProjectStatus::Delivered])->save();
+    $linked = newProject($this->client);
+    $linked->forceFill(['delivery_url' => 'https://example.com/files', 'delivered_at' => now()->subDays(400), 'status' => ProjectStatus::Delivered])->save();
+
+    // Proposed defaults: 90 days, reminder 7 days before.
+    $this->artisan('projects:purge-deliveries')->assertSuccessful();
+    Notification::assertSentTo($this->client, ProjectMessage::class, fn (ProjectMessage $n) => $n->event === 'delivery_reminder');
+    Storage::disk('local')->assertExists($project->fresh()->delivery_path);
+
+    $this->travel(6)->days();
+    $this->artisan('projects:purge-deliveries')->assertSuccessful();
+    expect($project->fresh()->delivery_path)->toBeNull()
+        ->and($linked->fresh()->delivery_url)->toBe('https://example.com/files');
+    Storage::disk('local')->assertMissing('project-deliveries/'.$project->id.'/logo.zip');
+});
