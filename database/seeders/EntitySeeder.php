@@ -135,7 +135,7 @@ class EntitySeeder extends Seeder
         ]);
 
         $this->entity('ILMAAN Sawa', 'sawa', EntityStatus::ComingSoon, 3, false, [
-            'theme' => ['primary' => '#3fa535', 'primary-contrast' => '#14181f', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
+            'theme' => ['primary' => '#f39200', 'primary-contrast' => '#14181f', 'accent' => '#3fa535', 'accent-contrast' => '#14181f', 'accent-text' => '#2b7a24', 'surface-alt' => '#f4f5f7'], // brand colours (05/12/2026), D024
             'seo' => ['title' => 'ILMAAN Sawa — Bientôt'],
             'summary' => 'Complexe d’événements : espaces, hébergement et réservations.',
             'header' => ['logo_text' => 'ILMAAN Sawa'],
