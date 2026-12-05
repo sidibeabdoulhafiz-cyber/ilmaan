@@ -52,7 +52,6 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-full bg-surface text-ink antialiased">
-    <div class="brand-band" aria-hidden="true"></div>
     <a href="#contenu" class="skip-link">{{ $settings->get('labels.skip_link', 'Aller au contenu') }}</a>
 
     @include('partials.header')

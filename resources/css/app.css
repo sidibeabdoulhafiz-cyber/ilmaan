@@ -24,11 +24,6 @@
 /* Tokens. Entity values (theme.*) from the admin override these on html:root. */
 :root {
     /* Brand */
-    /* The three group colours (D024): fixed, whatever the entity's palette. */
-    --ilm-brand-blue: #1d5eb8;
-    --ilm-brand-green: #3fa535;
-    --ilm-brand-orange: #f39200;
-
     --ilm-primary: #1d5eb8;
     --ilm-primary-contrast: #ffffff;
     --ilm-accent: #f39200;
@@ -213,9 +208,6 @@
     .menu-link[aria-current='page']::after { content: ''; @apply size-1.5 rounded-full bg-accent; }
     .mobile-sheet { @apply fixed inset-0 z-50 flex flex-col bg-surface; }
     .mobile-sheet a.sheet-link { @apply flex min-h-14 items-center justify-between border-b border-line text-2xl font-semibold tracking-tight text-ink; }
-
-    /* Group signature: the three colours side by side, never a logo. */
-    .brand-band { height: 4px; background: linear-gradient(90deg, var(--ilm-brand-blue) 0 33.34%, var(--ilm-brand-green) 33.34% 66.67%, var(--ilm-brand-orange) 66.67%); }
 
     /* ---------- Hero ---------- */
     .hero { @apply relative isolate overflow-hidden bg-night text-white; }

@@ -105,4 +105,4 @@ Le propriétaire a fourni les couleurs d'ILMAAN et de ses entités : bleu, vert 
 
 Combinaisons (couleur principale / couleur d'accent) : ILMAAN bleu / orange, Creative orange / vert, Academy vert / orange, Sawa orange / vert (choix du propriétaire), Soft bleu / vert. Sur fond clair, l'accent est assombri pour rester lisible (orange `#a35a00`, vert `#2b7a24`). Sur l'orange et le vert, le texte des boutons est foncé. Le fond secondaire passe du beige à un gris clair (`#f4f5f7`).
 
-Un bandeau fin aux trois couleurs signe le haut de chaque page. L'en-tête de chaque entité reçoit le fond « aurora » dans sa couleur principale. Une palette déjà modifiée dans l'admin n'est pas touchée par la migration.
+Le bandeau fin aux trois couleurs essayé en haut des pages a été retiré à la demande du propriétaire. L'en-tête de chaque entité reçoit le fond « aurora » dans sa couleur principale. Une palette déjà modifiée dans l'admin n'est pas touchée par la migration.
