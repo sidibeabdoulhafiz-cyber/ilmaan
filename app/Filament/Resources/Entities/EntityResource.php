@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Entities;
 
 use App\Filament\Resources\Entities\Pages\CreateEntity;
 use App\Filament\Resources\Entities\Pages\EditEntity;
+use App\Filament\Resources\Entities\Pages\EditEntityContent;
 use App\Filament\Resources\Entities\Pages\ListEntities;
 use App\Filament\Resources\Entities\Schemas\EntityForm;
 use App\Filament\Resources\Entities\Tables\EntitiesTable;
@@ -55,6 +56,7 @@ class EntityResource extends Resource
             'index' => ListEntities::route('/'),
             'create' => CreateEntity::route('/create'),
             'edit' => EditEntity::route('/{record}/edit'),
+            'content' => EditEntityContent::route('/{record}/contenus'),
         ];
     }
 }

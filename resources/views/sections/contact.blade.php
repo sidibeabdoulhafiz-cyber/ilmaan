@@ -9,9 +9,9 @@
         <div class="section container-page grid gap-12 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-7">
                 <p class="eyebrow text-white/60">{{ $band['label'] ?? $settings->get('labels.contact', 'Contact') }}</p>
-                <h2 id="contact-title" class="display mt-5">{{ $band['title'] ?? 'Parlons de votre projet.' }}</h2>
+                <h2 id="contact-title" class="display mt-5">{{ $band['title'] ?? $settings->text('contact.title') }}</h2>
                 <div class="mt-10 flex flex-wrap gap-3">
-                    @if ($briefUrl)<a href="{{ $briefUrl }}" class="btn btn-inverse btn-lg">{{ $band['brief_label'] ?? 'Démarrer mon brief' }}<x-ui.icon name="arrow" class="nudge" /></a>@endif
+                    @if ($briefUrl)<a href="{{ $briefUrl }}" class="btn btn-inverse btn-lg">{{ $band['brief_label'] ?? $settings->text('contact.brief_label') }}<x-ui.icon name="arrow" class="nudge" /></a>@endif
                     @if ($quoteForm)<a href="{{ $quoteForm->publicUrl() }}" class="btn btn-ghost-inverse btn-lg">{{ $quoteForm->name }}</a>@endif
                 </div>
             </div>

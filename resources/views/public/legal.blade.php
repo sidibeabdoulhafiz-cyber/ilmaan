@@ -18,22 +18,22 @@
 
             @if ($version || $addition)
                 <p class="mt-4 text-sm text-muted">
-                    Dernière mise à jour le <time datetime="{{ $updatedAt?->toDateString() }}">{{ $date($updatedAt) }}</time>@if ($version) · version {{ $version->number }}@endif
+                    {{ $settings->text('legal.updated') }} <time datetime="{{ $updatedAt?->toDateString() }}">{{ $date($updatedAt) }}</time>@if ($version) · version {{ $version->number }}@endif
                 </p>
                 @if ($version)
                     <div class="legal-prose mt-10">{!! $version->bodyHtml() !!}</div>
                 @endif
                 @if ($addition)
                     <section class="mt-12 border-t border-line pt-10" aria-labelledby="addition-title">
-                        <h2 id="addition-title" class="text-2xl font-bold tracking-tight">Dispositions propres à {{ $entity->name }}</h2>
+                        <h2 id="addition-title" class="text-2xl font-bold tracking-tight">{{ $settings->text('legal.addition') }} {{ $entity->name }}</h2>
                         <div class="legal-prose mt-6">{!! $addition->bodyHtml() !!}</div>
                     </section>
                 @endif
             @else
                 {{-- Honest state until the reviewed text is published (CDC 6.1: legal review before publication, Q09). --}}
                 <div class="card mt-10 grid gap-3">
-                    <p class="font-semibold">Ce texte est en cours de rédaction.</p>
-                    <p class="text-muted">Il sera publié ici après relecture.@if ($contactEmail) Pour toute question, écrivez-nous :</p>
+                    <p class="font-semibold">{{ $settings->text('legal.pending_title') }}</p>
+                    <p class="text-muted">{{ $settings->text('legal.pending_text') }}@if ($contactEmail) {{ $settings->text('legal.pending_contact') }}</p>
                     <p><a href="mailto:{{ $contactEmail }}" class="link [overflow-wrap:anywhere]">{{ $contactEmail }}</a>@endif</p>
                 </div>
             @endif
@@ -41,7 +41,7 @@
 
         <aside class="lg:col-span-4 lg:pt-28">
             <nav aria-labelledby="legal-nav" class="lg:sticky lg:top-28">
-                <p id="legal-nav" class="eyebrow">Informations légales</p>
+                <p id="legal-nav" class="eyebrow">{{ $settings->text('legal.nav_title') }}</p>
                 <ul class="mt-4 grid border-t border-line">
                     @foreach (LegalPageKey::cases() as $other)
                         <li class="border-b border-line">

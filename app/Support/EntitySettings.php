@@ -34,6 +34,14 @@ class EntitySettings
         return Arr::get($this->values, $key, $default);
     }
 
+    /** A short public text (SiteTexts), edited in the admin; empty means the default wording. */
+    public function text(string $key): string
+    {
+        $value = $this->get('texts.'.$key);
+
+        return is_string($value) && trim($value) !== '' ? $value : SiteTexts::default($key);
+    }
+
     /** @return array<int, mixed> */
     public function list(string $key): array
     {

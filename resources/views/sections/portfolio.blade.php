@@ -7,5 +7,5 @@
     <div class="work-grid reveal mt-12">
         @foreach ($portfolioItems as $item)@include('partials.portfolio-card', ['item' => $item])@endforeach
     </div>
-    <a href="{{ url($entity->slug.'/portfolio') }}" class="arrow-link mt-10">Tout le portfolio<x-ui.icon name="arrow" class="nudge" /></a>
+    <a href="{{ url($entity->slug.'/portfolio') }}" class="arrow-link mt-10">{{ $settings->text('portfolio.home_link') }}<x-ui.icon name="arrow" class="nudge" /></a>
 </section>

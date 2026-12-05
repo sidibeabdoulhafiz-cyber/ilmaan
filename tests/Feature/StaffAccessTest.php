@@ -1,6 +1,7 @@
 <?php
 
-use App\Filament\Resources\AppSettings\Pages\ListAppSettings;
+use App\Filament\Resources\AppSettings\AppSettingResource;
+use App\Filament\Resources\Entities\Pages\EditEntityContent;
 use App\Filament\Resources\Entities\Pages\ListEntities;
 use App\Filament\Resources\Roles\Pages\ListRoles;
 use App\Models\AppSetting;
@@ -67,9 +68,10 @@ it('limits a Creative manager to Creative entities and settings', function () {
         ->assertCanSeeTableRecords([$creative])
         ->assertCanNotSeeTableRecords([$academy]);
 
-    livewire(ListAppSettings::class)
-        ->assertCanSeeTableRecords(AppSetting::where('entity_id', $creative->id)->get())
-        ->assertCanNotSeeTableRecords(AppSetting::where('entity_id', $academy->id)->get());
+    // Content is edited through each entity's page; the raw settings editor is the administrator's.
+    livewire(EditEntityContent::class, ['record' => $creative->getRouteKey()])->assertOk();
+    livewire(EditEntityContent::class, ['record' => $academy->getRouteKey()])->assertNotFound(); // outside their entity scope
+    expect(AppSettingResource::canAccess())->toBeFalse();
 
     expect($manager->can('update', $creative))->toBeTrue()
         ->and($manager->can('update', $academy))->toBeFalse()

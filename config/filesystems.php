@@ -39,6 +39,15 @@ return [
         ],
 
         // CDC 16: portfolio images live directly under public/ so the web server serves them without storage:link.
+        // Site images chosen in the admin (logos, share images): public, served without a storage link.
+        'site' => [
+            'driver' => 'local',
+            'root' => public_path('media/site'),
+            'url' => '/media/site',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
         'portfolio' => [
             'driver' => 'local',
             'root' => public_path('media/portfolio'),

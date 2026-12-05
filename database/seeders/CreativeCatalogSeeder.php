@@ -12,6 +12,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * ILMAAN Creative packs and services, from the owner's visuals (docs/CONTENT_SOURCES.md).
+ * Starting values only (firstOrCreate): what is edited in the admin is never overwritten.
  * Prices are not known yet: TODO(owner) Q03 — packs show "sur devis" until filled in the admin.
  */
 class CreativeCatalogSeeder extends Seeder
@@ -34,7 +35,7 @@ class CreativeCatalogSeeder extends Seeder
             ['logo', 'charte-graphique', 'identite-complete']);
 
         foreach ($packs as $i => [$name, $slug, $tagline, $delivery, $days, $logos, $revisions]) {
-            Pack::query()->updateOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
+            Pack::query()->firstOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
                 'pack_category_id' => $branding->id,
                 'name' => $name,
                 'tagline' => $tagline,
@@ -76,7 +77,7 @@ class CreativeCatalogSeeder extends Seeder
             ]],
         ];
         foreach ($tournamentPacks as $i => [$name, $slug, $price, $volume, $features]) {
-            Pack::query()->updateOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
+            Pack::query()->firstOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
                 'pack_category_id' => $tournament->id,
                 'name' => $name,
                 'tagline' => null,
@@ -123,14 +124,14 @@ class CreativeCatalogSeeder extends Seeder
         ];
 
         foreach ($settings as $key => $value) {
-            AppSetting::query()->updateOrCreate(['entity_id' => $creative->id, 'key' => $key], ['group' => 'content', 'value' => $value]);
+            AppSetting::query()->firstOrCreate(['entity_id' => $creative->id, 'key' => $key], ['group' => 'content', 'value' => $value]);
         }
     }
 
     /** @param  array<int, string>  $briefSlugs  questionnaires offered after choosing a pack of this category */
     private function category(Entity $entity, string $slug, string $name, string $tagline, int $order, array $briefSlugs): PackCategory
     {
-        $category = PackCategory::query()->updateOrCreate(
+        $category = PackCategory::query()->firstOrCreate(
             ['entity_id' => $entity->id, 'slug' => $slug],
             ['name' => $name, 'tagline' => $tagline, 'sort_order' => $order],
         );

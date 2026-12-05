@@ -70,3 +70,23 @@ Un projet s'ouvre automatiquement à l'envoi d'un brief (CDC 8.2), ou à la main
 
 ## D021 — Catégories de packs (05/12/2026)
 Les packs appartiennent à une catégorie, gérée dans l'admin : branding, infographie spécial tournoi, etc. Le propriétaire a demandé que des packs de domaines différents ne soient jamais mélangés. Sur le site, chaque catégorie forme son propre groupe, avec des raccourcis quand il y en a plusieurs, et le fil d'Ariane du pack nomme sa catégorie. Chaque catégorie indique les questionnaires de brief qui lui correspondent : après le choix d'un pack, seuls ces questionnaires sont proposés, et la question « Quel pack ? » du brief ne liste que les packs de la même famille. Un champ « Volume » (par exemple « 15 créations maximum ») complète la fiche pack. Les quatre packs tournoi reprennent l'affiche du propriétaire. Un questionnaire « Tournoi » recueille ce dont les visuels ont besoin : nom, discipline, dates, lieu, équipes, logo et sponsors.
+
+## D022 — Contenus du site modifiables dans l'admin (05/12/2026)
+Chaque entité a une page « Contenus du site », depuis la liste des entités. Les réglages se modifient avec de vrais champs au lieu du JSON, répartis en onglets :
+- Identité : nom affiché et logo téléversé.
+- En-tête : menu, bouton et bandeau d'annonce programmable.
+- Accueil : héros et liste d'attente.
+- Sections : entités, services, packs, portfolio et bloc IA.
+- Pied de page : texte et colonnes de liens.
+- Contacts et réseaux : email, WhatsApp, téléphones, adresse, horaires, carte et réseaux sociaux.
+- Référencement : titre, description et image de partage.
+- Couleurs.
+- Textes : les petits textes publics qui étaient écrits dans les gabarits (`SiteTexts`). Un champ vide reprend le texte par défaut.
+
+Sur le portail, un onglet « Commun au groupe » couvre la signature, les libellés, l'espace client, l'acompte, la validité des devis et les délais projets. Il n'apparaît qu'aux comptes qui ont accès à toutes les entités.
+
+Les liens n'acceptent qu'un chemin du site, une ancre, https, mailto ou tel. Les couleurs n'acceptent que le format hexadécimal. Les images sont en PNG, JPEG ou WebP, sans SVG, et stockées dans `public/media/site`, hors Git. Les clés que le formulaire ne montre pas sont conservées.
+
+Les données de départ (seeders) ne remplacent plus jamais une valeur modifiée dans l'admin : `firstOrCreate` au lieu de `updateOrCreate`. L'ancien éditeur JSON reste disponible sous « Réglages avancés », réservé à l'administrateur.
+
+Restent dans le code : les textes de l'espace client et des pages de connexion (fichiers de langue), les emails et les messages d'erreur.
