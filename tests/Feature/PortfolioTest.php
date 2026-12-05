@@ -82,7 +82,9 @@ it('shows published work only, with filters, responsive images and structured da
     $this->get('/creative/portfolio/maison-awa')->assertOk()
         ->assertSee('"@type":"CreativeWork"', false)
         ->assertSee('-2000.webp 2000w', false)
-        ->assertSee('alt="Logo Maison Awa"', false);
+        ->assertSee('alt="Logo Maison Awa"', false)
+        ->assertSee('https://wa.me/?text=', false) // share the work
+        ->assertSee('data-share-image', false); // share a picture from the full-screen view
     $this->get('/creative')->assertSee('Nos réalisations')->assertSee('Maison Awa');
     expect($logo->isPublished())->toBeTrue();
 });

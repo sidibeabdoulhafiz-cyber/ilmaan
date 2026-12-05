@@ -203,6 +203,8 @@
     .nav-link::after { content: ''; @apply absolute inset-x-2.5 bottom-2 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-200 ease-brand; }
     .nav-link:hover::after, .nav-link[aria-current='page']::after { @apply scale-x-100; }
     .menu-panel { @apply absolute right-0 mt-2 w-72 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-2; box-shadow: var(--ilm-shadow-overlay); }
+    .share-panel { @apply absolute left-0 z-30 mt-2 w-56 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-2 text-ink; box-shadow: var(--ilm-shadow-overlay); }
+    .share--end .share-panel { @apply lg:right-0 lg:left-auto; }
     .menu-link { @apply flex min-h-11 w-full items-center justify-between rounded-md px-3 font-medium text-ink-soft hover:bg-surface-alt hover:text-ink; }
     .menu-link[aria-current='page'] { @apply text-ink; }
     .menu-link[aria-current='page']::after { content: ''; @apply size-1.5 rounded-full bg-accent; }

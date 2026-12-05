@@ -33,7 +33,10 @@
             <div class="rise rise-3 lg:col-span-4">
                 <p class="text-sm text-white/60">{{ $pack->price ? 'Tarif' : '' }}</p>
                 <p class="text-3xl font-bold tabular-nums">{{ $pack->price ? \App\Support\Money::fcfa($pack->price) : ($l['price_on_quote'] ?? '') }}</p>
-                <a href="{{ url($entity->slug.'/brief?pack='.$pack->slug) }}" class="btn btn-inverse btn-lg mt-6 w-full sm:w-auto">{{ $l['cta'] ?? '' }}<x-ui.icon name="arrow" class="nudge" /></a>
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <a href="{{ url($entity->slug.'/brief?pack='.$pack->slug) }}" class="btn btn-inverse btn-lg w-full sm:w-auto">{{ $l['cta'] ?? '' }}<x-ui.icon name="arrow" class="nudge" /></a>
+                    <x-ui.share :url="$pack->publicUrl()" :title="'Pack '.$pack->name.' — '.$entity->name" :text="$packDescription" tone="dark" />
+                </div>
             </div>
         </div>
     </section>

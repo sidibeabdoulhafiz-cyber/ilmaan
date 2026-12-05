@@ -14,6 +14,7 @@
             <div class="lg:col-span-7">
                 <p class="eyebrow rise">{{ $p['label'] ?? 'Portfolio' }}</p>
                 <h1 id="portfolio-title" class="section-title rise rise-1 mt-4">{{ $p['title'] ?? 'Nos réalisations' }}</h1>
+                <x-ui.share class="rise rise-2 mt-6 inline-block" :url="$base" :title="($p['title'] ?? 'Nos réalisations').' — '.$entity->name" label="Partager le portfolio" />
             </div>
             @if (! empty($p['lead']))<p class="lead rise rise-2 lg:col-span-5">{{ $p['lead'] }}</p>@endif
         </div>

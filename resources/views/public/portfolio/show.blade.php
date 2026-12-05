@@ -34,7 +34,8 @@
                 </nav>
                 <h1 class="display rise mt-5 text-balance">{{ $item->title }}</h1>
             </div>
-            <div class="flex items-center gap-4 lg:col-span-4 lg:justify-end">
+            <div class="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
+                <x-ui.share class="share--end" :url="$item->publicUrl()" :title="$item->title.' — '.$entity->name" :text="$item->title.' : une réalisation '.(preg_match('/^[aeiouyhâéèêîôû]/iu', $entity->name) ? 'd’' : 'de ').$entity->name" />
                 @if ($item->clientLogoUrl())<img src="{{ $item->clientLogoUrl() }}" alt="{{ $item->client_name ? 'Logo '.$item->client_name : '' }}" class="h-12 w-auto max-w-40 object-contain" loading="lazy">@endif
                 @auth('web')
                     <form method="POST" action="{{ route('portfolio.react', $item) }}" id="coeur" data-heart>
@@ -131,7 +132,10 @@
                 data-images='@json($lightboxData)'>
             <div class="flex items-center justify-between px-3 py-2">
                 <p class="text-sm text-white/70 tabular-nums" data-counter></p>
-                <button type="button" class="lb-btn" data-close aria-label="Fermer"><x-ui.icon name="close" class="size-6" /></button>
+                <div class="flex items-center gap-2">
+                    <button type="button" class="lb-btn" data-share-image data-url="{{ $item->publicUrl() }}" data-title="{{ $item->title }} — {{ $entity->name }}" aria-label="Partager cette image"><x-ui.icon name="share" class="size-6" /></button>
+                    <button type="button" class="lb-btn" data-close aria-label="Fermer"><x-ui.icon name="close" class="size-6" /></button>
+                </div>
             </div>
             <figure><img alt="" data-image></figure>
             <div class="flex items-center justify-between gap-3 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
@@ -182,6 +186,18 @@
             };
             document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { show(Number(b.dataset.open)); box.showModal(); }));
             box.querySelector('[data-close]').addEventListener('click', () => box.close());
+            // Share the picture itself where the phone allows it, with the link of the work; else the link.
+            const shareButton = box.querySelector('[data-share-image]');
+            shareButton.addEventListener('click', async () => {
+                const link = { title: shareButton.dataset.title, text: shareButton.dataset.title, url: shareButton.dataset.url };
+                try {
+                    const blob = await (await fetch(images[current].src)).blob();
+                    const file = new File([blob], 'ilmaan-' + (current + 1) + '.' + (blob.type.split('/')[1] || 'webp'), { type: blob.type });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ ...link, files: [file] }); return; }
+                } catch (e) { if (e.name === 'AbortError') return; }
+                if (navigator.share) { navigator.share(link).catch(() => {}); return; }
+                window.open('https://wa.me/?text=' + encodeURIComponent(link.title + ' ' + link.url), '_blank', 'noopener');
+            });
             box.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
             box.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
             box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'ArrowRight') show(current + 1); });
