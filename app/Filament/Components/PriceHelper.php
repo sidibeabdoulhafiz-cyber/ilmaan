@@ -32,8 +32,8 @@ final class PriceHelper
                         ->color('gray')
                         ->size('sm')
                         ->action(fn (Get $get, Set $set) => $set($field, self::figures((int) $get($field))['suggestions'][$key]['price'])),
-                    ['exact', 'step', 'hundred'],
-                    ['Utiliser le prix minimal', 'Utiliser l’arrondi', 'Utiliser la centaine'],
+                    ['exact', 'step', 'hundred', 'thousand'],
+                    ['Utiliser le prix minimal', 'Utiliser l’arrondi', 'Utiliser la centaine', 'Utiliser le millier'],
                 )),
             ]);
     }
@@ -63,6 +63,7 @@ final class PriceHelper
                 'exact' => $suggest($min),
                 'step' => $suggest($calc->roundUp($min, $settings->rounding_step)),
                 'hundred' => $suggest($calc->roundUp($min, 100)),
+                'thousand' => $suggest($calc->roundUp($min, 1000)),
             ],
         ];
     }

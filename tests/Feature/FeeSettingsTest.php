@@ -43,5 +43,6 @@ it('computes the price helper figures with the stored settings', function () {
         ->and($f['suggestions']['exact']['price'])->toBe(1082)
         ->and($f['suggestions']['step']['price'])->toBe(1100)
         ->and($f['suggestions']['hundred']['price'])->toBe(1100)
+        ->and($f['suggestions']['thousand']['price'])->toBe(2000)
         ->and($f['suggestions']['exact']['net'])->toBeGreaterThanOrEqual(1000);
 });
