@@ -31,8 +31,8 @@ class FormSeeder extends Seeder
                 ['text', 'name', 'Votre nom', true],
                 ['email', 'email', 'Votre email', true],
                 ['phone', 'phone', 'Votre téléphone', false, 'Format +225, utile pour vous joindre sur WhatsApp.'],
+                // Services only: packs have their own pages and order path (owner, 05/12/2026).
                 ['select', 'service', 'Prestation souhaitée', true, null, self::SERVICES],
-                ['pack', 'pack', 'Pack qui vous intéresse', false],
                 ['budget', 'budget', 'Budget envisagé (FCFA)', false],
                 ['date', 'deadline', 'Date souhaitée', false],
                 ['textarea', 'message', 'Votre projet', true],

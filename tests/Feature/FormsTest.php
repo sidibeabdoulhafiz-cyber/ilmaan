@@ -92,10 +92,18 @@ it('sends the automatic reply written in the admin', function () {
         fn ($n, $channels, $notifiable) => $notifiable->routes['mail'] === 'awa@example.ci');
 });
 
+it('asks for a service only, without mixing in packs', function () {
+    $this->get('/creative/formulaires/devis')->assertOk()
+        ->assertSee('Prestation souhaitée')
+        ->assertDontSee('Pack qui vous intéresse');
+});
+
 it('converts a request into a client and a draft quote with the chosen pack', function () {
     Filament::setCurrentPanel(Filament::getPanel('admin'));
     $pack = Pack::where('slug', 'starter')->firstOrFail();
     $pack->update(['price' => 150000]);
+    // A pack field is not in the starter quote form; an admin can still add one to a dedicated form.
+    Form::where('slug', 'devis')->firstOrFail()->fields()->create(['type' => 'pack', 'name' => 'pack', 'label' => 'Pack', 'sort_order' => 99]);
     $this->post('/creative/formulaires/devis', validQuoteRequest(['pack' => (string) $pack->id]));
     $submission = FormSubmission::sole();
 
