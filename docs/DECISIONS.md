@@ -151,3 +151,11 @@ Tous les contacts de l'application se modifient dans un seul écran, « Contenus
 Écran « Contenus › Clients et partenaires » : nom, logo, type (client, partenaire, partenaire institutionnel), entités où il s'affiche, lien ou réalisation du portfolio, ordre. Un logo ne se publie qu'une fois l'accord d'affichage de la marque coché ; la règle est vérifiée côté serveur. Le logo déposé (PNG, WebP ou JPEG) est converti en WebP léger (160 px de haut au plus) ; le SVG est refusé pour la sécurité.
 
 Sur le site : à partir de six logos, le bandeau défile en boucle. Il s'arrête au survol, au clavier et avec un bouton « Mettre en pause ». Il reste immobile si le visiteur a demandé moins d'animations. Sous six logos, c'est une rangée fixe. Réglages par entité (onglet Sections) : afficher ou non, emplacement (sous la bannière ou avant le contact), un bandeau par type, logos en gris, titres. Activé pour Creative et Academy, et affiché aussi sur le portfolio. Rien ne s'affiche tant qu'aucun logo n'est publié.
+
+## D031 — Codes promo simples (CDC 11.1, 06/12/2026)
+
+Écran « Facturation › Codes promo ». Un code donne un pourcentage, un montant fixe ou une prestation offerte (ligne à 0 FCFA sur le devis). Portée : une entité (ou toutes, pour un compte qui les voit toutes) et, si besoin, certains packs. Conditions : montant minimum, première commande. Limites : utilisations au total, par client, dates de début et de fin, actif ou non. Les droits sont ceux des devis.
+
+Le client saisit le code sur son devis avant de l'accepter, ou suit un lien du site se terminant par `?promo=CODE` : le code est gardé pendant la visite et ajouté au premier devis auquel il s'applique. Le total est recalculé sur le serveur (lignes moins la remise) ; l'acompte part de ce total. Toutes les conditions sont vérifiées à nouveau à l'acceptation : un code devenu invalide est retiré et le client voit le nouveau total. L'utilisation est enregistrée à l'acceptation (remise accordée visible dans la liste des codes).
+
+Reportés en phase 2, avec le parrainage et les partenaires (section 11.2–11.3) : le public « partenaires » et le cumul de plusieurs avantages (un seul code par devis en phase 1). La bannière liée à un code arrive avec les annonces.

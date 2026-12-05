@@ -26,6 +26,12 @@
                 @foreach ($invoice->quote->lines as $line)
                     <tr><td>{{ $line->label }}</td><td class="right">{{ $line->quantity }}</td><td class="right">{{ Money::fcfa($line->quantity * $line->unit_price) }}</td></tr>
                 @endforeach
+                @if ($invoice->quote->coupon?->type === \App\Enums\CouponType::FreeService)
+                    <tr><td>{{ $invoice->quote->coupon->benefit() }}</td><td class="right">1</td><td class="right">{{ Money::fcfa(0) }}</td></tr>
+                @endif
+                @if ($invoice->quote->discount > 0)
+                    <tr><td colspan="2">Code promo {{ $invoice->quote->coupon?->code }}</td><td class="right">−{{ Money::fcfa($invoice->quote->discount) }}</td></tr>
+                @endif
                 <tr><td colspan="2">Total du devis</td><td class="right">{{ Money::fcfa($invoice->quote->total) }}</td></tr>
             </tbody>
         </table>
