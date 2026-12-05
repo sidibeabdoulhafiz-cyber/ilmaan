@@ -17,5 +17,10 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             DemoUserSeeder::class,
         ]);
+
+        // Real case studies with images: converted once, not in every test.
+        if (! app()->runningUnitTests()) {
+            $this->call(SoftPortfolioSeeder::class);
+        }
     }
 }
