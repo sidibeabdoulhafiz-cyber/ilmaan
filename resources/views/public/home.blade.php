@@ -49,6 +49,11 @@
         @include('sections.services')
     @endif
 
+    @if (isset($portfolioItems) && $portfolioItems->isNotEmpty())
+        @include('sections.portfolio')
+        @include('partials.portfolio-seen')
+    @endif
+
     @if ($ai = $settings->get('sections.ai'))
         <section class="section container-page" aria-labelledby="ai-title">
             <div class="grid gap-8 border-t border-ink pt-10 lg:grid-cols-12">

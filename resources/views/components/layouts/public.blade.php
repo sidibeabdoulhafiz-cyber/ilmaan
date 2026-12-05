@@ -1,7 +1,7 @@
-@props(['entity', 'settings', 'entities', 'portal', 'title' => null])
+@props(['entity', 'settings', 'entities', 'portal', 'title' => null, 'description' => null, 'canonical' => null])
 @php
     $seoTitle = $title ?? $settings->get('seo.title', $entity->name);
-    $seoDescription = $settings->get('seo.description', $settings->get('signature'));
+    $seoDescription = $description ?? $settings->get('seo.description', $settings->get('signature'));
     $tokens = $settings->themeTokens();
 @endphp
 <!DOCTYPE html>
@@ -13,7 +13,7 @@
     @if ($seoDescription)
         <meta name="description" content="{{ $seoDescription }}">
     @endif
-    <link rel="canonical" href="{{ url($entity->publicPath()) }}">
+    <link rel="canonical" href="{{ $canonical ?? url($entity->publicPath()) }}">
     <meta name="theme-color" content="#0b1220">
     <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
