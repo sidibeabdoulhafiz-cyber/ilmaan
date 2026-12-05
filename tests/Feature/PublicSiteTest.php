@@ -29,8 +29,8 @@ it('renders each entity on its own path with its own header, hero and footer', f
 ]);
 
 it('injects the entity theme as design tokens', function () {
-    $this->get('/creative')->assertSee('--ilm-primary:#0a4dad', false);
-    $this->get('/academy')->assertSee('--ilm-primary:#0f5a4a', false);
+    $this->get('/creative')->assertSee('--ilm-primary:#f39200', false);
+    $this->get('/academy')->assertSee('--ilm-primary:#3fa535', false);
 });
 
 it('drops unsafe theme values', function () {
@@ -91,5 +91,9 @@ it('flushes the settings cache when a setting changes', function () {
 
 it('applies the hero background style chosen in the settings', function () {
     $this->get('/creative')->assertSee('hero--aurora', false);
+    $academy = Entity::where('slug', 'academy')->firstOrFail();
+    $hero = AppSetting::where('entity_id', $academy->id)->where('key', 'hero')->firstOrFail();
+    $hero->update(['value' => [...$hero->value, 'background' => null]]);
+
     $this->get('/academy')->assertDontSee('hero--aurora', false);
 });

@@ -98,3 +98,11 @@ Les textes de la connexion, de l'espace client, du lien de validation, des email
 Les reformulations sont stockées dans le réglage global `ui_texts` et appliquées par-dessus les fichiers de langue. Un champ vide rend le texte d'origine. Les mots en `:mot` (nom, numéro, montant…) sont remplis automatiquement : l'admin refuse un texte qui en perd ou en invente un. Les messages de validation des formulaires restent hors de cette page.
 
 ILMAAN n'a pas de logo : la pastille « ilm » est retirée. Un logo image peut toujours être ajouté par entité dans « Contenus du site ».
+
+## D024 — Couleurs du groupe (05/12/2026)
+
+Le propriétaire a fourni les couleurs d'ILMAAN et de ses entités : bleu, vert et orange, avec du blanc et du gris. L'image fournie n'est pas un logo et n'est pas utilisée comme tel. Les codes sont relevés sur l'image : bleu `#1d5eb8`, vert `#3fa535`, orange `#f39200` (codes officiels : Q17).
+
+Combinaisons (couleur principale / couleur d'accent) : ILMAAN bleu / orange, Creative orange / vert, Academy vert / orange, Sawa vert / vert, Soft bleu / vert. Sur fond clair, l'accent est assombri pour rester lisible (orange `#a35a00`, vert `#2b7a24`). Sur l'orange et le vert, le texte des boutons est foncé. Le fond secondaire passe du beige à un gris clair (`#f4f5f7`).
+
+Un bandeau fin aux trois couleurs signe le haut de chaque page. L'en-tête de chaque entité reçoit le fond « aurora » dans sa couleur principale. Une palette déjà modifiée dans l'admin n'est pas touchée par la migration.
