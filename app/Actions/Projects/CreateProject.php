@@ -32,11 +32,17 @@ class CreateProject
                 'revisions_included' => $attributes['revisions_included'] ?? ($pack->revisions_included ?? 0),
                 'due_on' => $pack?->delivery_days ? now()->addWeekdays($pack->delivery_days)->toDateString() : null,
             ]);
+            // Without a brief there is nothing to validate: the project starts at research.
+            $start = empty($attributes['brief_id']) ? 1 : 0;
             foreach (ProjectStageKey::cases() as $position => $key) {
                 $project->stages()->create([
                     'stage' => $key,
                     'position' => $position,
-                    'status' => $position === 0 ? StageStatus::InProgress : StageStatus::Pending,
+                    'status' => match (true) {
+                        $position < $start => StageStatus::Approved,
+                        $position === $start => StageStatus::InProgress,
+                        default => StageStatus::Pending,
+                    },
                 ]);
             }
 

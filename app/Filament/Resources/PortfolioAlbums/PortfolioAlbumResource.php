@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\PortfolioAlbums;
 
 use App\Enums\AlbumLayout;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\PortfolioAlbums\Pages\EditPortfolioAlbum;
 use App\Filament\Resources\PortfolioAlbums\RelationManagers\ImagesRelationManager;
 use App\Filament\Resources\PortfolioItems\PortfolioItemResource;
@@ -19,6 +20,8 @@ use Illuminate\Support\Facades\Auth;
 /** Images of one album: reached from its case study, not listed in the navigation. */
 class PortfolioAlbumResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = PortfolioAlbum::class;
 
     protected static bool $shouldRegisterNavigation = false;

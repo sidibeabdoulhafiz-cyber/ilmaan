@@ -22,6 +22,14 @@ class ViewBrief extends ViewRecord
 {
     protected static string $resource = BriefResource::class;
 
+    public function getTitle(): string
+    {
+        /** @var Brief $brief */
+        $brief = $this->getRecord();
+
+        return 'Brief '.$brief->template->name.' — '.$brief->client->name;
+    }
+
     protected function getHeaderActions(): array
     {
         return [

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Forms;
 
 use App\Enums\FieldType;
 use App\Enums\RequestType;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Forms\Pages\CreateForm;
 use App\Filament\Resources\Forms\Pages\EditForm;
 use App\Filament\Resources\Forms\Pages\ListForms;
@@ -34,6 +35,8 @@ use UnitEnum;
 /** CDC 8.1: forms are defined here, never hard-coded. */
 class FormResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Form::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQueueList;

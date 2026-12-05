@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Payments;
 
 use App\Actions\Billing\ConfirmPayment;
 use App\Enums\PaymentStatus;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Payments\Pages\ListPayments;
 use App\Models\Payment;
 use App\Models\User;
@@ -24,6 +25,8 @@ use UnitEnum;
 /** Read-only payment journal; "Revérifier" asks the provider again (CDC 12). */
 class PaymentResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Payment::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;

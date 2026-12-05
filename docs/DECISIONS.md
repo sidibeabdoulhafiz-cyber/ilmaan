@@ -124,3 +124,14 @@ Chaque brief envoyé est notifié à l'équipe de l'entité et, toujours, aux ad
 Le client peut supprimer ses brouillons (réponses et fichiers compris). Un brief envoyé ne se supprime pas : il a ouvert un devis et un projet.
 
 Le pied de page affiche un bouton WhatsApp dès qu'un numéro est saisi dans l'admin (Contacts). Le numéro reste à confirmer (Q19).
+
+## D027 — Backoffice allégé (06/12/2026)
+
+À la demande du propriétaire, le backoffice ne garde que l'utile :
+
+- Menu : le travail du jour d'abord (Demandes, Projets, Facturation), puis les réglages repliés (Contenus, Creative, Groupe, Accès). Les frais Mobile Money passent dans Facturation.
+- La page « Réglages avancés » (liste de clés techniques) est supprimée : tout se modifie depuis Entités → contenu, et les textes depuis « Textes de l'interface ».
+- Le brief se valide une seule fois, depuis la fiche du brief ou depuis le projet (« Valider le brief ») : les deux restent synchronisés. Cette étape ne s'envoie jamais au client.
+- Un projet créé sans brief démarre directement à « Recherche ».
+- Les textes manquants de l'admin sont traduits (plus de clés techniques à l'écran).
+- Onglets renommés en clair : « Messages reçus » (demandes des formulaires), « Tableau des projets », « Pages déplacées (SEO) » avec une phrase d'explication. Les titres prennent une seule majuscule (« Pages légales »).

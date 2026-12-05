@@ -101,9 +101,25 @@ final class StructuredData
                 'addressLocality' => $address['city'],
                 'addressCountry' => $address['country'] ?? 'CI',
             ]),
-            'openingHours' => $settings->get('contacts.opening_hours') ?: null,
+            'openingHours' => self::openingHours($settings),
             'hasMap' => $settings->get('contacts.map_url') ?: null,
         ]);
+    }
+
+    /** "Mo-Fr 08:00-18:00" from the three plain choices of the admin, or the older free text. */
+    private static function openingHours(EntitySettings $settings): ?string
+    {
+        $hours = (array) $settings->get('contacts.hours', []);
+        $days = $hours['days'] ?? null;
+        $opens = $hours['opens'] ?? null;
+        $closes = $hours['closes'] ?? null;
+        if (in_array($days, ['Mo-Fr', 'Mo-Sa', 'Mo-Su'], true) && is_string($opens) && is_string($closes)
+            && preg_match('/^\d{2}:\d{2}$/', $opens) && preg_match('/^\d{2}:\d{2}$/', $closes) && $opens < $closes) {
+            return $days.' '.$opens.'-'.$closes;
+        }
+        $legacy = $settings->get('contacts.opening_hours');
+
+        return is_string($legacy) && $legacy !== '' ? $legacy : null;
     }
 
     /** Relative path or absolute https URL -> absolute URL; anything else is dropped. */

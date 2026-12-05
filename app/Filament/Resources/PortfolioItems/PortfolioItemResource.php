@@ -5,6 +5,7 @@ namespace App\Filament\Resources\PortfolioItems;
 use App\Actions\Portfolio\PublishPortfolioItem;
 use App\Enums\PortfolioStatus;
 use App\Filament\Components\SeoSection;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\PortfolioItems\Pages\CreatePortfolioItem;
 use App\Filament\Resources\PortfolioItems\Pages\EditPortfolioItem;
 use App\Filament\Resources\PortfolioItems\Pages\ListPortfolioItems;
@@ -43,6 +44,8 @@ use UnitEnum;
 /** CDC 10 admin: case studies with albums, consent before publication, views and hearts over 7 and 30 days. */
 class PortfolioItemResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = PortfolioItem::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;

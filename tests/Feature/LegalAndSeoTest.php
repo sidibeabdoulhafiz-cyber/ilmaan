@@ -4,6 +4,7 @@ use App\Enums\LegalPageKey;
 use App\Enums\PortfolioStatus;
 use App\Filament\Resources\LegalPages\Pages\EditLegalPage;
 use App\Filament\Resources\LegalPages\RelationManagers\VersionsRelationManager;
+use App\Models\AppSetting;
 use App\Models\Entity;
 use App\Models\LegalPage;
 use App\Models\LegalPageVersion;
@@ -159,4 +160,15 @@ it('emits share tags and the organisation graph with editable SEO fields', funct
         ->assertSee('"parentOrganization"', false);
 
     $this->get('/')->assertOk()->assertSee('"subOrganization"', false)->assertSee('"@type":"WebSite"', false);
+});
+
+it('turns the plain opening hours chosen in the admin into local business data for search engines', function () {
+    $creative = Entity::where('slug', 'creative')->firstOrFail();
+    $contacts = AppSetting::where('entity_id', $creative->id)->where('key', 'contacts')->firstOrFail();
+    $contacts->update(['value' => [...$contacts->value,
+        'address' => ['street' => 'Cocody', 'city' => 'Abidjan', 'country' => 'CI'],
+        'hours' => ['days' => 'Mo-Sa', 'opens' => '08:00', 'closes' => '18:00'],
+    ]]);
+
+    $this->get('/creative')->assertOk()->assertSee('"openingHours":"Mo-Sa 08:00-18:00"', false);
 });

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Invoices;
 
 use App\Enums\InvoiceKind;
 use App\Enums\InvoiceStatus;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Invoices\Pages\ListInvoices;
 use App\Models\Invoice;
 use App\Models\User;
@@ -22,6 +23,8 @@ use UnitEnum;
 /** Invoices are issued from quotes (deposit, balance); a paid invoice is never modified. */
 class InvoiceResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Invoice::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedReceiptPercent;

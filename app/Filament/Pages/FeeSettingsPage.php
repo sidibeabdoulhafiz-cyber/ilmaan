@@ -22,7 +22,9 @@ class FeeSettingsPage extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalculator;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Finances';
+    protected static string|UnitEnum|null $navigationGroup = 'Facturation';
+
+    protected static ?int $navigationSort = 9;
 
     protected static ?string $title = 'Frais Mobile Money';
 

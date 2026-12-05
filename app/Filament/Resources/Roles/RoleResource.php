@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Roles;
 
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Roles\Pages\CreateRole;
 use App\Filament\Resources\Roles\Pages\EditRole;
 use App\Filament\Resources\Roles\Pages\ListRoles;
@@ -27,6 +28,8 @@ use UnitEnum;
 /** CDC 3.1: roles created by the administrator, permission matrix and entity scope. */
 class RoleResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Role::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;

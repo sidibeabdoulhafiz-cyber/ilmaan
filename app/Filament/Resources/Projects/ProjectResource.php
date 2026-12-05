@@ -13,6 +13,7 @@ use App\Enums\ProjectStageKey;
 use App\Enums\ProjectStatus;
 use App\Enums\StageStatus;
 use App\Enums\TrackingMode;
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Filament\Resources\Projects\Pages\ViewProject;
@@ -50,6 +51,8 @@ use UnitEnum;
 /** CDC 9.2 project tracking for the team: assignment, stages sent to the client, decisions history, delivery. */
 class ProjectResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Project::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
@@ -85,7 +88,7 @@ class ProjectResource extends Resource
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Projet')->columns(4)->schema([
+            Section::make('Projet')->columns(2)->schema([
                 TextEntry::make('title')->label('Intitulé'),
                 TextEntry::make('client.name')->label('Client'),
                 TextEntry::make('status')->label('Statut')->badge()->formatStateUsing(fn (ProjectStatus $state): string => $state->label()),
@@ -191,9 +194,12 @@ class ProjectResource extends Resource
 
     public static function completeStageAction(): Action
     {
-        return Action::make('complete_stage')->label('Terminer l’étape')->icon(Heroicon::OutlinedCheck)->color('gray')
+        return Action::make('complete_stage')
+            ->label(fn (Project $record): string => $record->currentStage()?->stage === ProjectStageKey::BriefValidated ? 'Valider le brief' : 'Terminer l’étape')
+            ->icon(Heroicon::OutlinedCheck)
+            ->color(fn (Project $record): string => $record->currentStage()?->stage === ProjectStageKey::BriefValidated ? 'primary' : 'gray')
             ->requiresConfirmation()
-            ->modalDescription('Pour une étape interne, sans validation du client. L’étape suivante démarre.')
+            ->modalDescription('L’étape suivante démarre.')
             ->visible(function (Project $record): bool {
                 $stage = $record->currentStage();
 
@@ -281,7 +287,8 @@ class ProjectResource extends Resource
     {
         $stage = $record->currentStage();
 
-        return $stage !== null && $stage->stage !== ProjectStageKey::Delivery
+        // Nothing to show the client while the brief is being checked, nor at delivery (its own action).
+        return $stage !== null && ! in_array($stage->stage, [ProjectStageKey::BriefValidated, ProjectStageKey::Delivery], true)
             && in_array($stage->status, [StageStatus::InProgress, StageStatus::ChangesRequested, StageStatus::AwaitingClient], true);
     }
 

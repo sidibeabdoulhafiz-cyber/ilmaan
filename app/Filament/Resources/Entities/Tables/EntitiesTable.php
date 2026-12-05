@@ -24,8 +24,8 @@ class EntitiesTable
                 TextColumn::make('name')->label('Nom')->searchable(),
                 TextColumn::make('slug')->label('Adresse')->formatStateUsing(fn (string $state) => '/'.$state),
                 TextColumn::make('status')->label('Statut')->badge()->formatStateUsing(fn (EntityStatus $state) => $state->label()),
-                IconColumn::make('is_portal')->label('Portail')->boolean(),
-                TextColumn::make('sort_order')->label('Ordre')->sortable(),
+                IconColumn::make('is_portal')->label('Site du groupe')->boolean(),
+                TextColumn::make('sort_order')->label('Ordre dans le menu')->sortable(),
             ])
             ->recordActions([
                 Action::make('content')->label('Contenus du site')->icon(Heroicon::OutlinedPencilSquare)

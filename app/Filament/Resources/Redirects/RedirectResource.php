@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Redirects;
 
+use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Redirects\Pages\ManageRedirects;
 use App\Models\Redirect;
 use BackedEnum;
@@ -20,6 +21,8 @@ use UnitEnum;
 /** CDC 5: redirects from old addresses; also created automatically when a pack or case study changes address. */
 class RedirectResource extends Resource
 {
+    use FrenchLabels;
+
     protected static ?string $model = Redirect::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowUturnRight;
@@ -27,6 +30,10 @@ class RedirectResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Contenus';
 
     protected static ?string $modelLabel = 'redirection';
+
+    protected static ?string $navigationLabel = 'Pages déplacées (SEO)';
+
+    protected static ?string $pluralModelLabel = 'pages déplacées (SEO)';
 
     public static function form(Schema $schema): Schema
     {
