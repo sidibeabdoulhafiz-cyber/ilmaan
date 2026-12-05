@@ -1,8 +1,9 @@
 @props(['status'])
 @php
     $tone = match ($status->value) {
-        'paid', 'success', 'accepted', 'validated', 'done' => 'status-success',
-        'unpaid', 'pending', 'sent', 'submitted', 'in_progress' => 'status-warning',
+        'paid', 'success', 'accepted', 'validated', 'done', 'delivered', 'approved' => 'status-success',
+        'active' => 'status-info',
+        'unpaid', 'pending', 'sent', 'submitted', 'in_progress', 'awaiting_client', 'changes_requested' => 'status-warning',
         'failed', 'declined', 'cancelled', 'expired', 'spam' => 'status-danger',
         default => 'status-neutral',
     };

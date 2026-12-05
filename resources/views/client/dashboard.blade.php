@@ -7,7 +7,11 @@
 
     <section class="rise rise-1 rounded-[var(--ilm-radius-lg)] bg-night p-6 text-white sm:p-8" aria-labelledby="next-action">
         <p id="next-action" class="text-xs font-semibold tracking-[0.14em] text-white/60 uppercase">{{ $settings->get('client.next_action_title', 'Votre prochaine action') }}</p>
-        @if ($nextInvoice)
+        @if ($stageToReview)
+            <p class="mt-3 text-2xl font-semibold tracking-tight">Valider l’étape « {{ $stageToReview->label() }} »</p>
+            <p class="mt-1 text-white/75">{{ $stageToReview->project->title }} · {{ $stageToReview->project->number }}</p>
+            <a href="{{ route('client.projects.show', $stageToReview->project_id) }}" class="btn btn-inverse mt-6">Donner mon avis<x-ui.icon name="arrow" class="nudge" /></a>
+        @elseif ($nextInvoice)
             <p class="mt-3 text-2xl font-semibold tracking-tight">Facture {{ $nextInvoice->number }} à régler</p>
             <p class="mt-1 text-3xl font-bold tabular-nums text-accent">{{ Money::fcfa($nextInvoice->amount) }}</p>
             <a href="{{ route('client.invoices.show', $nextInvoice) }}" class="btn btn-inverse mt-6">Voir et payer<x-ui.icon name="arrow" class="nudge" /></a>
@@ -22,7 +26,11 @@
         @endif
     </section>
 
-    <section class="rise rise-2 grid gap-3 sm:grid-cols-2" aria-label="Raccourcis">
+    <section class="rise rise-2 grid gap-3 sm:grid-cols-3" aria-label="Raccourcis">
+        <a href="{{ route('client.projects') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+            <span><span class="block text-sm text-muted">Projets</span><span class="text-2xl font-bold tabular-nums">{{ $projectCount }}</span></span>
+            <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+        </a>
         <a href="{{ route('client.briefs') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
             <span><span class="block text-sm text-muted">Briefs</span><span class="text-2xl font-bold tabular-nums">{{ $briefCount }}</span></span>
             <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>

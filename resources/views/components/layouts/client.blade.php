@@ -4,7 +4,7 @@
     $settings = new \App\Support\EntitySettings($entity);
     $nav = $settings->list('client.nav');
     $account = $settings->get('labels.account', 'Espace client');
-    $icons = ['/espace' => 'home', '/espace/briefs' => 'brief', '/espace/factures' => 'wallet'];
+    $icons = ['/espace' => 'home', '/espace/projets' => 'layers', '/espace/briefs' => 'brief', '/espace/factures' => 'wallet'];
     $user = auth('web')->user();
 @endphp
 <!DOCTYPE html>

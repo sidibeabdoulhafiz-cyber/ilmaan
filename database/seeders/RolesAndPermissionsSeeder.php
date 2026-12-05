@@ -40,9 +40,20 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permissions::for(['quotes', 'invoices'], ['view']),
                 Permissions::for(['forms'], ['view', 'create', 'update', 'export']),
                 Permissions::for(['briefs'], ['view', 'update', 'export']),
+                Permissions::for(['projects'], ['view']),
             ));
             $manager->entities()->sync(Entity::query()->where('slug', $slug)->pluck('id'));
         }
+
+        // CDC 3.1: the chief designer receives requests, assigns work and records client decisions.
+        $chief = $role('chief-designer', 'Chef designer', true);
+        $chief->syncPermissions(array_merge(
+            Permissions::for(['projects'], ['view', 'create', 'update', 'export']),
+            Permissions::for(['briefs'], ['view', 'update']),
+        ));
+        $chief->entities()->sync(Entity::query()->where('slug', 'creative')->pluck('id'));
+        // A designer has no projects.view permission: they only reach the projects assigned to them.
+        $role('designer', 'Designer', true)->entities()->sync(Entity::query()->where('slug', 'creative')->pluck('id'));
 
         $role('finance-manager', 'Gestionnaire finances', true, true)
             ->syncPermissions(Permissions::for(['quotes', 'invoices', 'payments'], Permissions::ACTIONS));

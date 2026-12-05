@@ -56,7 +56,7 @@ it('protects the client space and shows the bottom navigation', function () {
     $this->actingAs($client, 'web')->get('/espace')
         ->assertOk()
         ->assertSee('Bonjour Client')
-        ->assertSeeInOrder(['Accueil', 'Briefs', 'Paiements']);
+        ->assertSeeInOrder(['Accueil', 'Projets', 'Briefs', 'Paiements']);
 });
 
 it('regenerates the session on login', function () {
