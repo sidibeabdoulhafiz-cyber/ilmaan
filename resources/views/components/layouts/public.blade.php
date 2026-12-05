@@ -90,5 +90,6 @@
         })();
     </script>
     @include('partials.busy-forms')
+    @stack('scripts')
 </body>
 </html>

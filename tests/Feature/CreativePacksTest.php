@@ -64,3 +64,14 @@ it('only offers the questionnaires and packs that fit the chosen pack category',
         ->toEqualCanonicalizing(['tournoi-starter', 'tournoi-dynamique', 'tournoi-premium', 'tournoi-royal'])
         ->and(Pack::query()->forBriefTemplate($other->id)->count())->toBe(8);
 });
+
+it('lets visitors share a pack, the portfolio and a work, without loading anything from the networks', function () {
+    $pack = Pack::where('slug', 'tournoi-royal')->firstOrFail();
+    $this->get('/creative/packs/tournoi-royal')->assertOk()
+        ->assertSee('data-share', false)
+        ->assertSee('https://wa.me/?text='.rawurlencode('Pack Royal'), false)
+        ->assertSee('https://www.facebook.com/sharer/sharer.php?u='.rawurlencode($pack->publicUrl()), false)
+        ->assertDontSee('<script src="https://', false);
+
+    $this->get('/creative/portfolio')->assertOk()->assertSee('Partager le portfolio');
+});
