@@ -61,7 +61,7 @@ function stageOf(Project $project, ProjectStageKey $key): ProjectStage
 it('opens a project with the six stages when a brief is submitted, only once, and notifies the chief designer', function () {
     $template = BriefTemplate::where('slug', 'logo')->firstOrFail();
     $brief = Brief::create(['brief_template_id' => $template->id, 'entity_id' => $template->entity_id, 'user_id' => $this->client->id, 'pack_id' => Pack::where('slug', 'starter')->value('id'), 'status' => BriefStatus::Draft]);
-    foreach (['company_name' => 'Maison Awa', 'activity' => 'Jus', 'logo_text' => 'Maison Awa', 'has_logo' => 'Non', 'target' => 'Actifs'] as $name => $value) {
+    foreach (['company_name' => 'Maison Awa', 'activity' => 'Jus', 'logo_text' => 'Maison Awa', 'has_logo' => 'Non'] as $name => $value) {
         $brief->answers()->create(['brief_question_id' => $template->questions()->where('name', $name)->value('id'), 'value' => $value]);
     }
 
