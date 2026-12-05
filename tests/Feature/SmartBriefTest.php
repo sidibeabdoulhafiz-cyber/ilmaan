@@ -11,6 +11,7 @@ use App\Models\Pack;
 use App\Models\Quote;
 use App\Models\User;
 use App\Notifications\BriefSubmitted;
+use App\Support\BriefSummary;
 use Database\Seeders\DatabaseSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Http\UploadedFile;
@@ -60,6 +61,31 @@ it('saves every answer on the server as it is typed and resumes at the last step
     expect($brief->fresh()->answerMap()['company_name'])->toBe('Maison Awa')
         ->and($brief->fresh()->current_step)->toBe(1);
     livewire(BriefWizard::class, ['brief' => $brief->fresh()])->assertSet('step', 1)->assertSet('answers.company_name', 'Maison Awa');
+});
+
+it('saves the answers when the browser sends them all at once', function () {
+    $brief = startBrief($this->client, $this->logo);
+    $this->actingAs($this->client);
+
+    livewire(BriefWizard::class, ['brief' => $brief])
+        ->assertSet('answers.tone', [])
+        ->set('answers', ['company_name' => 'Maison Awa', 'activity' => 'Jus naturels', 'tone' => ['Chaleureux']])
+        ->call('next')
+        ->assertSet('step', 1)
+        ->assertHasNoErrors();
+
+    expect($brief->fresh()->answerMap())->toMatchArray(['company_name' => 'Maison Awa', 'activity' => 'Jus naturels', 'tone' => ['Chaleureux']]);
+});
+
+it('follows the chosen pack: a tournament pack opens tournament questions and never asks the pack or budget again', function () {
+    $pack = Pack::whereHas('category', fn ($q) => $q->where('slug', 'tournoi'))->firstOrFail();
+    $brief = startBrief($this->client, BriefTemplate::where('slug', 'tournoi')->firstOrFail(), $pack);
+    $this->actingAs($this->client);
+
+    $asked = collect(BriefSummary::visibleQuestions($brief->fresh(), []))->pluck('name');
+
+    expect($asked)->toContain('tournament_name', 'organiser')
+        ->not->toContain('pack')->not->toContain('budget')->not->toContain('competitors')->not->toContain('company_name');
 });
 
 it('blocks the next step until a required question is answered', function () {

@@ -37,16 +37,7 @@ class BriefTemplateSeeder extends Seeder
                 ['Votre projet', 'select', 'poster_format', 'Format', false, null, ['A3', 'A2', 'Format réseaux sociaux', 'Je ne sais pas']],
             ]],
             // Owner's tournament packs (05/12/2026): the brief collects what the tournament visuals need.
-            ['tournoi', 'Tournoi', 'Affiches, poules, classements et visuels de votre tournoi.', [
-                ['Votre tournoi', 'text', 'tournament_name', 'Quel est le nom exact du tournoi ?', true, null, null, 'Tournoi de la Paix 2026'],
-                ['Votre tournoi', 'text', 'discipline', 'Quelle discipline ?', true, null, null, 'Football, basket, maracana…'],
-                ['Votre tournoi', 'text', 'dates', 'Quelles sont les dates du tournoi ?', true, null, null, 'Du 3 au 18 août 2026'],
-                ['Votre tournoi', 'text', 'venue', 'Où se déroule-t-il ?', false, null, null, 'Stade municipal de Yopougon'],
-                ['Votre tournoi', 'text', 'teams', 'Combien d’équipes participent ?', false, null, null, '16 équipes'],
-                ['Votre tournoi', 'select', 'has_tournament_logo', 'Le tournoi a-t-il déjà un logo ?', true, null, ['Oui', 'Non']],
-                ['Votre tournoi', 'file', 'tournament_logo', 'Envoyez le logo du tournoi', false, 'Image ou PDF.', null, null, [['field' => 'has_tournament_logo', 'values' => ['Oui']]]],
-                ['Votre tournoi', 'textarea', 'sponsors', 'Quels sponsors faut-il mettre en avant ?', false, 'Leurs noms ; vous pourrez envoyer leurs logos ensuite.'],
-            ]],
+            ['tournoi', 'Tournoi', 'Affiches, poules, classements et visuels de votre tournoi.', null],
             ['autre', 'Autre projet', 'Décrivez librement votre besoin.', [
                 ['Votre projet', 'textarea', 'need', 'Quel est votre besoin ?', true],
             ]],
@@ -61,7 +52,8 @@ class BriefTemplateSeeder extends Seeder
                 continue; // Never overwrite edits made in the admin.
             }
 
-            foreach ([...$this->opening(), ...$specific, ...$this->common()] as $order => $q) {
+            $questions = $specific === null ? self::tournamentQuestions() : [...$this->opening(), ...$specific, ...$this->common()];
+            foreach ($questions as $order => $q) {
                 $template->questions()->create([
                     'section' => $q[0], 'type' => FieldType::from($q[1]), 'name' => $q[2], 'label' => $q[3],
                     'is_required' => $q[4], 'help' => $q[5] ?? null, 'options' => $q[6] ?? null,
@@ -69,6 +61,33 @@ class BriefTemplateSeeder extends Seeder
                 ]);
             }
         }
+    }
+
+    /**
+     * Owner's tournament packs (05/12/2026): only what the tournament visuals need, no brand questions.
+     * The pack and the budget are skipped when the client came from a pack.
+     *
+     * @return array<int, array<int, mixed>>
+     */
+    public static function tournamentQuestions(): array
+    {
+        return [
+            ['Votre tournoi', 'text', 'organiser', 'Qui organise le tournoi ?', true, 'Club, association, entreprise ou personne.', null, 'Association sportive de Yopougon'],
+            ['Votre tournoi', 'text', 'tournament_name', 'Quel est le nom exact du tournoi ?', true, null, null, 'Tournoi de la Paix 2026'],
+            ['Votre tournoi', 'text', 'discipline', 'Quelle discipline ?', true, null, null, 'Football, basket, maracana…'],
+            ['Votre tournoi', 'text', 'dates', 'Quelles sont les dates du tournoi ?', true, null, null, 'Du 3 au 18 août 2026'],
+            ['Votre tournoi', 'text', 'venue', 'Où se déroule-t-il ?', false, null, null, 'Stade municipal de Yopougon'],
+            ['Votre tournoi', 'text', 'teams', 'Combien d’équipes participent ?', false, null, null, '16 équipes'],
+            ['Identité du tournoi', 'select', 'has_tournament_logo', 'Le tournoi a-t-il déjà un logo ?', true, null, ['Oui', 'Non']],
+            ['Identité du tournoi', 'file', 'tournament_logo', 'Envoyez le logo du tournoi', false, 'Image ou PDF.', null, null, [['field' => 'has_tournament_logo', 'values' => ['Oui']]]],
+            ['Identité du tournoi', 'text', 'colors_wanted', 'Quelles couleurs pour le tournoi ?', false, null, null, 'Vert et orange'],
+            ['Identité du tournoi', 'textarea', 'sponsors', 'Quels sponsors faut-il mettre en avant ?', false, 'Leurs noms ; vous pourrez envoyer leurs logos ensuite.'],
+            ['Références visuelles', 'url', 'reference_link', 'Un lien vers un visuel de tournoi que vous aimez', false],
+            ['Références visuelles', 'file', 'reference_file', 'Une image de référence', false, 'Image ou PDF, 10 Mo maximum.'],
+            ['Pack et délai', 'pack', 'pack', 'Quel pack vous intéresse ?', false, 'Facultatif : nous vous conseillerons.'],
+            ['Pack et délai', 'date', 'deadline', 'Pour quand vous faut-il les premiers visuels ?', false],
+            ['Contraintes', 'textarea', 'constraints', 'Contraintes ou informations utiles', false, 'Formats imposés, réseaux de diffusion, etc.'],
+        ];
     }
 
     /** @return array<int, array<int, mixed>> */
