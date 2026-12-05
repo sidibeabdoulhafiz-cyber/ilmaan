@@ -43,19 +43,27 @@ class BriefWizard extends Component
     {
         Gate::authorize('update', $brief);
         $this->briefId = $brief->id;
-        $this->answers = $brief->answerMap();
+        $this->answers = self::initialAnswers($brief);
         $this->step = $brief->current_step;
         $this->clampStep();
     }
 
-    public function updatedAnswers(mixed $value, string $key): void
+    /** One answer changed (key "name" or "name.0"), or the whole set when the browser sends it at once (no key). */
+    public function updatedAnswers(mixed $value, ?string $key = null): void
     {
-        $name = explode('.', $key)[0];
-        $question = $this->questionNamed($name);
-        if ($question === null || $question->fieldType() === FieldType::File) {
-            return;
+        $names = $key !== null ? [explode('.', $key)[0]] : array_keys($this->answers);
+        $stored = $key !== null ? [] : $this->brief()->answerMap();
+        foreach ($names as $name) {
+            $question = $this->questionNamed((string) $name);
+            if ($question === null || $question->fieldType() === FieldType::File) {
+                continue;
+            }
+            $prepared = DynamicFields::prepare($question, $this->answers[$name] ?? null);
+            if ($key === null && $prepared === ($stored[$name] ?? null)) {
+                continue;
+            }
+            $this->persist($question, $prepared);
         }
-        $this->persist($question, DynamicFields::prepare($question, $this->answers[$name] ?? null));
     }
 
     public function updatedUpload(): void
@@ -145,6 +153,22 @@ class BriefWizard extends Component
             'missing' => $this->reviewing ? BriefSummary::missing($brief, $this->answers) : [],
             'packs' => Pack::query()->published()->where('entity_id', $brief->entity_id)->forBriefTemplate($brief->brief_template_id)->pluck('name', 'id'),
         ]);
+    }
+
+    /**
+     * Every question has a key from the start, so the browser always holds an object (never an empty list)
+     * and a ticked box only ever changes its own answer.
+     *
+     * @return array<string, mixed>
+     */
+    private static function initialAnswers(Brief $brief): array
+    {
+        $answers = [];
+        foreach ($brief->template->questions as $question) {
+            $answers[$question->name] = $question->fieldType()->isMultiple() ? [] : null;
+        }
+
+        return array_replace($answers, $brief->answerMap());
     }
 
     private function validateQuestion(BriefQuestion $question): bool

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Enums\FieldType;
 use App\Models\Brief;
 use App\Models\BriefQuestion;
 use Illuminate\Support\Collection;
@@ -49,7 +50,11 @@ final class BriefSummary
     {
         $brief->loadMissing('template.questions');
 
+        // A pack chosen on the site already settles the pack and the budget: they are not asked again.
+        $settled = $brief->pack_id !== null ? [FieldType::Pack, FieldType::Budget] : [];
+
         return $brief->template->questions
+            ->reject(fn (BriefQuestion $q): bool => in_array($q->fieldType(), $settled, true))
             ->filter(fn (BriefQuestion $q): bool => DynamicFields::isVisible($q, $answers))
             ->values()
             ->toBase();
