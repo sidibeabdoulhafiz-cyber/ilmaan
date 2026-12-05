@@ -71,7 +71,7 @@ class QuoteResource extends Resource
                 Textarea::make('notes')->label('Notes pour le client')->rows(3)->columnSpanFull(),
             ]),
             Section::make('Lignes')->description('Prix en FCFA, frais inclus. Le total est recalculé à l’enregistrement.')->schema([
-                Repeater::make('lines')->hiddenLabel()->relationship()->orderColumn('sort_order')->minItems(1)
+                Repeater::make('lines')->label('Lignes du devis')->hiddenLabel()->addActionLabel('Ajouter une ligne')->relationship()->orderColumn('sort_order')->minItems(1)
                     ->schema([
                         TextInput::make('label')->label('Prestation')->required()->maxLength(255)->columnSpan(2),
                         TextInput::make('quantity')->label('Qté')->integer()->minValue(1)->maxValue(1000)->required()->default(1),

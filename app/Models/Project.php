@@ -127,15 +127,19 @@ class Project extends Model
         return $this->designer->name ?? $this->designer_name;
     }
 
-    /** CDC 9.2: final files only after the balance is paid (every invoice of the quote settled, at least one issued). */
+    /**
+     * CDC 9.2: final files only once the quote is paid in full. A paid deposit alone is not enough,
+     * even while the balance invoice is not issued yet.
+     */
     public function isPaidUp(): bool
     {
-        if ($this->quote_id === null) {
+        $quote = $this->quote_id !== null ? Quote::query()->find($this->quote_id) : null;
+        if ($quote === null || $quote->total <= 0) {
             return false;
         }
-        $invoices = Invoice::query()->where('quote_id', $this->quote_id)->where('status', '!=', InvoiceStatus::Cancelled->value)->get();
+        $paid = (int) Invoice::query()->where('quote_id', $quote->id)->where('status', InvoiceStatus::Paid->value)->sum('amount');
 
-        return $invoices->isNotEmpty() && $invoices->every(fn (Invoice $invoice): bool => $invoice->status === InvoiceStatus::Paid);
+        return $paid >= $quote->total;
     }
 
     public function hasDelivery(): bool

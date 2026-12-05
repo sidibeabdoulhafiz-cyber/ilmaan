@@ -4,6 +4,7 @@
 return [
     'back_home' => 'Retour à l’accueil',
     'login_title' => 'Connexion',
+    'login_for_brief' => 'Connectez-vous ou créez votre compte pour commencer votre brief : vos réponses seront enregistrées au fur et à mesure et vous retrouverez le suivi de votre projet dans votre espace.',
     'login_identifier' => 'Email ou téléphone',
     'login_submit' => 'Me connecter',
     'remember' => 'Rester connecté sur cet appareil',

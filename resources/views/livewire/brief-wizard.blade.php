@@ -34,7 +34,7 @@
             @endphp
             <div class="grid gap-2">
                 <p class="eyebrow">{{ $question->section }}</p>
-                <h2 id="q-label" class="text-xl font-bold tracking-tight text-balance sm:text-2xl">{{ $question->label }}@if ($question->is_required) <span aria-hidden="true" class="text-accent-text">*</span>@endif</h2>
+                <h2 id="q-label" class="text-xl font-bold tracking-tight text-balance sm:text-2xl">{!! preg_replace('/(\S+-\S+)/u', '<span class="whitespace-nowrap">$1</span>', e($question->label)) !!}@if ($question->is_required) <span aria-hidden="true" class="text-accent-text">*</span>@endif</h2>
                 @if ($question->help)<p id="q-help" class="text-muted">{{ $question->help }}</p>@endif
             </div>
 

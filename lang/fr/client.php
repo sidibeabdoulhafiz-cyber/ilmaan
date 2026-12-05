@@ -47,6 +47,7 @@ return [
     'delivery_download' => 'Télécharger mes fichiers',
     'delivery_locked' => 'Ils seront téléchargeables dès le règlement du solde.',
     'delivery_invoices' => 'Voir mes factures',
+    'delivery_pay' => 'Payer le solde de :amount',
     'stages' => 'Étapes',
     'revisions' => 'Révisions : :used / :included incluses',
     'messages' => 'Messages',

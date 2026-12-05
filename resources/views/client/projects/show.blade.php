@@ -39,7 +39,15 @@
             @else
                 <p class="mt-3 text-2xl font-semibold tracking-tight">{{ __('client.delivery_ready') }}</p>
                 <p class="mt-1 text-white/75">{{ __('client.delivery_locked') }}</p>
-                <a href="{{ route('client.billing') }}" class="btn btn-inverse mt-6">{{ __('client.delivery_invoices') }}<x-ui.icon name="arrow" class="nudge" /></a>
+                @php
+                    // The invoice left to pay, straight from here (CDC 4: no dead end).
+                    $unpaid = $project->quote_id ? \App\Models\Invoice::query()->where('quote_id', $project->quote_id)->where('status', \App\Enums\InvoiceStatus::Unpaid->value)->oldest('id')->first() : null;
+                @endphp
+                @if ($unpaid)
+                    <a href="{{ route('client.invoices.show', $unpaid) }}" class="btn btn-inverse mt-6">{{ __('client.delivery_pay', ['amount' => \App\Support\Money::fcfa($unpaid->amount)]) }}<x-ui.icon name="arrow" class="nudge" /></a>
+                @else
+                    <a href="{{ route('client.billing') }}" class="btn btn-inverse mt-6">{{ __('client.delivery_invoices') }}<x-ui.icon name="arrow" class="nudge" /></a>
+                @endif
             @endif
         </section>
     @endif

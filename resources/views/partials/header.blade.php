@@ -16,7 +16,7 @@
 @endphp
 <header class="site-header">
     <div class="container-page flex min-h-[4.25rem] items-center gap-6">
-        <a href="{{ url($entity->publicPath()) }}" class="flex shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
+        <a href="{{ url($entity->publicPath()) }}" class="flex min-h-12 shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
             @if ($logo = $settings->get('header.logo'))
                 <img src="{{ $logo }}" alt="" width="36" height="36" class="h-9 w-auto">
             @endif

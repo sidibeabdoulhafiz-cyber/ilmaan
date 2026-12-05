@@ -99,19 +99,19 @@ class ProjectResource extends Resource
                 TextEntry::make('due_on')->label('Livraison prévue')->date('d/m/Y')->placeholder('—'),
             ]),
             Section::make('Étapes')->schema([
-                TextEntry::make('stages_list')->hiddenLabel()->listWithLineBreaks()
+                TextEntry::make('stages_list')->label('Étapes du projet')->hiddenLabel()->listWithLineBreaks()
                     ->state(fn (Project $record): array => $record->stages->map(
                         fn (ProjectStage $s): string => ($s->position + 1).'. '.$s->label().' — '.$s->status->label()
                             .($s->sent_at ? ' (envoyée le '.$s->sent_at->format('d/m/Y').')' : ''))->all()),
             ]),
             Section::make('Décisions du client')->schema([
-                TextEntry::make('decisions_list')->hiddenLabel()->listWithLineBreaks()->placeholder('Aucune décision pour le moment.')
+                TextEntry::make('decisions_list')->label('Décisions du client')->hiddenLabel()->listWithLineBreaks()->placeholder('Aucune décision pour le moment.')
                     ->state(fn (Project $record): array => $record->decisions->map(
                         fn (ProjectDecision $d): string => $d->created_at->format('d/m/Y H:i').' — '.$d->stage->label().' : '.$d->decision->label()
                             .' ('.$d->channel->label().', '.$d->author_name.')'.($d->comment ? ' « '.$d->comment.' »' : ''))->all()),
             ]),
             Section::make('Messages')->schema([
-                TextEntry::make('comments_list')->hiddenLabel()->listWithLineBreaks()->placeholder('Aucun message.')
+                TextEntry::make('comments_list')->label('Messages échangés')->hiddenLabel()->listWithLineBreaks()->placeholder('Aucun message.')
                     ->state(fn (Project $record): array => $record->comments->map(
                         fn (ProjectComment $c): string => $c->created_at->format('d/m/Y H:i').' — '.($c->from_team ? ($c->author->name ?? 'Équipe') : 'Client').' : '.$c->body)->all()),
             ]),

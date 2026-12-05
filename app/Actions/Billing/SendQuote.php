@@ -4,6 +4,7 @@ namespace App\Actions\Billing;
 
 use App\Enums\QuoteStatus;
 use App\Models\Quote;
+use App\Notifications\QuoteSent;
 use App\Support\EntitySettings;
 use Illuminate\Validation\ValidationException;
 
@@ -24,6 +25,7 @@ class SendQuote
             'sent_at' => now(),
             'valid_until' => $quote->valid_until ?? now()->addDays(max(1, $days)),
         ])->save();
+        $quote->client->notify(new QuoteSent($quote));
 
         return $quote;
     }

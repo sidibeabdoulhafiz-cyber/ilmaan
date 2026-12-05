@@ -18,10 +18,10 @@
             @if (array_filter($contacts))
                 <ul class="grid gap-4 text-white/80 lg:col-span-5">
                     @if (! empty($contacts['email']))
-                        <li><a href="mailto:{{ $contacts['email'] }}" class="group flex items-center gap-3 border-t border-white/15 pt-4 [overflow-wrap:anywhere] hover:text-white"><x-ui.icon name="mail" class="size-5 shrink-0 text-accent" />{{ $contacts['email'] }}</a></li>
+                        <li><a href="mailto:{{ $contacts['email'] }}" class="group flex min-h-12 items-center gap-3 border-t border-white/15 pt-4 [overflow-wrap:anywhere] hover:text-white"><x-ui.icon name="mail" class="size-5 shrink-0 text-accent" />{{ $contacts['email'] }}</a></li>
                     @endif
                     @foreach ((array) ($contacts['phones'] ?? []) as $phone)
-                        <li><a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" class="flex items-center gap-3 border-t border-white/15 pt-4 tabular-nums hover:text-white"><x-ui.icon name="phone" class="size-5 shrink-0 text-accent" />{{ $phone }}</a></li>
+                        <li><a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" class="flex min-h-12 items-center gap-3 border-t border-white/15 pt-4 tabular-nums hover:text-white"><x-ui.icon name="phone" class="size-5 shrink-0 text-accent" />{{ $phone }}</a></li>
                     @endforeach
                 </ul>
             @endif

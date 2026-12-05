@@ -1,4 +1,7 @@
 <x-layouts.auth :title="__('auth_ui.login_title')">
+    @if (str_contains((string) session('url.intended'), '/brief'))
+        <p class="alert alert-info mb-6" role="status">{{ __('auth_ui.login_for_brief') }}</p>
+    @endif
     <form method="POST" action="{{ route('login') }}" class="grid gap-4" data-busy>
         @csrf
         <x-field name="login" :label="__('auth_ui.login_identifier')" autocomplete="username" required />
