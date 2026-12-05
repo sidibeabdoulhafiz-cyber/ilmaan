@@ -104,7 +104,7 @@ class EntitySeeder extends Seeder
                 'empty' => 'Nos premières réalisations arrivent bientôt. En attendant, parlez-nous de votre projet.',
             ],
             'sections' => ['ai' => ['title' => 'ILMAAN et l’IA', 'text' => 'Nous utilisons l’IA pour explorer plus d’idées et gagner du temps. Chaque création est pensée, choisie et validée par nos designers.']],
-            'contacts' => ['email' => 'contact.ilmaancreative@gmail.com', 'phones' => ['+225 01 73 34 63 78', '+225 01 42 51 23 47'], 'whatsapp' => null], // whatsapp: Q19
+            'contacts' => ['email' => 'contact.ilmaancreative@gmail.com', 'phones' => ['+225 01 73 34 63 78', '+225 01 42 51 23 47'], 'whatsapp' => '+225 07 16 64 05 78'], // whatsapp: confirmed by the owner 06/12/2026 (Q19)
             'footer' => [
                 'about' => 'Direction artistique, identité visuelle, design graphique, communication digitale et événementielle, motion design et web design.',
                 'columns' => [['title' => 'Creative', 'links' => [
