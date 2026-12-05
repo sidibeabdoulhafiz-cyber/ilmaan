@@ -1,7 +1,10 @@
 @php
     // Hero facts, only from real data (never invented figures).
     $stats = [];
-    if (isset($packs) && $packs->isNotEmpty()) {
+    $packCategoryCount = isset($packs) ? $packs->pluck('pack_category_id')->unique()->count() : 0;
+    if (isset($packs) && $packs->isNotEmpty() && $packCategoryCount > 1) {
+        $stats[(string) ($settings->get('packs_section.label') ?: 'Packs')] = $packs->count().' packs dans '.$packCategoryCount.' domaines';
+    } elseif (isset($packs) && $packs->isNotEmpty()) {
         $stats[(string) ($settings->get('packs_section.label') ?: 'Packs')] = $packs->count().' niveaux, de '.$packs->first()->name.' à '.$packs->last()->name;
         $delays = $packs->pluck('delivery_label')->filter();
         if ($delays->count() > 1) {

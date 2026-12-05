@@ -143,7 +143,7 @@ class BriefWizard extends Component
             'total' => count($visible),
             'summary' => $this->reviewing ? BriefSummary::sections($brief->setRelation('answers', $brief->answers()->with('question')->get())) : [],
             'missing' => $this->reviewing ? BriefSummary::missing($brief, $this->answers) : [],
-            'packs' => Pack::query()->published()->where('entity_id', $brief->entity_id)->pluck('name', 'id'),
+            'packs' => Pack::query()->published()->where('entity_id', $brief->entity_id)->forBriefTemplate($brief->brief_template_id)->pluck('name', 'id'),
         ]);
     }
 

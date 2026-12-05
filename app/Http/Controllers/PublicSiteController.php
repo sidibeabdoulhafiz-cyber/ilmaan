@@ -34,7 +34,7 @@ class PublicSiteController extends Controller
             'settings' => new EntitySettings($entity),
             'entities' => Entity::query()->publiclyListed()->get(),
             'portal' => $this->current->portal(),
-            'packs' => Pack::query()->published()->where('entity_id', $entity->id)->get(),
+            'packs' => Pack::query()->published()->where('entity_id', $entity->id)->with('category', 'entity')->get(),
             'portfolioItems' => PortfolioItem::query()->published()->where('entity_id', $entity->id)
                 ->with('cover', 'entity')->withCount('reactions')->limit(6)->get(),
         ]);
@@ -43,7 +43,7 @@ class PublicSiteController extends Controller
     public function pack(Request $request, string $entitySlug, string $packSlug): View
     {
         $entity = $this->current->fromRequest($request, $entitySlug);
-        $pack = Pack::query()->published()->where('entity_id', $entity->id)->where('slug', $packSlug)->with('options')->firstOrFail();
+        $pack = Pack::query()->published()->where('entity_id', $entity->id)->where('slug', $packSlug)->with('options', 'category')->firstOrFail();
 
         return view('public.pack', [
             'entity' => $entity,

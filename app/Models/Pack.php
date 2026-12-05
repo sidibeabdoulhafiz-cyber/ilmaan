@@ -25,15 +25,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property TrackingMode $tracking_mode
  * @property bool $is_featured
  * @property bool $is_published
+ * @property int|null $pack_category_id
+ * @property string|null $volume_label
+ * @property-read PackCategory|null $category
  * @property string|null $seo_title
  * @property string|null $seo_description
  */
 class Pack extends Model
 {
     protected $fillable = [
-        'entity_id', 'name', 'slug', 'tagline', 'description', 'features', 'price', 'delivery_label',
+        'entity_id', 'pack_category_id', 'name', 'slug', 'tagline', 'description', 'features', 'price', 'delivery_label',
         'delivery_days', 'logo_proposals', 'revisions_included', 'extra_revision_price', 'tracking_mode',
-        'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description',
+        'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description', 'volume_label',
     ];
 
     protected static function booted(): void
@@ -67,6 +70,25 @@ class Pack extends Model
     public function entity(): BelongsTo
     {
         return $this->belongsTo(Entity::class);
+    }
+
+    /** @return BelongsTo<PackCategory, $this> */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(PackCategory::class, 'pack_category_id');
+    }
+
+    /**
+     * Packs offered with a brief questionnaire: those of the categories linked to it, or all when it has none.
+     *
+     * @param  Builder<Pack>  $query
+     */
+    public function scopeForBriefTemplate(Builder $query, int $briefTemplateId): void
+    {
+        $categoryIds = PackCategory::query()
+            ->whereHas('briefTemplates', fn (Builder $q) => $q->whereKey($briefTemplateId))->pluck('id');
+
+        $query->when($categoryIds->isNotEmpty(), fn (Builder $q) => $q->whereIn('pack_category_id', $categoryIds));
     }
 
     /** @return HasMany<PackOption, $this> */

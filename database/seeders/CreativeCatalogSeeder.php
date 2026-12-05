@@ -4,8 +4,10 @@ namespace Database\Seeders;
 
 use App\Enums\TrackingMode;
 use App\Models\AppSetting;
+use App\Models\BriefTemplate;
 use App\Models\Entity;
 use App\Models\Pack;
+use App\Models\PackCategory;
 use Illuminate\Database\Seeder;
 
 /**
@@ -28,8 +30,12 @@ class CreativeCatalogSeeder extends Seeder
             ['Signature', 'signature', 'Un système de marque complet, avec accompagnement.', '5 à 8 semaines', 40, 3, 3], // revisions to confirm (Q26)
         ];
 
+        $branding = $this->category($creative, 'branding', 'Branding et identité visuelle', 'Quatre niveaux d’accompagnement pour votre marque.', 0,
+            ['logo', 'charte-graphique', 'identite-complete']);
+
         foreach ($packs as $i => [$name, $slug, $tagline, $delivery, $days, $logos, $revisions]) {
             Pack::query()->updateOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
+                'pack_category_id' => $branding->id,
                 'name' => $name,
                 'tagline' => $tagline,
                 'features' => null, // detailed deliverables: TODO(owner) Q03
@@ -40,6 +46,44 @@ class CreativeCatalogSeeder extends Seeder
                 'revisions_included' => $revisions,
                 'tracking_mode' => TrackingMode::LightPreview,
                 'is_featured' => $slug === 'essentiel',
+                'is_published' => true,
+                'sort_order' => $i,
+            ]);
+        }
+
+        // Owner's "Packs infographie spécial tournoi" visual (05/12/2026): names, prices, contents and volumes as given.
+        // Delivery time not given (left empty); revisions: CDC 6.3 default, to confirm (Q43).
+        $tournament = $this->category($creative, 'tournoi', 'Infographie spécial tournoi', 'Choisissez le pack adapté à votre tournoi.', 1, ['tournoi']);
+        $tournamentPacks = [
+            ['Starter', 'tournoi-starter', 70000, '15 créations maximum', [
+                'Affiche officielle du tournoi', 'Affiche de lancement (match d’ouverture)', 'Poules du tournoi',
+                '5 visuels importants au choix du promoteur',
+            ]],
+            ['Dynamique', 'tournoi-dynamique', 150000, '60 créations maximum', [
+                'Affiche officielle du tournoi', 'Affiche de lancement (match d’ouverture)', 'Poules du tournoi',
+                'Poules et calendrier des matchs de poules', 'Classement des poules', '10 visuels importants au choix du promoteur',
+            ]],
+            ['Premium', 'tournoi-premium', 300000, '100 créations maximum', [
+                'Affiche officielle du tournoi', 'Affiche de lancement (match d’ouverture)', '10 visuels sponsors', 'Poules du tournoi',
+                'Poules et calendrier des matchs de poules', 'Classement des poules', '16 fiches équipes',
+                'Visuels pour chaque journée et la finale', '5 visuels importants au choix du promoteur',
+            ]],
+            ['Royal', 'tournoi-royal', 500000, '150 créations maximum', [
+                'Logo du tournoi (création et version vectorisée)', 'Affiche officielle du tournoi', 'Affiche de lancement (match d’ouverture)',
+                'Visuels sponsors', 'Poules du tournoi', 'Classement des poules', '10 visuels importants au choix du promoteur',
+                'Fiches équipes et fiches joueurs stars', 'Visuels pour tous les matchs du tournoi', 'Teaser vidéo animé',
+                'Visuels de la cérémonie des trophées et des prix individuels', 'Bonus : maquette de t-shirts ou de trophées',
+            ]],
+        ];
+        foreach ($tournamentPacks as $i => [$name, $slug, $price, $volume, $features]) {
+            Pack::query()->updateOrCreate(['entity_id' => $creative->id, 'slug' => $slug], [
+                'pack_category_id' => $tournament->id,
+                'name' => $name,
+                'tagline' => null,
+                'features' => $features,
+                'volume_label' => $volume,
+                'price' => $price,
+                'tracking_mode' => TrackingMode::LightPreview,
                 'is_published' => true,
                 'sort_order' => $i,
             ]);
@@ -63,8 +107,10 @@ class CreativeCatalogSeeder extends Seeder
             ],
             'packs_section' => [
                 'label' => 'Packs',
-                'title' => 'Branding et identité visuelle',
-                'title_accent' => 'quatre niveaux d’accompagnement',
+                'title' => 'Nos packs',
+                'title_accent' => 'pour chaque type de projet',
+                'volume' => 'Volume',
+                'other' => 'Autres packs',
                 'price_on_quote' => 'Tarif sur devis',
                 'delivery' => 'Délai',
                 'logos' => 'Logo',
@@ -79,5 +125,19 @@ class CreativeCatalogSeeder extends Seeder
         foreach ($settings as $key => $value) {
             AppSetting::query()->updateOrCreate(['entity_id' => $creative->id, 'key' => $key], ['group' => 'content', 'value' => $value]);
         }
+    }
+
+    /** @param  array<int, string>  $briefSlugs  questionnaires offered after choosing a pack of this category */
+    private function category(Entity $entity, string $slug, string $name, string $tagline, int $order, array $briefSlugs): PackCategory
+    {
+        $category = PackCategory::query()->updateOrCreate(
+            ['entity_id' => $entity->id, 'slug' => $slug],
+            ['name' => $name, 'tagline' => $tagline, 'sort_order' => $order],
+        );
+        $category->briefTemplates()->syncWithoutDetaching(
+            BriefTemplate::query()->where('entity_id', $entity->id)->whereIn('slug', $briefSlugs)->pluck('id'),
+        );
+
+        return $category;
     }
 }
