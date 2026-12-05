@@ -18,17 +18,13 @@ return new class extends Migration
                 continue; // Already sent briefs keep the questions they were answered with.
             }
             DB::transaction(function () use ($template): void {
-                $wanted = BriefTemplateSeeder::tournamentQuestions();
+                $wanted = BriefTemplateSeeder::templates()['tournoi'][3];
                 $names = array_column($wanted, 2);
                 $obsolete = $template->questions()->whereNotIn('name', $names)->pluck('id');
                 DB::table('brief_answers')->whereIn('brief_question_id', $obsolete)->delete();
                 DB::table('brief_questions')->whereIn('id', $obsolete)->delete();
                 foreach ($wanted as $order => $q) {
-                    $template->questions()->updateOrCreate(['name' => $q[2]], [
-                        'section' => $q[0], 'type' => $q[1], 'label' => $q[3],
-                        'is_required' => $q[4], 'help' => $q[5] ?? null, 'options' => $q[6] ?? null,
-                        'example' => $q[7] ?? null, 'conditions' => $q[8] ?? null, 'sort_order' => $order,
-                    ]);
+                    $template->questions()->updateOrCreate(['name' => $q[2]], BriefTemplateSeeder::attributes($q, $order));
                 }
             });
         }

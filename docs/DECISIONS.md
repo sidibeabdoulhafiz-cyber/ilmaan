@@ -106,3 +106,11 @@ Le propriétaire a fourni les couleurs d'ILMAAN et de ses entités : bleu, vert 
 Combinaisons (couleur principale / couleur d'accent) : ILMAAN bleu / orange, Creative orange / vert, Academy vert / orange, Sawa orange / vert (choix du propriétaire), Soft bleu / vert. Sur fond clair, l'accent est assombri pour rester lisible (orange `#a35a00`, vert `#2b7a24`). Sur l'orange et le vert, le texte des boutons est foncé. Le fond secondaire passe du beige à un gris clair (`#f4f5f7`).
 
 Le bandeau fin aux trois couleurs essayé en haut des pages a été retiré à la demande du propriétaire. L'en-tête de chaque entité reçoit le fond « aurora » dans sa couleur principale. Une palette déjà modifiée dans l'admin n'est pas touchée par la migration.
+
+## D025 — Briefs courts (05/12/2026)
+
+À la demande du propriétaire, chaque questionnaire ne garde que l'essentiel. Questionnaires de marque (logo, charte, identité) : nom, activité et clientèle, questions propres au besoin, style, couleurs, pack, délai, puis une question libre « Autre chose à nous dire ? » (références, liens, contraintes). Tournoi : nom, discipline, dates et lieu, logo du tournoi, sponsors, pack, délai, question libre.
+
+Quand le client vient d'un pack, le pack et le budget ne sont pas redemandés. Un questionnaire avec lequel un brief a déjà été envoyé n'est pas modifié par la migration : les réponses envoyées restent lisibles.
+
+Le brief logo depuis un pack compte 8 à 9 questions, et le brief tournoi depuis un pack 7 à 8 (au lieu d'environ 20).
