@@ -65,9 +65,12 @@
 <body class="min-h-full bg-surface text-ink antialiased">
     <a href="#contenu" class="skip-link">{{ $settings->get('labels.skip_link', 'Aller au contenu') }}</a>
 
+    @php $announcements = \App\Support\Announcements::for($entity, request()); @endphp
+    @include('partials.announcements', ['place' => 'top'])
     @include('partials.header')
 
     <main id="contenu" tabindex="-1">
+        @include('partials.announcements', ['place' => 'hero'])
         {{ $slot }}
     </main>
 
@@ -89,6 +92,7 @@
             items.forEach((el) => io.observe(el));
         })();
     </script>
+    @include('partials.announcements', ['place' => 'end'])
     @include('partials.busy-forms')
     @stack('scripts')
 </body>

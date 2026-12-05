@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Announcements;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,10 +24,12 @@ class SecurityHeaders
         $headers->remove('X-Powered-By');
         $headers->remove('Server');
         $headers->set('X-Content-Type-Options', 'nosniff');
-        $headers->set('X-Frame-Options', 'DENY');
+        // The announcement preview (signed link) is framed by the admin's own preview page; nothing else may be framed.
+        $framable = Announcements::isPreview($request);
+        $headers->set('X-Frame-Options', $framable ? 'SAMEORIGIN' : 'DENY');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
-        $headers->set('Content-Security-Policy', $this->csp());
+        $headers->set('Content-Security-Policy', $this->csp($framable));
 
         if (! app()->isProduction()) {
             $headers->set('X-Robots-Tag', 'noindex, nofollow'); // recette and local copies stay out of search results
@@ -39,7 +42,7 @@ class SecurityHeaders
         return $response;
     }
 
-    private function csp(): string
+    private function csp(bool $framable = false): string
     {
         // Livewire and Alpine need inline scripts and eval; tightened with nonces in a later phase.
         $dev = app()->environment('local') ? ' http://localhost:5173 ws://localhost:5173 http://127.0.0.1:5173 ws://127.0.0.1:5173' : '';
@@ -51,7 +54,7 @@ class SecurityHeaders
             "img-src 'self' data: blob:",
             "font-src 'self' data:",
             "connect-src 'self'".$dev,
-            "frame-ancestors 'none'",
+            $framable ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'".$this->checkoutOrigins(),
             "object-src 'none'",

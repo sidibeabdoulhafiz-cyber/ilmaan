@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\LegalPageKey;
+use App\Http\Controllers\Admin\AnnouncementPreviewController;
 use App\Http\Controllers\Admin\FormFileController;
 use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\BillingController;
@@ -57,6 +58,8 @@ Route::middleware('auth:web')->group(function () {
         ->middleware('throttle:30,1')->name('client.payments.return');
 });
 
+Route::get('/admin/annonces/{announcement}/apercu', AnnouncementPreviewController::class)
+    ->middleware('auth:staff')->name('admin.announcements.preview');
 Route::get('/admin/demandes/{submission}/fichier/{field}', FormFileController::class)
     ->middleware('auth:staff')->where('field', '[a-z0-9_]+')->name('admin.form-files');
 
