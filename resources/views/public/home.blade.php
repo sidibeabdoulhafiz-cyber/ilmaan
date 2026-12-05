@@ -17,6 +17,9 @@
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal">
     @include('partials.hero', ['stats' => $stats])
+    @if ($settings->get('logo_band.position') === 'after_hero')
+        @include('partials.logo-band')
+    @endif
 
     @if ($entity->is_portal)
         <section class="section container-page" aria-labelledby="entities-title">
@@ -64,6 +67,10 @@
                 <p class="text-xl leading-relaxed text-ink-soft lg:col-span-6 lg:col-start-7 sm:text-2xl sm:leading-snug">{{ $ai['text'] ?? '' }}</p>
             </div>
         </section>
+    @endif
+
+    @if ($settings->get('logo_band.position') !== 'after_hero')
+        @include('partials.logo-band')
     @endif
 
     @include('sections.contact')
