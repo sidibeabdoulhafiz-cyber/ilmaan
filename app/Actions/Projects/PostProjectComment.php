@@ -18,9 +18,9 @@ class PostProjectComment
         $excerpt = Str::limit($comment->body, 200);
 
         if ($fromTeam) {
-            $project->client->notify(new ProjectMessage('comment', 'Nouveau message sur votre projet '.$project->number, ['« '.$excerpt.' »'], 'Répondre', route('client.projects.show', $project).'#messages'));
+            $project->client->notify(new ProjectMessage('comment', __('emails.comment_subject', ['number' => $project->number]), ['« '.$excerpt.' »'], __('emails.comment_action'), route('client.projects.show', $project).'#messages'));
         } else {
-            Notification::send(ProjectTeam::of($project), new ProjectMessage('comment', 'Message du client — '.$project->number, [$author->name.' : « '.$excerpt.' »'], 'Ouvrir le projet', url('/admin/projects/'.$project->id)));
+            Notification::send(ProjectTeam::of($project), new ProjectMessage('comment', __('emails.comment_team_subject', ['number' => $project->number]), [$author->name.' : « '.$excerpt.' »'], __('emails.open_project'), url('/admin/projects/'.$project->id)));
         }
 
         return $comment;

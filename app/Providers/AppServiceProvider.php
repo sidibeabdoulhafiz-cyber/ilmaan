@@ -8,6 +8,8 @@ use App\Models\LegalPageVersion;
 use App\Models\Role;
 use App\Models\User;
 use App\Policies\RolePolicy;
+use App\Support\UiTextLoader;
+use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -16,7 +18,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Interface texts reworded in the admin override the language files.
+        $this->app->extend('translation.loader', fn (Loader $loader): Loader => new UiTextLoader($loader));
     }
 
     public function boot(): void

@@ -1,9 +1,9 @@
 <x-layouts.client :title="$brief->template->name" active="/espace/briefs">
-    <a href="{{ route('client.briefs') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink"><x-ui.icon name="arrow-left" />Mes briefs</a>
+    <a href="{{ route('client.briefs') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink"><x-ui.icon name="arrow-left" />{{ __('client.briefs_title') }}</a>
     <header class="flex flex-wrap items-end justify-between gap-3">
         <div>
             <h1 class="text-3xl font-bold tracking-tight">{{ $brief->template->name }}</h1>
-            @if ($brief->pack)<p class="mt-1 text-muted">Pack : {{ $brief->pack->name }}</p>@endif
+            @if ($brief->pack)<p class="mt-1 text-muted">{{ __('client.brief_pack', ['name' => $brief->pack->name]) }}</p>@endif
         </div>
         @unless ($brief->isEditable())<x-ui.status :status="$brief->status" />@endunless
     </header>
@@ -11,7 +11,7 @@
     @if ($brief->isEditable())
         <livewire:brief-wizard :brief="$brief" />
     @else
-        @if ($brief->submitted_at)<p class="text-sm text-muted">Envoyé le {{ $brief->submitted_at->format('d/m/Y') }}. Nous revenons vers vous rapidement.</p>@endif
+        @if ($brief->submitted_at)<p class="text-sm text-muted">{{ __('client.brief_sent', ['date' => $brief->submitted_at->format('d/m/Y')]) }}</p>@endif
         @foreach ($summary as $section => $items)
             <section class="card" aria-label="{{ $section }}">
                 <h2 class="eyebrow">{{ $section }}</h2>
@@ -22,6 +22,6 @@
                 </dl>
             </section>
         @endforeach
-        <a href="{{ route('client.briefs.pdf', $brief) }}" class="btn btn-outline justify-self-start"><x-ui.icon name="download" />Télécharger la synthèse (PDF)</a>
+        <a href="{{ route('client.briefs.pdf', $brief) }}" class="btn btn-outline justify-self-start"><x-ui.icon name="download" />{{ __('client.brief_pdf') }}</a>
     @endif
 </x-layouts.client>

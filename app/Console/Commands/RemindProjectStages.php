@@ -28,9 +28,9 @@ class RemindProjectStages extends Command
                     }
                     $stage->project->client->notify(new ProjectMessage(
                         'reminder',
-                        'Rappel : votre avis est attendu ('.$stage->project->number.')',
-                        ['L’étape « '.$stage->label().' » de votre projet « '.$stage->project->title.' » attend toujours votre réponse.'],
-                        'Voir et donner mon avis',
+                        __('emails.reminder_subject', ['number' => $stage->project->number]),
+                        [__('emails.reminder_line', ['stage' => $stage->label(), 'title' => $stage->project->title])],
+                        __('emails.review_action'),
                         $stage->validationUrl(),
                     ));
                     $stage->forceFill(['reminded_at' => now()])->save();

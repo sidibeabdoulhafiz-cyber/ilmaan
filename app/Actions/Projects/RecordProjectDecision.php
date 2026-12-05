@@ -51,14 +51,14 @@ class RecordProjectDecision
         });
 
         $project = $stage->project->refresh();
-        $lines = [$authorName.' : '.$type->label().' — étape « '.$stage->label().' » ('.$channel->label().').'];
+        $lines = [__('emails.decision_line', ['author' => $authorName, 'decision' => $type->label(), 'stage' => $stage->label(), 'channel' => $channel->label()])];
         if ($decision->comment !== null) {
             $lines[] = '« '.$decision->comment.' »';
         }
         if ($type->consumesRevision() && $project->revisionsUsed() > $project->revisions_included) {
-            $lines[] = 'Attention : les révisions incluses dans le pack sont dépassées ('.$project->revisionsUsed().' / '.$project->revisions_included.').';
+            $lines[] = __('emails.decision_over', ['used' => $project->revisionsUsed(), 'included' => $project->revisions_included]);
         }
-        Notification::send(ProjectTeam::of($project), new ProjectMessage('decision', 'Projet '.$project->number.' : '.$type->label(), $lines, 'Ouvrir le projet', url('/admin/projects/'.$project->id)));
+        Notification::send(ProjectTeam::of($project), new ProjectMessage('decision', __('emails.decision_subject', ['number' => $project->number, 'decision' => $type->label()]), $lines, __('emails.open_project'), url('/admin/projects/'.$project->id)));
 
         return $decision;
     }

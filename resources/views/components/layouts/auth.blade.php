@@ -17,7 +17,7 @@
     <div class="grid min-h-dvh lg:grid-cols-2">
         {{-- Brand panel (desktop): the signature, not a stock illustration. --}}
         <aside class="hero hero--aurora hidden flex-col justify-between p-12 lg:flex" aria-hidden="true">
-            <span class="flex items-center gap-2.5"><span class="brand-mark bg-white text-ink">ilm</span><span class="font-bold">ILMAAN</span></span>
+            <span class="flex items-center gap-2.5"><span class="font-bold">ILMAAN</span></span>
             <p class="max-w-md text-3xl leading-tight font-bold tracking-tight">{{ $settings?->get('signature') ?: 'ILMAAN' }}</p>
             <p class="text-sm text-white/50">{{ $settings?->get('labels.group_switcher', 'Groupe ILMAAN') }}</p>
         </aside>

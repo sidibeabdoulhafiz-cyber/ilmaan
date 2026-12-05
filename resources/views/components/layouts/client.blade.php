@@ -26,7 +26,6 @@
         {{-- Desktop: persistent side navigation. Mobile: bottom bar (thumb reach). --}}
         <aside class="hidden border-r border-line bg-surface md:flex md:flex-col">
             <a href="{{ url('/') }}" class="flex min-h-[4.25rem] items-center gap-2.5 px-6">
-                <span class="brand-mark" aria-hidden="true">ilm</span>
                 <span class="leading-none"><span class="block text-[0.95rem] font-bold">{{ $settings->get('header.logo_text', $entity->name) }}</span><span class="block text-xs text-muted">{{ $account }}</span></span>
             </a>
             <nav class="side-nav grid gap-1 px-3 pt-4" aria-label="{{ $account }}">
@@ -45,7 +44,7 @@
         <div class="min-w-0 pb-24 md:pb-0">
             <header class="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md md:hidden">
                 <div class="flex min-h-14 items-center justify-between px-5">
-                    <a href="{{ url('/') }}" class="flex items-center gap-2"><span class="brand-mark size-8" aria-hidden="true">ilm</span><span class="font-bold">{{ $account }}</span></a>
+                    <a href="{{ url('/') }}" class="flex items-center gap-2"><span class="font-bold">{{ $account }}</span></a>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-ghost btn-sm -mr-2" aria-label="{{ __('auth_ui.logout') }}"><x-ui.icon name="logout" class="size-5" /></button></form>
                 </div>
             </header>

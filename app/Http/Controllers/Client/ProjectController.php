@@ -53,7 +53,7 @@ class ProjectController extends Controller
         $user = $request->user();
         $record($stage, ProjectDecisionType::from($data['decision']), DecisionChannel::Platform, $data['comment'] ?? null, $user->name, $user);
 
-        return redirect()->route('client.projects.show', $project)->with('status', 'Merci, votre réponse est enregistrée.');
+        return redirect()->route('client.projects.show', $project)->with('status', __('client.answer_saved'));
     }
 
     public function comment(Request $request, Project $project, PostProjectComment $post): RedirectResponse
@@ -65,7 +65,7 @@ class ProjectController extends Controller
         $user = $request->user();
         $post($project, $user, $data['body'], fromTeam: false);
 
-        return redirect()->to(route('client.projects.show', $project).'#messages')->with('status', 'Message envoyé.');
+        return redirect()->to(route('client.projects.show', $project).'#messages')->with('status', __('client.message_sent'));
     }
 
     public function preview(Project $project, ProjectStage $stage): Response

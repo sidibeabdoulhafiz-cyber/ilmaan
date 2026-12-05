@@ -25,7 +25,7 @@ class FormSubmitted extends Notification implements ShouldQueue
     {
         $form = $this->submission->form;
         $mail = (new MailMessage)
-            ->subject('Nouvelle demande : '.$form->name)
+            ->subject(__('emails.form_subject', ['form' => $form->name]))
             ->line($form->request_type->label().' — '.$form->entity->name);
 
         foreach ($form->fields as $field) {
@@ -34,9 +34,9 @@ class FormSubmitted extends Notification implements ShouldQueue
             }
         }
         if ($form->sla_hours) {
-            $mail->line('Délai de réponse visé : '.$form->sla_hours.' h.');
+            $mail->line(__('emails.form_sla', ['hours' => $form->sla_hours]));
         }
 
-        return $mail->action('Ouvrir dans l’admin', url('/admin/form-submissions/'.$this->submission->id));
+        return $mail->action(__('emails.form_action'), url('/admin/form-submissions/'.$this->submission->id));
     }
 }

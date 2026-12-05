@@ -1,4 +1,4 @@
 @extends('errors.minimal')
 
-@section('title', 'Maintenance en cours')
-@section('message', 'Le site revient très vite.')
+@section('title', __('errors.503_title'))
+@section('message', __('errors.503_message'))

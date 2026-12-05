@@ -27,8 +27,6 @@
         <a href="{{ url($entity->publicPath()) }}" class="flex shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
             @if ($logo = $settings->get('header.logo'))
                 <img src="{{ $logo }}" alt="" width="36" height="36" class="h-9 w-auto">
-            @else
-                <span class="brand-mark" aria-hidden="true">ilm</span>
             @endif
             <span class="leading-none">
                 <span class="block text-[0.95rem] font-bold tracking-tight">{{ \Illuminate\Support\Str::before($logoText, ' ') ?: $logoText }}</span>

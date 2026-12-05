@@ -32,7 +32,7 @@ class ProjectValidationController extends Controller
         $client = $stage->project->client;
         $record($stage, ProjectDecisionType::from($data['decision']), DecisionChannel::Link, $data['comment'] ?? null, $client->name);
 
-        return redirect()->to($request->fullUrl())->with('status', 'Merci, votre réponse est enregistrée.');
+        return redirect()->to($request->fullUrl())->with('status', __('client.answer_saved'));
     }
 
     public function preview(ProjectStage $stage): Response

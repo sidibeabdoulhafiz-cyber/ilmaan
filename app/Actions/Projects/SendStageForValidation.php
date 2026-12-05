@@ -40,9 +40,9 @@ class SendStageForValidation
             $project = $stage->project;
             $project->client->notify(new ProjectMessage(
                 'awaiting_client',
-                'Votre avis est attendu : '.$stage->label().' ('.$project->number.')',
-                ['L’étape « '.$stage->label().' » de votre projet « '.$project->title.' » est prête.', 'Ouvrez le lien pour valider ou demander une modification. Aucune connexion n’est nécessaire.'],
-                'Voir et donner mon avis',
+                __('emails.review_subject', ['stage' => $stage->label(), 'number' => $project->number]),
+                [__('emails.review_line', ['stage' => $stage->label(), 'title' => $project->title]), __('emails.review_help')],
+                __('emails.review_action'),
                 $url,
             ));
         }

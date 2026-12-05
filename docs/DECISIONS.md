@@ -90,3 +90,11 @@ Les liens n'acceptent qu'un chemin du site, une ancre, https, mailto ou tel. Les
 Les données de départ (seeders) ne remplacent plus jamais une valeur modifiée dans l'admin : `firstOrCreate` au lieu de `updateOrCreate`. L'ancien éditeur JSON reste disponible sous « Réglages avancés », réservé à l'administrateur.
 
 Restent dans le code : les textes de l'espace client et des pages de connexion (fichiers de langue), les emails et les messages d'erreur.
+
+## D023 — Textes de l'interface modifiables (connexion, espace client, emails, erreurs) (05/12/2026)
+
+Les textes de la connexion, de l'espace client, du lien de validation, des emails et des pages d'erreur sont dans les fichiers de langue `lang/fr` (`auth_ui`, `auth`, `passwords`, `client`, `emails`, `errors`). La page admin « Groupe › Textes de l'interface » permet de les reformuler. Elle est réservée aux comptes qui ont `settings.update` et accès à toutes les entités.
+
+Les reformulations sont stockées dans le réglage global `ui_texts` et appliquées par-dessus les fichiers de langue. Un champ vide rend le texte d'origine. Les mots en `:mot` (nom, numéro, montant…) sont remplis automatiquement : l'admin refuse un texte qui en perd ou en invente un. Les messages de validation des formulaires restent hors de cette page.
+
+ILMAAN n'a pas de logo : la pastille « ilm » est retirée. Un logo image peut toujours être ajouté par entité dans « Contenus du site ».
