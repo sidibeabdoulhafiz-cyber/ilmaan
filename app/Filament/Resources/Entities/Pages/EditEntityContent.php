@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
- * CDC 6: the site content of one entity (header, home, sections, footer, contacts, SEO, colours, texts),
+ * CDC 6: the site content of one entity (header, home, sections, footer, social links, SEO, colours, texts),
  * saved into its settings. Keys the form does not show are kept as they are.
  */
 class EditEntityContent extends EditRecord

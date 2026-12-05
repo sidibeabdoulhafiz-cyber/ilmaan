@@ -83,6 +83,27 @@ class EntitySettings
         Cache::forever(self::VERSION_KEY, (int) Cache::get(self::VERSION_KEY, 1) + 1);
     }
 
+    /**
+     * The entity's contacts, each empty field taken from the group's.
+     *
+     * @param  array<array-key, mixed>  $own
+     * @param  array<array-key, mixed>  $group
+     * @return array<array-key, mixed>
+     */
+    private static function fillBlanks(array $own, array $group): array
+    {
+        foreach ($group as $key => $fallback) {
+            $value = $own[$key] ?? null;
+            if (is_array($value) && is_array($fallback) && ! array_is_list($value)) {
+                $own[$key] = self::fillBlanks($value, $fallback);
+            } elseif ($value === null || $value === '' || $value === []) {
+                $own[$key] = $fallback;
+            }
+        }
+
+        return $own;
+    }
+
     /** @return array<string, mixed> */
     private static function load(Entity $entity): array
     {
@@ -95,7 +116,10 @@ class EntitySettings
             ->get(['key', 'value']);
 
         foreach ($rows as $row) {
-            Arr::set($values, $row->key, $row->value);
+            $value = $row->key === 'contacts' && is_array($row->value) && is_array($values['contacts'] ?? null)
+                ? self::fillBlanks($row->value, $values['contacts'])
+                : $row->value;
+            Arr::set($values, $row->key, $value);
         }
 
         return $values;

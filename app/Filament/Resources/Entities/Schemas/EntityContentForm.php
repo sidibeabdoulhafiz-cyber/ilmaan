@@ -19,6 +19,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Text;
 use Filament\Schemas\Schema;
 
 /**
@@ -28,7 +29,7 @@ use Filament\Schemas\Schema;
 final class EntityContentForm
 {
     /** Settings stored per entity. */
-    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'footer', 'contacts', 'socials', 'seo', 'theme', 'texts'];
+    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects'];
@@ -178,23 +179,8 @@ final class EntityContentForm
 
     private static function contacts(): Tab
     {
-        return Tab::make('Contacts et réseaux')->schema([
-            Grid::make(2)->schema([
-                TextInput::make('contacts.email')->label('Email')->email()->maxLength(190),
-                TextInput::make('contacts.whatsapp')->label('Numéro WhatsApp')->tel()->maxLength(30)->placeholder('+225 07 00 00 00 00'),
-                TagsInput::make('contacts.phones')->label('Téléphones')->placeholder('Ajouter un numéro')->columnSpanFull(),
-            ]),
-            Fieldset::make('Adresse (référencement local)')->schema([
-                TextInput::make('contacts.address.street')->label('Rue, quartier')->maxLength(190),
-                TextInput::make('contacts.address.city')->label('Ville')->maxLength(80)->placeholder('Abidjan'),
-                TextInput::make('contacts.address.country')->label('Code pays')->maxLength(2)->placeholder('CI'),
-                // Opening hours, picked in plain words; Google reads them (local SEO, CDC 5).
-                Select::make('contacts.hours.days')->label('Jours d’ouverture')->placeholder('Non renseigné')
-                    ->options(['Mo-Fr' => 'Du lundi au vendredi', 'Mo-Sa' => 'Du lundi au samedi', 'Mo-Su' => 'Tous les jours']),
-                Select::make('contacts.hours.opens')->label('Ouverture')->options(self::hours())->placeholder('—'),
-                Select::make('contacts.hours.closes')->label('Fermeture')->options(self::hours())->placeholder('—'),
-                TextInput::make('contacts.map_url')->label('Lien vers la carte')->url()->maxLength(500)->columnSpanFull(),
-            ])->columns(2),
+        return Tab::make('Réseaux sociaux')->schema([
+            Text::make('Email, téléphones, WhatsApp, adresse et horaires se modifient dans Contenus › Contacts.'),
             Repeater::make('socials')->label('Réseaux sociaux')->schema([
                 TextInput::make('label')->label('Nom affiché')->required()->maxLength(30)->placeholder('Facebook'),
                 TextInput::make('url')->label('Adresse de la page')->required()->url()->startsWith(['https://'])->maxLength(255),
@@ -278,17 +264,6 @@ final class EntityContentForm
                 TextInput::make('global.projects.link_validity_days')->label('Validité du lien de validation (jours)')->integer()->minValue(1)->maxValue(90),
             ]),
         ]);
-    }
-
-    /** @return array<string, string> "08:00" => "8 h 00", every half hour from 6 h to 22 h. */
-    private static function hours(): array
-    {
-        $hours = [];
-        for ($minutes = 6 * 60; $minutes <= 22 * 60; $minutes += 30) {
-            $hours[sprintf('%02d:%02d', intdiv($minutes, 60), $minutes % 60)] = sprintf('%d h %02d', intdiv($minutes, 60), $minutes % 60);
-        }
-
-        return $hours;
     }
 
     /**
