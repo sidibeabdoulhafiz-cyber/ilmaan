@@ -10,7 +10,7 @@
     </div>
     <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-            <h3 class="text-lg font-semibold tracking-tight"><a href="{{ $item->publicUrl() }}" class="stretched">{{ $item->title }}</a></h3>
+            <h{{ $headingLevel ?? 3 }} class="text-lg font-semibold tracking-tight"><a href="{{ $item->publicUrl() }}" class="stretched">{{ $item->title }}</a></h{{ $headingLevel ?? 3 }}>
             <p class="text-sm text-muted">{{ collect([$item->client_name, $item->category])->filter()->implode(' · ') }}</p>
         </div>
         @if (($item->reactions_count ?? 0) > 0)
