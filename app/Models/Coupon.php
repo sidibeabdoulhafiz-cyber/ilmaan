@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
  * @property bool $first_order_only
  * @property Audience $audience
  * @property int|null $partner_tier_id
+ * @property int|null $user_id
  * @property int|null $max_uses
  * @property int $max_uses_per_client
  * @property Carbon|null $starts_at
@@ -42,7 +43,7 @@ class Coupon extends Model
     protected $attributes = ['audience' => 'all'];
 
     protected $fillable = [
-        'code', 'label', 'entity_id', 'type', 'value', 'free_service', 'min_amount', 'first_order_only', 'audience', 'partner_tier_id',
+        'code', 'label', 'entity_id', 'type', 'value', 'free_service', 'min_amount', 'first_order_only', 'audience', 'partner_tier_id', 'user_id',
         'max_uses', 'max_uses_per_client', 'starts_at', 'ends_at', 'is_active',
     ];
 

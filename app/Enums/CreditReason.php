@@ -9,6 +9,7 @@ enum CreditReason: string
     case InvoicePayment = 'invoice_payment';
     case Expiry = 'expiry';
     case InvoiceCancelled = 'invoice_cancelled';
+    case Loyalty = 'loyalty';
     case Adjustment = 'adjustment';
 
     public function label(): string
@@ -18,6 +19,7 @@ enum CreditReason: string
             self::InvoicePayment => 'Paiement d’une facture',
             self::Expiry => 'Crédit expiré',
             self::InvoiceCancelled => 'Crédit rendu (facture annulée)',
+            self::Loyalty => 'Fidélité : crédit après un paiement',
             self::Adjustment => 'Ajustement par l’équipe',
         };
     }

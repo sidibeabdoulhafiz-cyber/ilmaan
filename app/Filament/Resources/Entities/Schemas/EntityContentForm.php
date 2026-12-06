@@ -33,7 +33,7 @@ final class EntityContentForm
     public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
-    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral'];
+    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty'];
 
     /** Image settings stored as public URLs on the "site" disk. */
     public const IMAGES = ['header.logo', 'seo.share_image'];
@@ -277,6 +277,15 @@ final class EntityContentForm
                     TextInput::make('global.security.code_validity_minutes')->label('Valable pendant (minutes)')->integer()->minValue(1)->maxValue(60)->required(),
                     TextInput::make('global.security.code_max_attempts')->label('Essais permis')->integer()->minValue(1)->maxValue(10)->required(),
                     TextInput::make('global.security.code_sends_per_hour')->label('Envois par heure au plus')->integer()->minValue(1)->maxValue(20)->required(),
+                ]),
+            Section::make('Fidélité')->columns(3)->collapsible()
+                ->description('Chaque avantage s’active séparément.')->schema([
+                    Toggle::make('global.loyalty.cashback_enabled')->label('Crédit après chaque paiement')->columnSpanFull(),
+                    TextInput::make('global.loyalty.cashback_percent')->label('Part du paiement en ligne rendue en crédit')->integer()->minValue(1)->maxValue(100)->suffix('%'),
+                    TextInput::make('global.loyalty.cashback_validity_days')->label('Crédit valable (jours)')->integer()->minValue(1)->maxValue(3650)->placeholder('Sans limite'),
+                    Toggle::make('global.loyalty.birthday_enabled')->label('Offre d’anniversaire (code personnel envoyé par email)')->columnSpanFull(),
+                    TextInput::make('global.loyalty.birthday_percent')->label('Remise d’anniversaire')->integer()->minValue(1)->maxValue(100)->suffix('%'),
+                    TextInput::make('global.loyalty.birthday_validity_days')->label('Code valable (jours)')->integer()->minValue(1)->maxValue(365),
                 ]),
             Section::make('Parrainage')->columns(2)->collapsible()
                 ->description('Les récompenses elles-mêmes se règlent dans Parrainage → Règles de récompense.')->schema([

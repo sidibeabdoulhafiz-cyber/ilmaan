@@ -46,7 +46,7 @@ class PartnerController extends Controller
             'next' => $next,
             'progress' => $next === null ? 100 : (int) floor(100 * ($validated - $floor) / max(1, $next->min_referrals - $floor)),
             'signups' => Referral::query()->where('referrer_id', $user->id)->where('status', '!=', ReferralStatus::Rejected->value)->count(),
-            'earnings' => (int) RewardGrant::query()->where('user_id', $user->id)
+            'earnings' => (int) RewardGrant::query()->where('user_id', $user->id)->whereNotNull('referral_id')
                 ->whereIn('status', [RewardGrantStatus::Acquired->value, RewardGrantStatus::Used->value, RewardGrantStatus::Expired->value])->sum('amount'),
             'tiers' => PartnerTier::query()->orderBy('min_referrals')->get(),
             'materials' => PartnerMaterial::query()->where('is_published', true)->orderBy('sort_order')->orderBy('id')->get(),

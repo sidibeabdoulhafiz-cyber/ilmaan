@@ -18,6 +18,7 @@ final class CouponEligibility
 
         return match (true) {
             ! $coupon->is_active, $coupon->starts_at?->isFuture() === true, $coupon->ends_at?->isPast() === true => 'Ce code n’est pas valable en ce moment.',
+            $coupon->user_id !== null && $coupon->user_id !== $quote->user_id => 'Ce code est personnel.',
             $coupon->audience !== Audience::All && ! PartnerAudience::matches($coupon->audience, $coupon->partner_tier_id, PartnerProfile::activeFor($quote->user_id), exactTier: false) => 'Ce code est réservé à un autre public.',
             $coupon->entity_id !== null && $coupon->entity_id !== $quote->entity_id => 'Ce code ne s’applique pas à cette prestation.',
             $coupon->packs()->exists() && ! $coupon->packs()->whereKey($quote->pack_id)->exists() => 'Ce code ne s’applique pas à ce pack.',

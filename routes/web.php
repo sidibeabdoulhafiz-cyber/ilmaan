@@ -69,7 +69,8 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/projets/{project}/livraison', 'download')->middleware('throttle:20,1')->name('client.projects.download');
     });
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
-    Route::get('/espace/parrainage', ClientReferralController::class)->name('client.referrals');
+    Route::get('/espace/parrainage', [ClientReferralController::class, 'show'])->name('client.referrals');
+    Route::post('/espace/parrainage/anniversaire', [ClientReferralController::class, 'birthday'])->middleware('throttle:10,1')->name('client.birthday');
     Route::get('/espace/partenaire', [PartnerController::class, 'show'])->name('client.partner');
     Route::post('/espace/partenaire', [PartnerController::class, 'apply'])->middleware('throttle:5,1')->name('client.partner.apply');
     Route::controller(ClientProductController::class)->group(function () {

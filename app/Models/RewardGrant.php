@@ -10,12 +10,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
- * A reward earned by one referral (CDC 11.2): pending during the safety delay (or until the team reviews it),
+ * A reward earned by one referral (CDC 11.2), or loyalty credit after a payment (CDC 11.4, no rule nor referral): pending during the safety delay (or until the team reviews it),
  * then acquired as credit, used as it is spent, or expired.
  *
  * @property int $id
- * @property int $reward_rule_id
- * @property int $referral_id
+ * @property int|null $reward_rule_id
+ * @property int|null $referral_id
+ * @property int|null $invoice_id
  * @property int $user_id
  * @property int $amount
  * @property int $remaining
@@ -33,7 +34,7 @@ class RewardGrant extends Model
     /** @use HasFactory<RewardGrantFactory> */
     use HasFactory;
 
-    protected $fillable = ['reward_rule_id', 'referral_id', 'user_id', 'amount', 'remaining', 'status', 'needs_review', 'review_reason', 'available_at', 'acquired_at', 'expires_at', 'reviewed_by', 'reviewed_at'];
+    protected $fillable = ['reward_rule_id', 'referral_id', 'invoice_id', 'user_id', 'amount', 'remaining', 'status', 'needs_review', 'review_reason', 'available_at', 'acquired_at', 'expires_at', 'reviewed_by', 'reviewed_at'];
 
     protected function casts(): array
     {

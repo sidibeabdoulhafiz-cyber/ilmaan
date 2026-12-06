@@ -90,7 +90,7 @@ class RewardGrantResource extends Resource
     /** @return Builder<RewardGrant> */
     public static function getEloquentQuery(): Builder
     {
-        return RewardGrant::query()->with('beneficiary', 'rule', 'referral.referee');
+        return RewardGrant::query()->whereNotNull('referral_id')->with('beneficiary', 'rule', 'referral.referee');
     }
 
     private static function user(): User
