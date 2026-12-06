@@ -23,6 +23,7 @@ use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use App\Support\ReferralSettings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -49,7 +50,7 @@ class DashboardController extends Controller
             'creditBalance' => CreditLedgerEntry::balanceOf($user),
             'referralsOpen' => ReferralSettings::enabled(),
             'briefCount' => Brief::query()->where('user_id', $user->id)->count(),
-            'unpaidTotal' => (int) Invoice::query()->whereBelongsTo($user, 'client')->where('status', InvoiceStatus::Unpaid->value)->sum('amount'),
+            'unpaidTotal' => (int) Invoice::query()->whereBelongsTo($user, 'client')->where('status', InvoiceStatus::Unpaid->value)->sum(DB::raw('amount - credit_used')),
             'nextQuote' => Quote::query()->whereBelongsTo($user, 'client')
                 ->where('status', QuoteStatus::Sent->value)->oldest('id')->first(),
         ]);

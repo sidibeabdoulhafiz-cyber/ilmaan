@@ -49,7 +49,8 @@ class InvoiceResource extends Resource
                 TextColumn::make('entity.name')->label('Entité'),
                 TextColumn::make('quote.number')->label('Devis'),
                 TextColumn::make('kind')->label('Type')->formatStateUsing(fn (InvoiceKind $state): string => $state->label()),
-                TextColumn::make('amount')->label('Montant')->formatStateUsing(fn (int $state): string => Money::fcfa($state)),
+                TextColumn::make('amount')->label('Montant')->formatStateUsing(fn (int $state): string => Money::fcfa($state))
+                    ->description(fn (Invoice $record): ?string => $record->credit_used > 0 ? 'dont crédit '.Money::fcfa($record->credit_used) : null),
                 TextColumn::make('status')->label('Statut')->badge()->formatStateUsing(fn (InvoiceStatus $state): string => $state->label())
                     ->color(fn (InvoiceStatus $state): string => match ($state) {
                         InvoiceStatus::Paid => 'success',

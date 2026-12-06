@@ -13,7 +13,7 @@
             <a href="{{ route('client.projects.show', $stageToReview->project_id) }}" class="btn btn-inverse mt-6">{{ __('client.review_cta') }}<x-ui.icon name="arrow" class="nudge" /></a>
         @elseif ($nextInvoice)
             <p class="mt-3 text-2xl font-semibold tracking-tight">{{ __('client.invoice_due', ['number' => $nextInvoice->number]) }}</p>
-            <p class="mt-1 text-3xl font-bold tabular-nums text-accent">{{ Money::fcfa($nextInvoice->amount) }}</p>
+            <p class="mt-1 text-3xl font-bold tabular-nums text-accent">{{ Money::fcfa($nextInvoice->amountDue()) }}</p>
             <a href="{{ route('client.invoices.show', $nextInvoice) }}" class="btn btn-inverse mt-6">{{ __('client.pay_cta') }}<x-ui.icon name="arrow" class="nudge" /></a>
         @elseif ($draftBrief)
             <p class="mt-3 text-2xl font-semibold tracking-tight">{{ __('client.brief_draft', ['template' => $draftBrief->template->name]) }}</p>

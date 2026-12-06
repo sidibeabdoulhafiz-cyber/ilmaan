@@ -51,6 +51,10 @@
     @endif
 
     <table>
+        @if ($invoice->credit_used > 0)
+            <tr><td>Crédit ILMAAN utilisé</td><td class="right">−{{ Money::fcfa($invoice->credit_used) }}</td></tr>
+            <tr><td>Réglé en ligne</td><td class="right">{{ Money::fcfa($invoice->amountDue()) }}</td></tr>
+        @endif
         <tr class="total"><td>Montant réglé ({{ $invoice->kind->label() }})</td><td class="right">{{ Money::fcfa($invoice->amount) }}</td></tr>
     </table>
     @if ($payment)

@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Client;
 use App\Actions\Billing\AcceptQuote;
 use App\Actions\Billing\ApplyCoupon;
 use App\Actions\Billing\StartPayment;
+use App\Actions\Credit\ApplyCredit;
 use App\Enums\QuoteStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\RememberPromoCode;
+use App\Models\CreditLedgerEntry;
 use App\Models\Invoice;
 use App\Models\Quote;
 use App\Models\User;
+use App\Support\Money;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,13 +36,30 @@ class BillingController extends Controller
         ]);
     }
 
-    public function invoice(Invoice $invoice): View
+    public function invoice(Request $request, Invoice $invoice): View
     {
         Gate::authorize('view', $invoice);
 
+        /** @var User $user */
+        $user = $request->user();
+
         return view('client.billing.invoice', [
             'invoice' => $invoice->load('quote.lines', 'payments', 'entity'),
+            'creditBalance' => CreditLedgerEntry::balanceOf($user),
         ]);
+    }
+
+    /** CDC 11.2: the wallet pays what it can; the rest is paid online. */
+    public function useCredit(Request $request, Invoice $invoice, ApplyCredit $apply): RedirectResponse
+    {
+        Gate::authorize('pay', $invoice);
+
+        /** @var User $user */
+        $user = $request->user();
+        $amount = $apply($invoice, $user);
+
+        return redirect()->route('client.invoices.show', $invoice)
+            ->with('status', __($invoice->isPaid() ? 'client.credit_paid' : 'client.credit_used', ['amount' => Money::fcfa($amount)]));
     }
 
     public function pay(Invoice $invoice, StartPayment $start): RedirectResponse

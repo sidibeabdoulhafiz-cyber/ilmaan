@@ -45,6 +45,7 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/factures', 'index')->name('client.billing');
         Route::get('/espace/factures/{invoice}', 'invoice')->name('client.invoices.show');
         Route::post('/espace/factures/{invoice}/payer', 'pay')->middleware('throttle:10,1')->name('client.invoices.pay');
+        Route::post('/espace/factures/{invoice}/credit', 'useCredit')->middleware('throttle:10,1')->name('client.invoices.credit');
         Route::get('/espace/factures/{invoice}/recu', 'receipt')->name('client.invoices.receipt');
         Route::get('/espace/devis/{quote}', 'quote')->name('client.quotes.show');
         Route::post('/espace/devis/{quote}/accepter', 'accept')->middleware('throttle:10,1')->name('client.quotes.accept');
