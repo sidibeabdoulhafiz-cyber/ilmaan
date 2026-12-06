@@ -19,7 +19,7 @@ beforeEach(function () {
     $this->academy = Entity::where('slug', 'academy')->firstOrFail();
 });
 
-function staff(string $email): User
+function blogAuthor(string $email): User
 {
     Filament::setCurrentPanel(Filament::getPanel('admin'));
     $user = User::where('email', $email)->firstOrFail();
@@ -69,7 +69,7 @@ it('lists the articles and courses in the sitemap', function () {
 
 it('lets an entity manager write, illustrate and publish articles for their entity only', function () {
     Storage::fake('portfolio');
-    staff('creative@ilmaan.test');
+    blogAuthor('creative@ilmaan.test');
 
     livewire(CreatePost::class)->fillForm([
         'entity_id' => $this->creative->id, 'title' => 'Réussir son logo', 'slug' => 'reussir-son-logo', 'body' => 'Un bon logo se lit vite.',
@@ -93,7 +93,7 @@ it('lets an entity manager write, illustrate and publish articles for their enti
 
 it('keeps writers without the publish right from publishing', function () {
     User::factory()->create(['email' => 'editor@ilmaan.test'])->assignRole('editor');
-    staff('editor@ilmaan.test');
+    blogAuthor('editor@ilmaan.test');
     livewire(CreatePost::class)->fillForm(['entity_id' => $this->creative->id, 'title' => 'Idée', 'slug' => 'idee', 'body' => 'Brouillon.', 'is_published' => true])
         ->call('create')->assertHasNoFormErrors();
 

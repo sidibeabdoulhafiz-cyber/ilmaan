@@ -85,5 +85,7 @@
         @include('partials.logo-band')
     @endif
 
+    @include('sections.faq')
+
     @include('sections.contact')
 </x-layouts.public>

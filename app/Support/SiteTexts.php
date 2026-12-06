@@ -32,6 +32,11 @@ final class SiteTexts
             'related' => ['Titre : autres réalisations', 'Autres réalisations'],
             'home_link' => ['Lien de la section d’accueil', 'Tout le portfolio'],
         ]],
+        'faq' => ['label' => 'Questions fréquentes', 'texts' => [
+            'found' => ['Résultat de la recherche (:count = nombre)', ':count réponse(s) trouvée(s).'],
+            'no_answer' => ['Aucune réponse trouvée', 'Nous n’avons pas encore cette réponse.'],
+            'ask_us' => ['Lien vers le contact', 'Posez-nous la question'],
+        ]],
         'blog' => ['label' => 'Conseils (blog)', 'texts' => [
             'label' => ['Petit titre de la section', 'Conseils'],
             'title' => ['Titre de la section et de la page', 'Nos conseils'],

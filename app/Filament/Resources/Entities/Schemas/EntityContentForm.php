@@ -37,7 +37,7 @@ use Filament\Support\Icons\Heroicon;
 final class EntityContentForm
 {
     /** Settings stored per entity. */
-    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
+    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'faq', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
@@ -172,6 +172,19 @@ final class EntityContentForm
                 Textarea::make('portfolio.lead')->label('Introduction')->rows(2)->maxLength(300),
                 TagsInput::make('portfolio.categories')->label('Types de réalisation proposés')->placeholder('Ajouter un type'),
                 Textarea::make('portfolio.empty')->label('Message quand aucune réalisation n’est publiée')->rows(2)->maxLength(300),
+            ])->collapsible(),
+            // CDC 5, 7: questions shown before the contact, read by search engines (FAQPage), with a search box.
+            Section::make('Questions fréquentes')->schema([
+                Grid::make(2)->schema([
+                    TextInput::make('faq.title')->label('Titre')->maxLength(120)->placeholder('Questions fréquentes'),
+                    TextInput::make('faq.search_placeholder')->label('Texte du champ de recherche')->maxLength(80)->placeholder('Posez votre question'),
+                ]),
+                Textarea::make('faq.lead')->label('Introduction')->rows(2)->maxLength(300),
+                Repeater::make('faq.items')->label('Questions')->schema([
+                    TextInput::make('question')->label('Question')->required()->maxLength(160),
+                    Textarea::make('answer')->label('Réponse')->required()->rows(3)->maxLength(1000),
+                ])->reorderable()->defaultItems(0)->collapsible()->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
+                    ->addActionLabel('Ajouter une question')->maxItems(40),
             ])->collapsible(),
             Section::make('Bloc « IA »')->schema([
                 TextInput::make('sections.ai.title')->label('Titre')->maxLength(120),

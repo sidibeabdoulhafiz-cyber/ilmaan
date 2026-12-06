@@ -272,3 +272,9 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Une référence ne sert qu'une fois par service ; un seul justificatif en attente par facture.
 - Pas de lecture automatique de la capture (OCR) : le client tape la référence (Q33, proposition maintenue : bibliothèque lourde pour un gain faible).
 
+## D045 — Questions fréquentes et assistant de recherche (CDC 5, 7, 14, 07/12/2026)
+
+- Chaque entité (le portail aussi) a sa liste de questions et réponses, écrite dans Contenus du site → Sections → Questions fréquentes (40 au plus). Le bloc s'affiche avant le contact seulement s'il y a des questions complètes.
+- Les moteurs de recherche les lisent (données FAQPage, uniquement avec les vraies questions et réponses).
+- « Assistant FAQ » sans IA en attendant Q32 : un champ « Posez votre question » affiche les réponses qui partagent le plus de mots avec la question (accents et majuscules ignorés) et, sinon, propose d'écrire à l'équipe. Une IA pourra reformuler plus tard, à partir des mêmes réponses.
+
