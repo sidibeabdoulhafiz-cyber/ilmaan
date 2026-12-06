@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Actions\Credit\ReturnInvoiceCredit;
 use App\Enums\InvoiceKind;
 use App\Enums\InvoiceStatus;
 use Database\Factories\InvoiceFactory;
@@ -20,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $quote_id
  * @property InvoiceKind $kind
  * @property int $amount
+ * @property int $credit_used
  * @property InvoiceStatus $status
  * @property Carbon|null $due_at
  * @property Carbon|null $paid_at
@@ -29,7 +31,17 @@ class Invoice extends Model
     /** @use HasFactory<InvoiceFactory> */
     use HasFactory;
 
-    protected $fillable = ['number', 'entity_id', 'user_id', 'quote_id', 'kind', 'amount', 'status', 'due_at', 'paid_at'];
+    protected $fillable = ['number', 'entity_id', 'user_id', 'quote_id', 'kind', 'amount', 'credit_used', 'status', 'due_at', 'paid_at'];
+
+    protected static function booted(): void
+    {
+        // Credit used on an invoice that is cancelled goes back to the wallet.
+        static::updated(function (Invoice $invoice): void {
+            if ($invoice->wasChanged('status') && $invoice->status === InvoiceStatus::Cancelled && $invoice->credit_used > 0) {
+                app(ReturnInvoiceCredit::class)($invoice);
+            }
+        });
+    }
 
     protected function casts(): array
     {
@@ -37,6 +49,7 @@ class Invoice extends Model
             'kind' => InvoiceKind::class,
             'status' => InvoiceStatus::class,
             'amount' => 'integer',
+            'credit_used' => 'integer',
             'due_at' => 'date',
             'paid_at' => 'datetime',
         ];
@@ -76,6 +89,12 @@ class Invoice extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    /** What is left to pay online once the credit is deducted. */
+    public function amountDue(): int
+    {
+        return max(0, $this->amount - $this->credit_used);
     }
 
     public function isPaid(): bool

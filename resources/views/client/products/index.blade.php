@@ -18,7 +18,7 @@
             </header>
 
             @if ($license->invoice && ! $license->invoice->isPaid() && ! $license->isActive())
-                <a href="{{ route('client.invoices.show', $license->invoice) }}" class="btn btn-primary w-full sm:w-auto sm:justify-self-start">{{ __('products.pay', ['amount' => Money::fcfa($license->invoice->amount)]) }}<x-ui.icon name="arrow" class="nudge" /></a>
+                <a href="{{ route('client.invoices.show', $license->invoice) }}" class="btn btn-primary w-full sm:w-auto sm:justify-self-start">{{ __('products.pay', ['amount' => Money::fcfa($license->invoice->amountDue())]) }}<x-ui.icon name="arrow" class="nudge" /></a>
             @endif
 
             @can('use', $license)

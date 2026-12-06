@@ -198,8 +198,14 @@ La récompense naît au premier paiement complet du filleul (événement de fact
 
 Deux calculs, tous deux versés en crédit : montant fixe, ou pourcentage du paiement avec plafond. La « réduction » et la « prestation offerte » du CDC passent par ce crédit ou par un code promo ; un avantage directement déduit du premier devis du filleul viendra avec l'utilisation du crédit en paiement. Aucune règle n'est créée par défaut (Q47).
 
-Crédit : registre en ajout seul (`credit_ledger`), chaque ligne porte le solde après mouvement ; une ligne ne se modifie ni ne se supprime, une correction est une nouvelle ligne ; le solde ne descend jamais sous zéro. Le crédit non utilisé expire à la fin de sa validité. Son utilisation pour régler une partie d'une facture fait l'objet de la branche suivante.
+Crédit : registre en ajout seul (`credit_ledger`), chaque ligne porte le solde après mouvement ; une ligne ne se modifie ni ne se supprime, une correction est une nouvelle ligne ; le solde ne descend jamais sous zéro. Le crédit non utilisé expire à la fin de sa validité. Son utilisation sur une facture est décrite en D037.
 
 Anti-fraude : un même numéro de téléphone est déjà impossible (un numéro = un compte) ; une inscription depuis le navigateur du parrain (témoin posé sur sa page de parrainage) est refusée et gardée au journal (Parrainage → Filleuls). Restent à valider par l'équipe (Parrainage → Récompenses, compteur dans le menu) : un montant au-dessus du seuil, le plafond quotidien atteint, une même adresse de connexion qu'un autre filleul du même parrain. Droit « Parrainage et crédit » réservé à l'administrateur par défaut.
 
 Non couvert ici : profils partenaires, paliers Bronze, Argent, Or et tableau de bord partenaire (CDC 11.3), fidélité (CDC 11.4).
+
+## D037 — Crédit en paiement partiel (CDC 11.2, 07/12/2026)
+
+Sur une facture à payer, le client qui a du crédit voit « Utiliser mon crédit » : un bouton déduit tout ce qu'il peut, jusqu'au reste à payer. Le paiement en ligne ne porte ensuite que sur le reste ; si le crédit couvre tout, la facture est réglée tout de suite et la livraison suit comme après un paiement (formation, produit, projet). Les récompenses sont consommées en commençant par celles qui expirent le plus tôt ; une récompense vidée passe « utilisée ».
+
+Le crédit est refusé tant qu'une page de paiement déjà ouverte pour l'ancien montant n'a pas expiré, pour qu'un client ne paie jamais deux fois. Pas de retour en arrière par le client : si l'équipe annule la facture, le crédit utilisé revient dans le portefeuille (nouvelle ligne « Crédit rendu », sans date d'expiration). Le reçu et la liste des factures de l'admin indiquent la part payée en crédit.

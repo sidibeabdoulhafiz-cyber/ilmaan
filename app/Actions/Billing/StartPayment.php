@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * CDC 12: the amount always comes from the invoice on the server; a pending, unexpired checkout
+ * CDC 12: the amount always comes from the invoice on the server (minus the credit used); a pending, unexpired checkout
  * for the same invoice and amount is reused so a double click never opens two payments.
  */
 class StartPayment
@@ -32,7 +32,7 @@ class StartPayment
             $existing = $invoice->payments()
                 ->where('gateway', $gateway->name())
                 ->where('status', PaymentStatus::Pending->value)
-                ->where('amount', $invoice->amount)
+                ->where('amount', $invoice->amountDue())
                 ->latest('id')
                 ->first();
             if ($existing instanceof Payment && $existing->isReusable()) {
@@ -43,14 +43,14 @@ class StartPayment
             $payment = $invoice->payments()->create([
                 'gateway' => $gateway->name(),
                 'idempotency_key' => (string) Str::uuid(),
-                'amount' => $invoice->amount,
+                'amount' => $invoice->amountDue(),
                 'currency' => (string) config('payments.currency'),
                 'status' => PaymentStatus::Pending,
             ]);
 
             try {
                 $session = $gateway->createCheckout(new CheckoutRequest(
-                    amount: $invoice->amount,
+                    amount: $invoice->amountDue(),
                     currency: $payment->currency,
                     customerEmail: $invoice->client->email,
                     customerName: $invoice->client->name,

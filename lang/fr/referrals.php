@@ -16,7 +16,7 @@ return [
     'paid' => 'Filleuls ayant payé',
     'earned' => 'Gains acquis',
     'balance_title' => 'Votre crédit',
-    'balance_hint' => 'Le crédit pourra servir à régler une partie de vos factures.',
+    'balance_hint' => 'Utilisez-le sur une facture à payer : il est déduit avant le paiement en ligne.',
     'rewards_title' => 'Vos récompenses',
     'rewards_empty' => 'Aucune récompense pour le moment.',
     'reward_for' => 'Parrainage de :name',

@@ -8,7 +8,7 @@
             @forelse ($invoices as $invoice)
                 <a href="{{ route('client.invoices.show', $invoice) }}" class="list-row">
                     <span><span class="block font-semibold">{{ $invoice->number }}</span><span class="text-sm text-muted">{{ $invoice->kind->label() }}</span></span>
-                    <span class="grid justify-items-end gap-1"><span class="font-semibold tabular-nums">{{ Money::fcfa($invoice->amount) }}</span><x-ui.status :status="$invoice->status" /></span>
+                    <span class="grid justify-items-end gap-1"><span class="font-semibold tabular-nums">{{ Money::fcfa($invoice->isPaid() ? $invoice->amount : $invoice->amountDue()) }}</span><x-ui.status :status="$invoice->status" /></span>
                 </a>
             @empty
                 <p class="empty-state">{{ __('client.invoices_empty') }}</p>

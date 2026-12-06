@@ -29,7 +29,7 @@
             </dl>
 
             @if ($enrollment->invoice && ! $enrollment->invoice->isPaid() && ! $enrollment->isConfirmed())
-                <a href="{{ route('client.invoices.show', $enrollment->invoice) }}" class="btn btn-primary w-full sm:w-auto sm:justify-self-start">{{ __('academy.pay', ['amount' => Money::fcfa($enrollment->invoice->amount)]) }}<x-ui.icon name="arrow" class="nudge" /></a>
+                <a href="{{ route('client.invoices.show', $enrollment->invoice) }}" class="btn btn-primary w-full sm:w-auto sm:justify-self-start">{{ __('academy.pay', ['amount' => Money::fcfa($enrollment->invoice->amountDue())]) }}<x-ui.icon name="arrow" class="nudge" /></a>
             @endif
 
             @can('attend', $enrollment)

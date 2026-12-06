@@ -8,6 +8,7 @@ enum CreditReason: string
     case ReferralReward = 'referral_reward';
     case InvoicePayment = 'invoice_payment';
     case Expiry = 'expiry';
+    case InvoiceCancelled = 'invoice_cancelled';
     case Adjustment = 'adjustment';
 
     public function label(): string
@@ -16,6 +17,7 @@ enum CreditReason: string
             self::ReferralReward => 'Récompense de parrainage',
             self::InvoicePayment => 'Paiement d’une facture',
             self::Expiry => 'Crédit expiré',
+            self::InvoiceCancelled => 'Crédit rendu (facture annulée)',
             self::Adjustment => 'Ajustement par l’équipe',
         };
     }
