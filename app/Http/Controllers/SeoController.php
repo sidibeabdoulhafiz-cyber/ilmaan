@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Enums\EntityStatus;
 use App\Models\BriefTemplate;
+use App\Models\Course;
 use App\Models\Entity;
 use App\Models\Form;
 use App\Models\LegalPage;
 use App\Models\Pack;
 use App\Models\PortfolioItem;
+use App\Models\Post;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Response;
 
@@ -64,6 +66,21 @@ class SeoController extends Controller
             foreach ($items as $item) {
                 $item->setRelation('entity', $entity);
                 $urls[] = ['loc' => $item->publicUrl(), 'lastmod' => $item->updated_at];
+            }
+        }
+
+        // CDC 5: courses and the « Conseils » articles are listed too.
+        foreach (Course::query()->published()->where('entity_id', $entity->id)->get() as $course) {
+            $course->setRelation('entity', $entity);
+            $urls[] = ['loc' => $course->publicUrl(), 'lastmod' => $course->updated_at];
+        }
+
+        $posts = Post::query()->published()->where('entity_id', $entity->id)->get();
+        if ($posts->isNotEmpty()) {
+            $urls[] = ['loc' => route('posts.index', $entity->slug), 'lastmod' => $posts->max('updated_at')];
+            foreach ($posts as $post) {
+                $post->setRelation('entity', $entity);
+                $urls[] = ['loc' => $post->publicUrl(), 'lastmod' => $post->updated_at];
             }
         }
 

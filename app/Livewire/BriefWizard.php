@@ -137,6 +137,7 @@ class BriefWizard extends Component
         Gate::authorize('update', $brief);
         $submit($brief);
         session()->flash('status', 'Brief envoyé. Notre équipe revient vers vous très vite.');
+        session()->flash('push_offer', true); // CDC 13: notifications are offered after a useful action
         $this->redirectRoute('client.briefs.show', $brief);
     }
 

@@ -16,6 +16,7 @@
 | Pest | 5.3.7 | ^5.3 | |
 | Larastan | 3.16.0 | ^3.16, niveau 6 | |
 | Pint | 1.32.3 | ^1.27 | PSR-12 / preset Laravel |
+| minishlink/web-push | 11.0.1 | ^11.0 | push web autonome avec clés VAPID (CDC 13.2), bibliothèque libre, D041 |
 | Laravel Boost | 2.11.1 | ^2.11 (dev) | guidelines, skills, serveur MCP |
 
 Les versions exactes installées sont figées par `composer.lock` et `package-lock.json`. Skills : `.claude/skills/SKILLS.lock.md`.

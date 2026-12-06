@@ -2,12 +2,17 @@
 
 namespace App\Providers;
 
+use App\Contracts\PushSender;
+use App\Contracts\SmsSender;
 use App\Models\Brief;
 use App\Models\LegalPage;
 use App\Models\LegalPageVersion;
 use App\Models\Role;
 use App\Models\User;
 use App\Policies\RolePolicy;
+use App\Services\Push\LogPushSender;
+use App\Services\Push\WebPushSender;
+use App\Services\Sms\LogSmsSender;
 use App\Support\UiTextLoader;
 use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Support\Facades\Gate;
@@ -20,6 +25,18 @@ class AppServiceProvider extends ServiceProvider
     {
         // Interface texts reworded in the admin override the language files.
         $this->app->extend('translation.loader', fn (Loader $loader): Loader => new UiTextLoader($loader));
+
+        // CDC 13: SMS adapter; only the log until a provider is chosen (Q11).
+        $this->app->singleton(SmsSender::class, fn (): SmsSender => new LogSmsSender);
+
+        // CDC 13.2: real web push once the VAPID keys are set, the log otherwise.
+        $this->app->singleton(PushSender::class, function (): PushSender {
+            $keys = (array) config('services.webpush');
+
+            return filled($keys['public_key'] ?? null) && filled($keys['private_key'] ?? null)
+                ? new WebPushSender((string) $keys['public_key'], (string) $keys['private_key'], (string) ($keys['subject'] ?: config('app.url')))
+                : new LogPushSender;
+        });
     }
 
     public function boot(): void

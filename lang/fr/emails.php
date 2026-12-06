@@ -88,4 +88,11 @@ return [
     'payment_line' => 'Nous avons bien reçu votre paiement de :amount pour la facture :number.',
     'payment_action' => 'Voir la facture et le reçu',
     'payment_salutation' => 'Merci de votre confiance.',
+    'proof_subject' => 'Transfert à vérifier — facture :number',
+    'proof_line' => 'Un client déclare avoir payé :amount par :operator, référence :reference.',
+    'proof_check' => 'Vérifiez le transfert sur le compte avant de l’accepter.',
+    'proof_action' => 'Voir les transferts à vérifier',
+    'proof_rejected_subject' => 'Transfert non accepté — facture :number',
+    'proof_rejected_line' => 'Nous n’avons pas pu accepter votre transfert : :reason',
+    'proof_rejected_action' => 'Voir la facture',
 ];

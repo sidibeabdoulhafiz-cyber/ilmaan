@@ -336,6 +336,8 @@
     .legal-prose li + li { @apply mt-1.5; }
     .legal-prose a { @apply font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink; overflow-wrap: anywhere; }
     .legal-prose strong { @apply font-semibold text-ink; }
+    .legal-prose blockquote { @apply border-l-4 border-accent pl-4 text-ink italic; }
+    .legal-prose img { @apply h-auto max-w-full rounded-[var(--ilm-radius)]; }
     .lightbox { @apply m-0 size-full max-h-none max-w-none overflow-hidden bg-night/95 p-0 text-white; }
     .lightbox::backdrop { background: rgb(11 18 32 / 0.9); }
     .lightbox[open] { @apply grid grid-rows-[auto_1fr_auto]; }

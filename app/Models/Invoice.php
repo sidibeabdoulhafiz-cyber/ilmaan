@@ -91,6 +91,12 @@ class Invoice extends Model
         return $this->hasMany(Payment::class);
     }
 
+    /** @return HasMany<PaymentProof, $this> */
+    public function proofs(): HasMany
+    {
+        return $this->hasMany(PaymentProof::class);
+    }
+
     /** What is left to pay online once the credit is deducted. */
     public function amountDue(): int
     {

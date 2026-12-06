@@ -16,7 +16,7 @@
             $device = $kind === \App\Enums\AnnouncementKind::BottomBar ? 'sm:hidden' : match ($announcement->device) { 'mobile' => 'sm:hidden', 'desktop' => 'max-sm:hidden', default => '' };
             $href = $announcement->buttonHref();
             $endsAt = $announcement->countdown && $announcement->ends_at?->isFuture() ? $announcement->ends_at : null;
-            $memory = ['data-ann' => $announcement->memoryKey(), 'data-frequency' => $isPreview ? 'preview' : $announcement->frequency];
+            $memory = ['data-ann' => $announcement->memoryKey(), 'data-frequency' => $isPreview ? 'preview' : $announcement->frequency, 'data-ann-signal' => route('announcements.signal', $announcement)];
             $hiddenFirst = ! $isPreview && $announcement->frequency !== 'always';
             $countdown = $endsAt ? '<span class="ann-countdown" data-countdown="'.$endsAt->toIso8601String().'" aria-label="Fin de l’offre">'.e(\App\Support\Countdown::text($endsAt)).'</span>' : '';
         @endphp
@@ -85,6 +85,13 @@
                     default: return sessionStorage.getItem(key + ':closed') !== null;
                 }
             };
+            // CDC 18 A/B tests: count what was really shown and clicked (never in a staff preview).
+            const signal = (el, event) => {
+                if (el.dataset.frequency === 'preview') return;
+                const body = new FormData();
+                body.append('event', event);
+                navigator.sendBeacon ? navigator.sendBeacon(el.dataset.annSignal, body) : fetch(el.dataset.annSignal, { method: 'POST', body, keepalive: true });
+            };
             const remember = (el) => {
                 const key = el.dataset.ann;
                 if (el.dataset.frequency === 'once') localStorage.setItem(key, '1');
@@ -96,15 +103,18 @@
                 if (el.matches('[data-ann-popup]')) {
                     const wide = matchMedia('(min-width: 40rem)').matches;
                     if ((el.dataset.device === 'mobile' && wide) || (el.dataset.device === 'desktop' && ! wide)) return;
-                    setTimeout(() => { if (! seen(el)) { el.showModal(); remember(el); } }, el.dataset.frequency === 'preview' ? 300 : 2500);
+                    setTimeout(() => { if (! seen(el)) { el.showModal(); remember(el); signal(el, 'view'); } }, el.dataset.frequency === 'preview' ? 300 : 2500);
                     el.addEventListener('close', () => sessionStorage.setItem(el.dataset.ann + ':closed', '1'));
                     el.addEventListener('click', (event) => { if (event.target === el) el.close(); });
                     return;
                 }
                 el.hidden = false;
                 remember(el);
+                if (getComputedStyle(el).display !== 'none') signal(el, 'view');
             });
             document.addEventListener('click', (event) => {
+                const link = event.target.closest('[data-ann] a[href]');
+                if (link) signal(link.closest('[data-ann]'), 'click');
                 const button = event.target.closest('[data-ann-close]');
                 const box = button?.closest('[data-ann]');
                 if (! box || box.matches('[data-ann-popup]')) return;

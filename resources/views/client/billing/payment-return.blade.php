@@ -29,4 +29,7 @@
         @endswitch
         <a href="{{ route('client.invoices.show', $payment->invoice) }}" class="btn btn-primary mt-3">{{ __('client.back_to_invoice') }}</a>
     </section>
+    @if ($payment->status === PaymentStatus::Success)
+        @include('partials.push-offer')
+    @endif
 </x-layouts.client>

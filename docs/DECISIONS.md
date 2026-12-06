@@ -238,3 +238,58 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Plan d'envoi : quota quotidien (300) moins une réserve pour les emails transactionnels (50) ; le surplus part les jours suivants. Plafond de 2 campagnes par contact sur 7 jours. Rien ne part entre 21 h et 8 h. Tout se règle dans Entités → ILMAAN → Contenus du site → Emailing. La tâche `emailing:send` tourne toutes les 5 minutes.
 - Suivi : ouverture (image invisible), clics (liens signés, aucune redirection vers une adresse non signée), désinscription en un clic depuis chaque email (lien et en-tête de désinscription), confirmée sur une page.
 - L'envoi réel dépend du domaine d'envoi (Q23) ; en attendant, les emails vont au journal.
+
+## D041 — Notifications push et application installable (CDC 7, 13, 13.2, 07/12/2026)
+
+- Le site s'installe sur l'écran d'accueil : manifeste, icônes dessinées aux couleurs du portail (lettre et barre d'accent, tant qu'aucune icône n'est fournie), page « Pas de connexion » quand une page ne charge pas. Les pages viennent toujours du réseau ; seule la page hors ligne est gardée.
+- Push web standard signé avec les clés VAPID de l'application, via une bibliothèque libre (`minishlink/web-push`, ajoutée pour cela), derrière une interface : sans clés, les notifications vont au journal. Aucun service de push payant.
+- L'abonnement est proposé après une action utile (brief envoyé, paiement confirmé, inscription à une formation), jamais à l'arrivée ; « Plus tard » le masque 30 jours. Sur iPhone hors écran d'accueil, la carte explique d'abord comment ajouter le site à l'écran d'accueil.
+- Sujets : Creative, Academy, Sawa, Offres, Mes projets (tous cochés par défaut), modifiables dans Espace client → Mes préférences, qui permet aussi d'arrêter sur l'appareil en un geste. Tout décocher arrête les notifications sur tous les appareils. Chaque accord ou retrait est inscrit au registre des consentements (canal push).
+- « Mes projets » : les nouvelles d'un projet (livraison, message, étape à valider) arrivent aussi en notification au client qui a choisi ce sujet ; l'email reste envoyé.
+- Admin → Communication → Notifications : titre, texte court, page ouverte au toucher, sujet, branche prioritaire, date ; essai sur ses propres appareils ; compteurs reçues, échecs, appareils retirés. Envoi par la file d'attente, par lots de 100 (`push:send` chaque minute) ; les appareils qui n'acceptent plus les notifications sont supprimés.
+- Affinité par branche : pages vues (clients connectés, hors équipe) et paiements sont comptés par entité et par jour (`user_activity`). Une notification liée à une branche part d'abord vers les plus actifs sur cette branche sur 90 jours (un paiement compte comme 5 pages vues).
+
+## D042 — Blog « Conseils » par branche (CDC 5, 07/12/2026)
+
+- Chaque entité a sa page /<entité>/conseils (12 articles par page, du plus récent au plus ancien) et ses articles /<entité>/conseils/<adresse>. Les trois derniers apparaissent sur la page d'accueil de l'entité.
+- Article : titre, adresse, chapô, texte mis en forme (intertitres, listes, citations, liens ; tout code HTML est retiré), image de couverture convertie en plusieurs tailles légères (description obligatoire), date de publication (une date future programme l'article), titre et description pour les moteurs de recherche.
+- Articles liés : jusqu'à 3 choisis dans l'admin, complétés par les derniers de l'entité.
+- Référencement : données BlogPosting, partage en format article, plan du site (la page Conseils, chaque article, et désormais les formations, qui y manquaient).
+- Admin → Contenus → Conseils (blog), droit « Conseils (blog) » : chaque responsable d'entité écrit et publie pour son entité, le responsable communication pour toutes ; l'éditeur écrit sans publier. Le responsable communication reçoit aussi les droits d'emailing et de notifications que le CDC 13.1 lui donne.
+
+## D043 — SMS en option (CDC 13, phase 3, 07/12/2026)
+
+- Éteint par défaut. Entités → ILMAAN → Contenus du site → SMS (option) : interrupteur, nom de l'expéditeur (11 lettres ou chiffres), bouton « Envoyer un SMS d'essai ».
+- Le client accepte les SMS dans Mes préférences (la case n'apparaît que si l'option est active et qu'il a donné son numéro) ; chaque réponse est inscrite au registre des consentements (canal sms).
+- Usage : les nouvelles de ses projets (livraison, message, étape à valider) arrivent aussi par SMS, en plus de l'email. Les codes de confirmation restent envoyés par email.
+- Aucun fournisseur n'est choisi (Q11) : l'envoi passe par une interface et, en attendant, va au journal (numéro masqué). Ajouter l'adaptateur du fournisseur retenu suffira.
+
+## D044 — Paiement par transfert Mobile Money, solution de secours (CDC 12, 07/12/2026)
+
+- Éteint tant que ILMAAN n'a pas donné ses numéros (Q52) : Entités → ILMAAN → Contenus du site → Paiement par transfert (interrupteur, jusqu'à 4 numéros Wave, Orange Money, MTN MoMo ou Moov Money, consignes).
+- Sur une facture à payer, le client ouvre « Payer par transfert Mobile Money », envoie le montant dû à l'un des numéros, puis indique le service, la référence du transfert et la capture du reçu (image, 5 Mo au plus, gardée privée).
+- Les personnes qui gèrent les paiements reçoivent un email ; Facturation → Transferts à vérifier montre la capture, le montant attendu et la référence. « Accepter » (après vérification sur le compte) enregistre un paiement « Transfert vérifié » : la facture passe en payée et tout suit comme pour un paiement en ligne (reçu, email, crédit, parrainage). « Refuser » demande une raison, envoyée au client, qui peut renvoyer un justificatif.
+- Une référence ne sert qu'une fois par service ; un seul justificatif en attente par facture.
+- Pas de lecture automatique de la capture (OCR) : le client tape la référence (Q33, proposition maintenue : bibliothèque lourde pour un gain faible).
+
+## D045 — Questions fréquentes et assistant de recherche (CDC 5, 7, 14, 07/12/2026)
+
+- Chaque entité (le portail aussi) a sa liste de questions et réponses, écrite dans Contenus du site → Sections → Questions fréquentes (40 au plus). Le bloc s'affiche avant le contact seulement s'il y a des questions complètes.
+- Les moteurs de recherche les lisent (données FAQPage, uniquement avec les vraies questions et réponses).
+- « Assistant FAQ » sans IA en attendant Q32 : un champ « Posez votre question » affiche les réponses qui partagent le plus de mots avec la question (accents et majuscules ignorés) et, sinon, propose d'écrire à l'équipe. Une IA pourra reformuler plus tard, à partir des mêmes réponses.
+
+
+## D046 — Tableau de bord par branche et analyse des retours sans IA (CDC 9.1, 14, 18, 07/12/2026)
+
+- Le tableau de bord de l'admin a deux filtres : la branche (seulement celles du compte, « Toutes mes branches » s'il y en a plusieurs) et la période (7, 30 ou 90 jours, 12 mois). Une branche hors du périmètre du compte est ignorée, même forcée dans l'adresse.
+- Bloc « Activité », affiché selon les droits de chacun : demandes en cours (formulaires nouveaux ou en cours et briefs à valider), projets en cours, montant encaissé sur la période (paiements réussis, comparé à la période précédente), montant restant à encaisser (factures impayées, crédit déduit) et transferts à vérifier.
+- Bloc « Satisfaction des participants », réservé aux comptes qui voient les formations : note moyenne avec répartition par étoile, part qui recommande, taux de réponse des présents, nombre de notes basses (1 ou 2). La liste des commentaires de la période se filtre sur les notes de 1 à 3.
+- Synthèse rédigée des commentaires par IA : en attente du fournisseur (Q32).
+
+## D047 — Tests A/B des bannières (CDC 6, 18 phase 4, 07/12/2026)
+
+- Dans Contenus → Annonces, « Tester une variante » crée une copie non publiée de l'annonce. On change son contenu (titre, texte, image, bouton, code promo, couleurs), puis on la publie. L'emplacement, les dates, le ciblage et la fréquence restent ceux de l'annonce testée.
+- Chaque visiteur reçoit une version tirée au hasard et la garde pendant toute sa visite. Il n'y a pas de cookie dédié : le choix est gardé dans la session.
+- Les vues (annonce vraiment affichée) et les clics sur son bouton sont envoyés par la page. Ils sont comptés une fois par visite et par demi-heure, sans les robots, et agrégés par jour (`announcement_stats`), sans donnée personnelle. La liste des annonces montre les vues, les clics et le taux sur 30 jours.
+- « Résultats du test » compare les versions. Une version n'est déclarée gagnante qu'avec au moins 100 vues par version et un écart net (test de deux proportions à 95 %) ; sinon le message dit d'attendre.
+- « Garder cette version » recopie le contenu gagnant dans l'annonce testée et dépublie les variantes. Leurs chiffres restent consultables.

@@ -26,6 +26,9 @@ SESSION_SECURE_COOKIE=true
 CACHE_STORE=database
 QUEUE_CONNECTION=database
 MAIL_MAILER=log                          # Brevo en phase 1 (Q23)
+VAPID_PUBLIC_KEY=                        # php artisan push:keys, une seule fois (D041)
+VAPID_PRIVATE_KEY=
+VAPID_SUBJECT=mailto:<adresse de contact> # TODO(owner) Q51
 ```
 Le planificateur lance `queue:work --stop-when-empty --max-time=50 --tries=3` chaque minute : c'est lui qui envoie les emails. Sans la tâche cron, aucun email ne part.
 
@@ -50,3 +53,4 @@ Si le lien symbolique de la racine web ou `storage:link` est bloqué : copier `p
 2. Lancer le job CI ou `deploy/deploy.sh`.
 3. `php artisan db:seed --force` (entités, réglages, rôles ; les comptes de démo ne sont pas créés en production).
 4. Créer le compte administrateur réel (Q10) et activer sa double authentification.
+5. Générer les clés des notifications (`php artisan push:keys`) et les copier dans `shared/.env`. Ne plus jamais les changer : de nouvelles clés coupent tous les abonnements existants.

@@ -2,11 +2,16 @@
 
 namespace App\Filament\Resources\Entities\Schemas;
 
+use App\Contracts\SmsSender;
 use App\Enums\EntityStatus;
 use App\Enums\LogoType;
+use App\Enums\MobileMoneyOperator;
 use App\Models\Entity;
+use App\Support\Phone;
 use App\Support\SiteTexts;
+use App\Support\SmsSettings;
 use Closure;
+use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
@@ -15,6 +20,7 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -22,6 +28,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 /**
  * CDC 6: every text, menu, contact, colour and image of an entity's site, as plain form fields
@@ -30,10 +37,10 @@ use Filament\Schemas\Schema;
 final class EntityContentForm
 {
     /** Settings stored per entity. */
-    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
+    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'faq', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
-    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing'];
+    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
 
     /** Image settings stored as public URLs on the "site" disk. */
     public const IMAGES = ['header.logo', 'seo.share_image'];
@@ -166,6 +173,19 @@ final class EntityContentForm
                 TagsInput::make('portfolio.categories')->label('Types de réalisation proposés')->placeholder('Ajouter un type'),
                 Textarea::make('portfolio.empty')->label('Message quand aucune réalisation n’est publiée')->rows(2)->maxLength(300),
             ])->collapsible(),
+            // CDC 5, 7: questions shown before the contact, read by search engines (FAQPage), with a search box.
+            Section::make('Questions fréquentes')->schema([
+                Grid::make(2)->schema([
+                    TextInput::make('faq.title')->label('Titre')->maxLength(120)->placeholder('Questions fréquentes'),
+                    TextInput::make('faq.search_placeholder')->label('Texte du champ de recherche')->maxLength(80)->placeholder('Posez votre question'),
+                ]),
+                Textarea::make('faq.lead')->label('Introduction')->rows(2)->maxLength(300),
+                Repeater::make('faq.items')->label('Questions')->schema([
+                    TextInput::make('question')->label('Question')->required()->maxLength(160),
+                    Textarea::make('answer')->label('Réponse')->required()->rows(3)->maxLength(1000),
+                ])->reorderable()->defaultItems(0)->collapsible()->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
+                    ->addActionLabel('Ajouter une question')->maxItems(40),
+            ])->collapsible(),
             Section::make('Bloc « IA »')->schema([
                 TextInput::make('sections.ai.title')->label('Titre')->maxLength(120),
                 Textarea::make('sections.ai.text')->label('Texte')->rows(3)->maxLength(500),
@@ -285,6 +305,41 @@ final class EntityContentForm
                     TextInput::make('global.emailing.weekly_cap')->label('Campagnes par contact et par semaine au plus')->integer()->minValue(1)->maxValue(20)->required(),
                     TextInput::make('global.emailing.quiet_start')->label('Heures calmes : de (heure)')->integer()->minValue(0)->maxValue(23)->required(),
                     TextInput::make('global.emailing.quiet_end')->label('jusqu’à (heure)')->integer()->minValue(0)->maxValue(23)->required(),
+                ]),
+            Section::make('Paiement par transfert (solution de secours)')->collapsible()
+                ->description('Le client envoie l’argent par Mobile Money puis la capture du reçu ; vous vérifiez dans Facturation → Transferts à vérifier.')->schema([
+                    Toggle::make('global.manual_payment.enabled')->label('Proposer le paiement par transfert'),
+                    Repeater::make('global.manual_payment.accounts')->label('Numéros où recevoir les transferts')->addActionLabel('Ajouter un numéro')
+                        ->columns(3)->maxItems(4)->defaultItems(0)->schema([
+                            Select::make('operator')->label('Service')->options(MobileMoneyOperator::options())->required(),
+                            TextInput::make('number')->label('Numéro')->required()->maxLength(20),
+                            TextInput::make('holder')->label('Au nom de')->maxLength(80),
+                        ]),
+                    Textarea::make('global.manual_payment.instructions')->label('Consignes (facultatif)')->rows(2)->maxLength(500),
+                ]),
+            Section::make('SMS (option)')->key('sms-option')->columns(2)->collapsible()
+                ->description('Canal secondaire, éteint par défaut. Les clients qui l’acceptent reçoivent aussi par SMS les nouvelles de leurs projets.')->schema([
+                    Toggle::make('global.sms.enabled')->label('Envoyer des SMS')->columnSpanFull(),
+                    TextInput::make('global.sms.sender_name')->label('Nom de l’expéditeur')->maxLength(11)->regex('/^[A-Za-z0-9]+$/')
+                        ->placeholder('ILMAAN')->helperText('11 lettres ou chiffres au plus, sans espace ; à faire accepter par chaque opérateur.'),
+                ])->footerActions([
+                    Action::make('smsTest')->label('Envoyer un SMS d’essai')->icon(Heroicon::OutlinedDevicePhoneMobile)->color('gray')
+                        ->schema([TextInput::make('phone')->label('Numéro')->tel()->required()->placeholder('+225 07 00 00 00 00')])
+                        ->action(function (array $data): void {
+                            $phone = Phone::normalize((string) $data['phone']);
+                            if ($phone === null || preg_match(Phone::PATTERN, $phone) !== 1) {
+                                Notification::make()->title('Numéro invalide : +225 suivi de 10 chiffres.')->danger()->send();
+
+                                return;
+                            }
+                            if (! SmsSettings::enabled()) {
+                                Notification::make()->title('Activez d’abord l’envoi de SMS et enregistrez.')->warning()->send();
+
+                                return;
+                            }
+                            app(SmsSender::class)->send($phone, 'Essai : les SMS d’ILMAAN fonctionnent.', SmsSettings::senderName());
+                            Notification::make()->title('SMS d’essai envoyé au '.$phone)->success()->send();
+                        }),
                 ]),
             Section::make('Fidélité')->columns(3)->collapsible()
                 ->description('Chaque avantage s’active séparément.')->schema([

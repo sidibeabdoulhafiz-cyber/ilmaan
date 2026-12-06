@@ -3,6 +3,8 @@
 use App\Enums\LegalPageKey;
 use App\Http\Controllers\Admin\AnnouncementPreviewController;
 use App\Http\Controllers\Admin\FormFileController;
+use App\Http\Controllers\Admin\PaymentProofFileController;
+use App\Http\Controllers\AnnouncementSignalController;
 use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\AcademyController;
 use App\Http\Controllers\Client\BillingController;
@@ -15,6 +17,7 @@ use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\PreferencesController;
 use App\Http\Controllers\Client\ProductController as ClientProductController;
 use App\Http\Controllers\Client\ProjectController;
+use App\Http\Controllers\Client\PushSubscriptionController;
 use App\Http\Controllers\Client\ReferralController as ClientReferralController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EmailTrackingController;
@@ -23,9 +26,11 @@ use App\Http\Controllers\FormController;
 use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\PwaController;
 use App\Http\Controllers\ReferralLinkController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShareImageController;
@@ -49,6 +54,7 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/factures/{invoice}', 'invoice')->name('client.invoices.show');
         Route::post('/espace/factures/{invoice}/payer', 'pay')->middleware('throttle:10,1')->name('client.invoices.pay');
         Route::post('/espace/factures/{invoice}/credit', 'useCredit')->middleware('throttle:10,1')->name('client.invoices.credit');
+        Route::post('/espace/factures/{invoice}/transfert', 'submitProof')->middleware('throttle:5,1')->name('client.invoices.proof');
         Route::get('/espace/factures/{invoice}/recu', 'receipt')->name('client.invoices.receipt');
         Route::get('/espace/devis/{quote}', 'quote')->name('client.quotes.show');
         Route::post('/espace/devis/{quote}/accepter', 'accept')->middleware('throttle:10,1')->name('client.quotes.accept');
@@ -75,6 +81,8 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
     Route::post('/espace/parrainage/anniversaire', [ClientReferralController::class, 'birthday'])->middleware('throttle:10,1')->name('client.birthday');
     Route::get('/espace/preferences', [PreferencesController::class, 'show'])->name('client.preferences');
     Route::put('/espace/preferences', [PreferencesController::class, 'update'])->middleware('throttle:10,1')->name('client.preferences.update');
+    Route::post('/espace/notifications', [PushSubscriptionController::class, 'store'])->middleware('throttle:10,1')->name('client.push.store');
+    Route::delete('/espace/notifications', [PushSubscriptionController::class, 'destroy'])->middleware('throttle:10,1')->name('client.push.destroy');
     Route::get('/espace/partenaire', [PartnerController::class, 'show'])->name('client.partner');
     Route::post('/espace/partenaire', [PartnerController::class, 'apply'])->middleware('throttle:5,1')->name('client.partner.apply');
     Route::controller(ClientProductController::class)->group(function () {
@@ -102,6 +110,8 @@ Route::get('/admin/annonces/{announcement}/apercu', AnnouncementPreviewControlle
     ->middleware('auth:staff')->name('admin.announcements.preview');
 Route::get('/admin/demandes/{submission}/fichier/{field}', FormFileController::class)
     ->middleware('auth:staff')->where('field', '[a-z0-9_]+')->name('admin.form-files');
+Route::get('/admin/justificatifs/{proof}/capture', PaymentProofFileController::class)
+    ->middleware('auth:staff')->name('admin.payment-proofs.file');
 
 // Provider notifications (CSRF excluded in bootstrap/app.php; signature verified on the raw body).
 Route::post('/webhooks/paiement/{gateway}', PaymentWebhookController::class)
@@ -118,6 +128,8 @@ Route::middleware(['signed', 'throttle:30,1'])->group(function () {
 });
 
 // CDC 10 view counter: a beacon from the page (no CSRF token on a beacon; counting is harmless and rate-limited).
+// CDC 18 A/B tests: views and clicks of the announcements, same rules as the portfolio counter.
+Route::post('/annonces/{announcement}/signal', AnnouncementSignalController::class)->middleware('throttle:60,1')->name('announcements.signal');
 Route::post('/portfolio/{item}/vue', [PortfolioController::class, 'view'])->middleware('throttle:60,1')->name('portfolio.view');
 
 Route::get('/paiement-test/{session}', [FakeCheckoutController::class, 'show'])->name('fake-checkout.show');
@@ -150,6 +162,10 @@ Route::post('/{entitySlug}/liste-attente', [WaitlistController::class, 'store'])
 Route::get('/formulaires/{formSlug}', [FormController::class, 'showPortal'])->where('formSlug', '[a-z0-9-]+')->name('forms.portal.show');
 Route::post('/formulaires/{formSlug}', [FormController::class, 'storePortal'])->middleware('throttle:5,1')
     ->where('formSlug', '[a-z0-9-]+')->name('forms.portal.store');
+// Installable app (CDC 7, 13.2): manifest, icons and the page shown offline.
+Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+Route::get('/icones/{size}.png', [PwaController::class, 'icon'])->whereNumber('size')->middleware('throttle:60,1')->name('pwa.icon');
+Route::get('/hors-ligne', [PwaController::class, 'offline'])->name('pwa.offline');
 // Generated share picture (Q40), before the entity routes so "/partage/..." is never read as an entity page.
 Route::get('/partage/{entitySlug}.png', ShareImageController::class)->where('entitySlug', '[a-z0-9-]+')
     ->middleware('throttle:60,1')->name('share-image');
@@ -180,6 +196,12 @@ Route::get('/{entitySlug}/produits/{productSlug}', [ProductController::class, 's
 Route::get('/{entitySlug}/formations/{courseSlug}', [CourseController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'courseSlug' => '[a-z0-9-]+'])
     ->name('courses.show');
+
+// CDC 5: the « Conseils » blog of each entity.
+Route::get('/{entitySlug}/conseils', [PostController::class, 'index'])->where('entitySlug', '[a-z0-9-]+')->name('posts.index');
+Route::get('/{entitySlug}/conseils/{postSlug}', [PostController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'postSlug' => '[a-z0-9-]+'])
+    ->name('posts.show');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])

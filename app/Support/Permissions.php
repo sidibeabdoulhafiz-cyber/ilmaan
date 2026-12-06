@@ -30,7 +30,8 @@ final class Permissions
         'courses' => 'Formations et sessions',
         'products' => 'Produits numériques',
         'referrals' => 'Parrainage, partenaires et crédit',
-        'campaigns' => 'Emailing et campagnes',
+        'campaigns' => 'Emailing, notifications et campagnes',
+        'posts' => 'Conseils (blog)',
     ];
 
     /** @var array<string, string> */

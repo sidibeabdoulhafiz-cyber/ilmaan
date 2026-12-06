@@ -58,7 +58,7 @@ class PaymentResource extends Resource
                         default => 'danger',
                     }),
                 TextColumn::make('provider_payment_id')->label('Référence')->copyable()->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('gateway')->label('Passerelle')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('gateway')->label('Passerelle')->formatStateUsing(fn (string $state): string => $state === 'manual' ? 'Transfert vérifié' : $state)->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('status')->label('Statut')

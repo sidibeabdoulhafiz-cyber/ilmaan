@@ -8,6 +8,7 @@ use App\Models\DigitalProduct;
 use App\Models\Entity;
 use App\Models\Pack;
 use App\Models\PortfolioItem;
+use App\Models\Post;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use Illuminate\Http\Request;
@@ -41,6 +42,7 @@ class PublicSiteController extends Controller
             'products' => DigitalProduct::query()->published()->where('entity_id', $entity->id)->with('entity')->get(),
             'portfolioItems' => PortfolioItem::query()->published()->where('entity_id', $entity->id)
                 ->with('cover', 'entity')->withCount('reactions')->limit(6)->get(),
+            'posts' => Post::query()->published()->where('entity_id', $entity->id)->with('entity')->limit(3)->get(),
         ]);
     }
 

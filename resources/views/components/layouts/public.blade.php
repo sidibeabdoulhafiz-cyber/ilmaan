@@ -61,6 +61,7 @@
     <style>html:root{@foreach ($tokens as $name => $value){{ $name }}:{{ $value }};@endforeach}</style>
     <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css'])
+    @include('partials.pwa-head')
 </head>
 <body class="min-h-full bg-surface text-ink antialiased">
     <a href="#contenu" class="skip-link">{{ $settings->get('labels.skip_link', 'Aller au contenu') }}</a>

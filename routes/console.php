@@ -12,6 +12,7 @@ Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')->every
 Schedule::command('payments:reconcile')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('academy:close-sessions')->hourly()->withoutOverlapping();
 Schedule::command('referrals:release')->hourly()->withoutOverlapping();
+Schedule::command('push:send')->everyMinute()->withoutOverlapping();
 Schedule::command('emailing:send')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('loyalty:birthdays')->dailyAt('08:00')->withoutOverlapping();
 Schedule::command('projects:remind')->dailyAt('09:00')->withoutOverlapping();
