@@ -26,7 +26,7 @@ Source de vérité : `docs/cahier-des-charges-v1.2.docx` (CDC v1.2). Décisions 
 - Gérez les réponses `401`, `403`, `404`, `409`, `422` et `429` selon l'endpoint ; en cas de `429`, espacez les appels.
 - N'inventez aucun endpoint, champ, statut ou événement absent de la spécification OpenAPI.
 
-> Phase 0 : l'adaptateur de paiement n'est pas codé. Skill complet : `.claude/skills/saspay-integration/SKILL.md`.
+> Adaptateur SasPay écrit (`app/Services/Payments/SasPayGateway.php`), en attente des clés (Q30) ; en local `PAYMENT_GATEWAY=fake`. Skill complet : `.claude/skills/saspay-integration/SKILL.md`. État du projet et passation : `docs/HANDOFF.md`.
 
 ===
 
