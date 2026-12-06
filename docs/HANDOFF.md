@@ -9,8 +9,8 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
 | 0. Fondations | Terminée et validée. |
 | 1. Noyau, Creative, site | Terminée. Recette mobile de bout en bout faite (brief → devis → code promo → acompte → étapes → livraison → solde → téléchargement). Le propriétaire a validé le passage en phase 2. |
 | 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036), crédit en paiement partiel (D037), partenaires (D038), fidélité (D039), emailing (D040), notifications push et application installable (D041), blog « Conseils » (D042), paiement par transfert (D044). |
-| 3. Sawa et extensions | En cours : SMS en option fait (D043), questions fréquentes avec recherche sans IA (D045). Sawa attend son concept (Q12) ; l'assistant FAQ et l'analyse des retours par IA attendent le fournisseur (Q32). |
-| 4. Amélioration continue | À faire. |
+| 3. Sawa et extensions | En cours : SMS en option fait (D043), questions fréquentes avec recherche sans IA (D045), analyse des retours sans IA dans le tableau de bord (D046). Sawa attend son concept (Q12) ; l'assistant FAQ et l'analyse des retours par IA attendent le fournisseur (Q32). |
+| 4. Amélioration continue | En cours : tableau de bord par branche et par période (D046). |
 
 ### Reste à faire en phase 2, dans l'ordre conseillé
 

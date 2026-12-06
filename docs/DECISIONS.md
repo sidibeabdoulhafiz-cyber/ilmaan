@@ -278,3 +278,10 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Les moteurs de recherche les lisent (données FAQPage, uniquement avec les vraies questions et réponses).
 - « Assistant FAQ » sans IA en attendant Q32 : un champ « Posez votre question » affiche les réponses qui partagent le plus de mots avec la question (accents et majuscules ignorés) et, sinon, propose d'écrire à l'équipe. Une IA pourra reformuler plus tard, à partir des mêmes réponses.
 
+
+## D046 — Tableau de bord par branche et analyse des retours sans IA (CDC 9.1, 14, 18, 07/12/2026)
+
+- Le tableau de bord de l'admin a deux filtres : la branche (seulement celles du compte, « Toutes mes branches » s'il y en a plusieurs) et la période (7, 30 ou 90 jours, 12 mois). Une branche hors du périmètre du compte est ignorée, même forcée dans l'adresse.
+- Bloc « Activité », affiché selon les droits de chacun : demandes en cours (formulaires nouveaux ou en cours et briefs à valider), projets en cours, montant encaissé sur la période (paiements réussis, comparé à la période précédente), montant restant à encaisser (factures impayées, crédit déduit) et transferts à vérifier.
+- Bloc « Satisfaction des participants », réservé aux comptes qui voient les formations : note moyenne avec répartition par étoile, part qui recommande, taux de réponse des présents, nombre de notes basses (1 ou 2). La liste des commentaires de la période se filtre sur les notes de 1 à 3.
+- Synthèse rédigée des commentaires par IA : en attente du fournisseur (Q32).
