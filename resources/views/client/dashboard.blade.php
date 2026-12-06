@@ -47,6 +47,12 @@
             <span><span class="block text-sm text-muted">{{ __('client.stat_courses') }}</span><span class="text-2xl font-bold tabular-nums">{{ $courseCount }}</span></span>
             <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
         </a>
+        @if ($bookingCount > 0)
+            <a href="{{ route('client.bookings') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+                <span><span class="block text-sm text-muted">{{ __('sawa.title') }}</span><span class="text-2xl font-bold tabular-nums">{{ $bookingCount }}</span></span>
+                <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+            </a>
+        @endif
         {{-- Always shown: a client given an access code enters it from there. --}}
         <a href="{{ route('client.products') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
             <span><span class="block text-sm text-muted">{{ __('client.stat_products') }}</span><span class="text-2xl font-bold tabular-nums">{{ $productCount }}</span></span>

@@ -9,6 +9,7 @@ use App\Enums\LicenseStatus;
 use App\Enums\QuoteStatus;
 use App\Enums\StageStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Brief;
 use App\Models\CreditLedgerEntry;
 use App\Models\Enrollment;
@@ -47,6 +48,7 @@ class DashboardController extends Controller
             'projectCount' => Project::query()->where('user_id', $user->id)->count(),
             'favoriteCount' => PortfolioReaction::query()->where('user_id', $user->id)->count(),
             'courseCount' => Enrollment::query()->where('user_id', $user->id)->where('status', '!=', EnrollmentStatus::Cancelled->value)->count(),
+            'bookingCount' => Booking::query()->where('user_id', $user->id)->count(),
             'productCount' => ProductLicense::query()->where('user_id', $user->id)->where('status', LicenseStatus::Active->value)->count(),
             'creditBalance' => CreditLedgerEntry::balanceOf($user),
             'referralsOpen' => ReferralSettings::enabled(),

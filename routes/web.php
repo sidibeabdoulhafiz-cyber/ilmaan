@@ -8,6 +8,7 @@ use App\Http\Controllers\AnnouncementSignalController;
 use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\AcademyController;
 use App\Http\Controllers\Client\BillingController;
+use App\Http\Controllers\Client\BookingController;
 use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\EmailVerificationController;
@@ -34,6 +35,7 @@ use App\Http\Controllers\PwaController;
 use App\Http\Controllers\ReferralLinkController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShareImageController;
+use App\Http\Controllers\SpaceController;
 use App\Http\Controllers\WaitlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +94,12 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::post('/espace/produits/{product}/achat', 'store')->middleware('throttle:10,1')->name('client.products.buy.store');
         Route::get('/espace/produits/licences/{license}/telecharger', 'download')->middleware('throttle:20,1')->name('client.products.download');
         Route::get('/espace/produits/licences/{license}/fichier', 'file')->middleware(['signed', 'throttle:20,1'])->name('client.products.file');
+    });
+    Route::controller(BookingController::class)->group(function () {
+        Route::get('/espace/reservations', 'index')->name('client.bookings');
+        Route::get('/espace/reservations/{space}/demande', 'create')->name('client.bookings.create');
+        Route::post('/espace/reservations/{space}/demande', 'store')->middleware('throttle:10,1')->name('client.bookings.store');
+        Route::post('/espace/reservations/{booking}/annuler', 'cancel')->middleware('throttle:10,1')->name('client.bookings.cancel');
     });
     Route::controller(AcademyController::class)->group(function () {
         Route::get('/espace/formations', 'index')->name('client.academy');
@@ -202,6 +210,11 @@ Route::get('/{entitySlug}/conseils', [PostController::class, 'index'])->where('e
 Route::get('/{entitySlug}/conseils/{postSlug}', [PostController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'postSlug' => '[a-z0-9-]+'])
     ->name('posts.show');
+
+// CDC 9.4: a Sawa space or service with its calendar.
+Route::get('/{entitySlug}/espaces/{spaceSlug}', [SpaceController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'spaceSlug' => '[a-z0-9-]+'])
+    ->name('spaces.show');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])

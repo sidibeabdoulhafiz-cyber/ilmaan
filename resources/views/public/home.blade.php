@@ -55,6 +55,10 @@
         @include('sections.courses')
     @endif
 
+    @if (isset($spaces) && $spaces->isNotEmpty())
+        @include('sections.spaces')
+    @endif
+
     @if (isset($products) && $products->isNotEmpty())
         @include('sections.products')
     @endif

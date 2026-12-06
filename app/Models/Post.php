@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Support\ImageConversions;
+use App\Models\Concerns\HasCoverImage;
 use Database\Factories\PostFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -39,6 +38,8 @@ use Illuminate\Support\Str;
  */
 class Post extends Model
 {
+    use HasCoverImage;
+
     /** @use HasFactory<PostFactory> */
     use HasFactory;
 
@@ -107,29 +108,6 @@ class Post extends Model
     public function summary(): string
     {
         return $this->excerpt ?: Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($this->bodyHtml())) ?? ''), 160);
-    }
-
-    public function coverUrl(?int $width = null): ?string
-    {
-        $sizes = $this->cover_sizes ?? [];
-        if ($this->cover_path === null || $sizes === []) {
-            return null;
-        }
-        $chosen = $width === null ? (int) end($sizes) : (collect($sizes)->first(fn (int $w): bool => $w >= $width) ?? (int) end($sizes));
-
-        return Storage::disk('portfolio')->url($this->cover_path.'-'.$chosen.'.webp');
-    }
-
-    public function coverSrcset(): string
-    {
-        return collect($this->cover_sizes ?? [])->map(fn (int $w): string => $this->coverUrl($w).' '.$w.'w')->implode(', ');
-    }
-
-    public function forgetCover(): void
-    {
-        if ($this->cover_path !== null) {
-            ImageConversions::delete($this->cover_path, $this->cover_sizes ?? []);
-        }
     }
 
     /**
