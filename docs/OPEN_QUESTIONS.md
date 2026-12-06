@@ -18,7 +18,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q08 | Identité visuelle | Charte existante ou à créer avec les packs Creative. Les couleurs et polices actuelles des seeders sont des **valeurs de démonstration**. | Phase 1 | ouvert |
 | Q09 | Textes légaux | Conditions générales, politique de confidentialité, mentions légales, cookies, conditions de vente (relecture juriste). | Phase 1 | ouvert |
 | Q10 | Administration | Qui administre la plateforme au quotidien (compte administrateur réel à créer). | Mise en production | ouvert |
-| Q11 | SMS | Activer l'option plus tard, et avec quel fournisseur (non prioritaire). | Phase 3 | ouvert |
+| Q11 | SMS | Activer l'option plus tard, et avec quel fournisseur (non prioritaire). L'option est prête (D043) : il ne manque que le fournisseur, ses clés et le nom d'expéditeur accepté par les opérateurs. | Phase 3 | ouvert |
 | Q12 | Sawa | Concept détaillé avant la phase 3. | Phase 3 | ouvert |
 | Q13 | Adresses | Chemins sur un seul domaine (implémenté par défaut : `/`, `/creative`, `/academy`, `/sawa`) ou sous-domaines / domaines par entité ; **nom de domaine principal**. | Recette | ouvert |
 | Q14 | Nom Academy | « ILMAAN Academy » ou « ILMAAN Académie », et l'adresse `/academy` ou `/academie`. Le slug est modifiable en base ; `/academy` est utilisé par défaut. | Phase 1 | ouvert |

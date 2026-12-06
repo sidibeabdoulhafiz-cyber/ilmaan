@@ -7,6 +7,12 @@
             <input type="checkbox" name="email_consent" value="1" class="mt-1 size-5 shrink-0" @checked(old('email_consent', $user->email_consent))>
             <span><span class="block font-medium">{{ __('client.email_consent') }}</span><span class="text-sm text-muted">{{ __('client.email_consent_hint') }}</span></span>
         </label>
+        @if ($smsOffered)
+            <label class="flex min-h-12 items-start gap-3">
+                <input type="checkbox" name="sms_consent" value="1" class="mt-1 size-5 shrink-0" @checked(old('sms_consent', $user->sms_consent))>
+                <span><span class="block font-medium">{{ __('client.sms_consent') }}</span><span class="text-sm text-muted">{{ __('client.sms_consent_hint', ['phone' => $user->phone]) }}</span></span>
+            </label>
+        @endif
         <fieldset class="grid gap-2">
             <legend class="label mb-2">{{ __('client.topics') }}</legend>
             @foreach ($topics as $value => $label)

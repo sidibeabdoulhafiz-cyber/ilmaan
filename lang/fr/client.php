@@ -106,6 +106,8 @@ return [
     'email_consent_hint' => 'Au plus quelques messages par semaine. Désinscription en un clic dans chaque email.',
     'topics' => 'Sujets qui vous intéressent',
     'topic_offers' => 'Offres et promotions',
+    'sms_consent' => 'Recevoir aussi les nouvelles de mes projets par SMS',
+    'sms_consent_hint' => 'Au :phone. Vous pouvez arrêter à tout moment ici.',
     'push_title' => 'Notifications sur vos appareils',
     'push_devices' => '{0} Aucun appareil ne reçoit encore nos notifications.|{1} Un appareil reçoit nos notifications sur ces sujets.|[2,*] :count appareils reçoivent nos notifications sur ces sujets.',
     'push_topics' => ['creative' => 'ILMAAN Creative', 'academy' => 'ILMAAN Academy', 'sawa' => 'ILMAAN Sawa', 'offers' => 'Offres', 'projects' => 'Mes projets'],

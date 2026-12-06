@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Notifications\Channels\PushChannel;
+use App\Notifications\Channels\SmsChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -26,7 +27,16 @@ class ProjectMessage extends Notification implements ShouldQueue
     public function via(object $notifiable): array
     {
         // Clients who chose the "Mes projets" topic also get it on their devices (CDC 13); the team keeps email.
-        return PushChannel::wants($notifiable) ? ['mail', PushChannel::class] : ['mail'];
+        return array_values(array_filter([
+            'mail',
+            PushChannel::wants($notifiable) ? PushChannel::class : null,
+            SmsChannel::wants($notifiable) ? SmsChannel::class : null, // CDC 13: optional, off by default
+        ]));
+    }
+
+    public function toSms(object $notifiable): string
+    {
+        return $this->subject.' : '.$this->actionUrl;
     }
 
     /** @return array{title: string, body: string, url: string, tag: string} */

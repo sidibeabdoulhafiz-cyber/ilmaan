@@ -107,7 +107,7 @@ Le même schéma sert pour les devis, les formations et les produits.
 
 ### Migrations
 
-- Elles sont datées `2026_12_07_000X00`. La dernière est `001000` (blog).
+- Elles sont datées `2026_12_07_000X00`. La dernière est `001100` (SMS en option).
 
 ### Accès
 

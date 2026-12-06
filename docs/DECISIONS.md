@@ -257,3 +257,10 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Référencement : données BlogPosting, partage en format article, plan du site (la page Conseils, chaque article, et désormais les formations, qui y manquaient).
 - Admin → Contenus → Conseils (blog), droit « Conseils (blog) » : chaque responsable d'entité écrit et publie pour son entité, le responsable communication pour toutes ; l'éditeur écrit sans publier. Le responsable communication reçoit aussi les droits d'emailing et de notifications que le CDC 13.1 lui donne.
 
+## D043 — SMS en option (CDC 13, phase 3, 07/12/2026)
+
+- Éteint par défaut. Entités → ILMAAN → Contenus du site → SMS (option) : interrupteur, nom de l'expéditeur (11 lettres ou chiffres), bouton « Envoyer un SMS d'essai ».
+- Le client accepte les SMS dans Mes préférences (la case n'apparaît que si l'option est active et qu'il a donné son numéro) ; chaque réponse est inscrite au registre des consentements (canal sms).
+- Usage : les nouvelles de ses projets (livraison, message, étape à valider) arrivent aussi par SMS, en plus de l'email. Les codes de confirmation restent envoyés par email.
+- Aucun fournisseur n'est choisi (Q11) : l'envoi passe par une interface et, en attendant, va au journal (numéro masqué). Ajouter l'adaptateur du fournisseur retenu suffira.
+

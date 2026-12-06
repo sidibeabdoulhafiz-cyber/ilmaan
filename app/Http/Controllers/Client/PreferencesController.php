@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Entity;
 use App\Models\PushSubscription;
 use App\Models\User;
+use App\Support\SmsSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -28,6 +29,7 @@ class PreferencesController extends Controller
             // Topics of the devices already subscribed (the same on all of them); by default all.
             'chosenPushTopics' => PushSubscription::query()->where('user_id', $user->id)->latest('id')->value('topics') ?? PushSubscription::TOPICS,
             'deviceCount' => PushSubscription::query()->where('user_id', $user->id)->count(),
+            'smsOffered' => SmsSettings::enabled() && filled($user->phone),
         ]);
     }
 
@@ -36,6 +38,7 @@ class PreferencesController extends Controller
         $user = $this->user($request);
         $data = $request->validate([
             'email_consent' => ['nullable', 'boolean'],
+            'sms_consent' => ['nullable', 'boolean'],
             'topics' => ['nullable', 'array'],
             'topics.*' => ['string', Rule::in(array_keys($this->topics()))],
             'push_topics' => ['nullable', 'array'],
@@ -43,6 +46,9 @@ class PreferencesController extends Controller
         ]);
 
         $consent($user, (bool) ($data['email_consent'] ?? false), 'preferences', $request->ip());
+        if (SmsSettings::enabled() && filled($user->phone)) {
+            $consent($user, (bool) ($data['sms_consent'] ?? false), 'preferences', $request->ip(), 'sms');
+        }
         $user->forceFill(['topics' => array_values($data['topics'] ?? [])])->save();
         if ($request->has('push_topics_shown')) {
             $pushTopics = array_values(array_unique($data['push_topics'] ?? []));
