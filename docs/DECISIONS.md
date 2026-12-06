@@ -264,3 +264,11 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Usage : les nouvelles de ses projets (livraison, message, étape à valider) arrivent aussi par SMS, en plus de l'email. Les codes de confirmation restent envoyés par email.
 - Aucun fournisseur n'est choisi (Q11) : l'envoi passe par une interface et, en attendant, va au journal (numéro masqué). Ajouter l'adaptateur du fournisseur retenu suffira.
 
+## D044 — Paiement par transfert Mobile Money, solution de secours (CDC 12, 07/12/2026)
+
+- Éteint tant que ILMAAN n'a pas donné ses numéros (Q52) : Entités → ILMAAN → Contenus du site → Paiement par transfert (interrupteur, jusqu'à 4 numéros Wave, Orange Money, MTN MoMo ou Moov Money, consignes).
+- Sur une facture à payer, le client ouvre « Payer par transfert Mobile Money », envoie le montant dû à l'un des numéros, puis indique le service, la référence du transfert et la capture du reçu (image, 5 Mo au plus, gardée privée).
+- Les personnes qui gèrent les paiements reçoivent un email ; Facturation → Transferts à vérifier montre la capture, le montant attendu et la référence. « Accepter » (après vérification sur le compte) enregistre un paiement « Transfert vérifié » : la facture passe en payée et tout suit comme pour un paiement en ligne (reçu, email, crédit, parrainage). « Refuser » demande une raison, envoyée au client, qui peut renvoyer un justificatif.
+- Une référence ne sert qu'une fois par service ; un seul justificatif en attente par facture.
+- Pas de lecture automatique de la capture (OCR) : le client tape la référence (Q33, proposition maintenue : bibliothèque lourde pour un gain faible).
+

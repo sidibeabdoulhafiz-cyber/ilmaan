@@ -3,6 +3,7 @@
 use App\Enums\LegalPageKey;
 use App\Http\Controllers\Admin\AnnouncementPreviewController;
 use App\Http\Controllers\Admin\FormFileController;
+use App\Http\Controllers\Admin\PaymentProofFileController;
 use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\AcademyController;
 use App\Http\Controllers\Client\BillingController;
@@ -52,6 +53,7 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/factures/{invoice}', 'invoice')->name('client.invoices.show');
         Route::post('/espace/factures/{invoice}/payer', 'pay')->middleware('throttle:10,1')->name('client.invoices.pay');
         Route::post('/espace/factures/{invoice}/credit', 'useCredit')->middleware('throttle:10,1')->name('client.invoices.credit');
+        Route::post('/espace/factures/{invoice}/transfert', 'submitProof')->middleware('throttle:5,1')->name('client.invoices.proof');
         Route::get('/espace/factures/{invoice}/recu', 'receipt')->name('client.invoices.receipt');
         Route::get('/espace/devis/{quote}', 'quote')->name('client.quotes.show');
         Route::post('/espace/devis/{quote}/accepter', 'accept')->middleware('throttle:10,1')->name('client.quotes.accept');
@@ -107,6 +109,8 @@ Route::get('/admin/annonces/{announcement}/apercu', AnnouncementPreviewControlle
     ->middleware('auth:staff')->name('admin.announcements.preview');
 Route::get('/admin/demandes/{submission}/fichier/{field}', FormFileController::class)
     ->middleware('auth:staff')->where('field', '[a-z0-9_]+')->name('admin.form-files');
+Route::get('/admin/justificatifs/{proof}/capture', PaymentProofFileController::class)
+    ->middleware('auth:staff')->name('admin.payment-proofs.file');
 
 // Provider notifications (CSRF excluded in bootstrap/app.php; signature verified on the raw body).
 Route::post('/webhooks/paiement/{gateway}', PaymentWebhookController::class)

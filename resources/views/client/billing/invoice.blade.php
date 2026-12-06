@@ -42,6 +42,7 @@
             <button class="btn btn-primary btn-lg w-full sm:w-auto sm:justify-self-start"><span class="spinner busy-spinner"></span>{{ __('client.pay_button', ['amount' => Money::fcfa($invoice->amountDue())]) }}<x-ui.icon name="arrow" class="nudge" /></button>
             <p class="text-sm text-muted">{{ __('client.pay_terms') }} <a href="{{ \App\Models\LegalPage::urlFor(\App\Enums\LegalPageKey::TermsOfSale) }}" class="link" target="_blank" rel="noopener">{{ __('client.pay_terms_link') }}</a>.</p>
         </form>
+        @include('client.billing._transfer')
     @endcan
 
     @if ($invoice->isPaid())

@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Client;
 use App\Actions\Billing\AcceptQuote;
 use App\Actions\Billing\ApplyCoupon;
 use App\Actions\Billing\StartPayment;
+use App\Actions\Billing\SubmitPaymentProof;
 use App\Actions\Credit\ApplyCredit;
+use App\Enums\MobileMoneyOperator;
+use App\Enums\ProofStatus;
 use App\Enums\QuoteStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Middleware\RememberPromoCode;
@@ -13,12 +16,14 @@ use App\Models\CreditLedgerEntry;
 use App\Models\Invoice;
 use App\Models\Quote;
 use App\Models\User;
+use App\Support\ManualPaymentSettings;
 use App\Support\Money;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -46,7 +51,28 @@ class BillingController extends Controller
         return view('client.billing.invoice', [
             'invoice' => $invoice->load('quote.lines', 'payments', 'entity'),
             'creditBalance' => CreditLedgerEntry::balanceOf($user),
+            'transfer' => ManualPaymentSettings::enabled() ? ManualPaymentSettings::accounts() : [],
+            'transferInstructions' => ManualPaymentSettings::instructions(),
+            'pendingProof' => $invoice->proofs()->where('status', ProofStatus::Pending->value)->latest('id')->first(),
+            'lastRejectedProof' => $invoice->proofs()->where('status', ProofStatus::Rejected->value)->latest('id')->first(),
         ]);
+    }
+
+    /** CDC 12, plan B: the client declares a Mobile Money transfer with its receipt; a manager checks it. */
+    public function submitProof(Request $request, Invoice $invoice, SubmitPaymentProof $submit): RedirectResponse
+    {
+        Gate::authorize('pay', $invoice);
+        $data = $request->validate([
+            'operator' => ['required', Rule::enum(MobileMoneyOperator::class)],
+            'reference' => ['required', 'string', 'min:4', 'max:60', 'regex:/^[A-Za-z0-9 .\-]+$/'],
+            'screenshot' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ]);
+
+        /** @var User $user */
+        $user = $request->user();
+        $submit($invoice, $user, MobileMoneyOperator::from($data['operator']), $data['reference'], $data['screenshot']);
+
+        return redirect()->route('client.invoices.show', $invoice)->with('status', __('client.proof_sent'));
     }
 
     /** CDC 11.2: the wallet pays what it can; the rest is paid online. */

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Entities\Schemas;
 use App\Contracts\SmsSender;
 use App\Enums\EntityStatus;
 use App\Enums\LogoType;
+use App\Enums\MobileMoneyOperator;
 use App\Models\Entity;
 use App\Support\Phone;
 use App\Support\SiteTexts;
@@ -39,7 +40,7 @@ final class EntityContentForm
     public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
-    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms'];
+    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
 
     /** Image settings stored as public URLs on the "site" disk. */
     public const IMAGES = ['header.logo', 'seo.share_image'];
@@ -291,6 +292,17 @@ final class EntityContentForm
                     TextInput::make('global.emailing.weekly_cap')->label('Campagnes par contact et par semaine au plus')->integer()->minValue(1)->maxValue(20)->required(),
                     TextInput::make('global.emailing.quiet_start')->label('Heures calmes : de (heure)')->integer()->minValue(0)->maxValue(23)->required(),
                     TextInput::make('global.emailing.quiet_end')->label('jusqu’à (heure)')->integer()->minValue(0)->maxValue(23)->required(),
+                ]),
+            Section::make('Paiement par transfert (solution de secours)')->collapsible()
+                ->description('Le client envoie l’argent par Mobile Money puis la capture du reçu ; vous vérifiez dans Facturation → Transferts à vérifier.')->schema([
+                    Toggle::make('global.manual_payment.enabled')->label('Proposer le paiement par transfert'),
+                    Repeater::make('global.manual_payment.accounts')->label('Numéros où recevoir les transferts')->addActionLabel('Ajouter un numéro')
+                        ->columns(3)->maxItems(4)->defaultItems(0)->schema([
+                            Select::make('operator')->label('Service')->options(MobileMoneyOperator::options())->required(),
+                            TextInput::make('number')->label('Numéro')->required()->maxLength(20),
+                            TextInput::make('holder')->label('Au nom de')->maxLength(80),
+                        ]),
+                    Textarea::make('global.manual_payment.instructions')->label('Consignes (facultatif)')->rows(2)->maxLength(500),
                 ]),
             Section::make('SMS (option)')->key('sms-option')->columns(2)->collapsible()
                 ->description('Canal secondaire, éteint par défaut. Les clients qui l’acceptent reçoivent aussi par SMS les nouvelles de leurs projets.')->schema([
