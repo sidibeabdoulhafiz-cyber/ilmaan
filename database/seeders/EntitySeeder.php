@@ -44,6 +44,7 @@ class EntitySeeder extends Seeder
             // CDC 6.3: client reminder after 3 days, previews kept 30 days after delivery. TODO(owner): link validity (Q35).
             'projects' => ['reminder_days' => 3, 'preview_retention_days' => 30, 'link_validity_days' => 14, 'delivery_retention_days' => 90, 'delivery_reminder_days' => 7], // delivery: proposal Q36
             'socials' => [], // TODO(owner): social links (Q15)
+            'security' => ['code_validity_minutes' => 10, 'code_max_attempts' => 5, 'code_sends_per_hour' => 5], // CDC 4 and 13
         ]);
 
         $portal = $this->entity('ILMAAN', 'ilmaan', EntityStatus::Active, 0, true, [

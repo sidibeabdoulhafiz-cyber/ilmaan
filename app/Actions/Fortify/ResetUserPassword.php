@@ -15,6 +15,7 @@ class ResetUserPassword implements ResetsUserPasswords
     {
         Validator::make($input, ['password' => $this->passwordRules()])->validate();
 
-        $user->forceFill(['password' => $input['password']])->save();
+        // The reset link reached the mailbox: the address is confirmed too.
+        $user->forceFill(['password' => $input['password'], 'email_verified_at' => $user->email_verified_at ?? now()])->save();
     }
 }

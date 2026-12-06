@@ -169,3 +169,9 @@ Planification : début, fin, priorité (une seule annonce par emplacement : la p
 Aperçu mobile et ordinateur côte à côte avant publication (lien signé valable 30 minutes ; seul ce lien peut être affiché dans un cadre). L'ancienne barre d'annonce de chaque entité est devenue une annonce « barre tout en haut » ; le champ a quitté l'onglet En-tête.
 
 Non couvert ici : le ciblage par rôle (les clients n'ont pas de rôle en phase 1) et l'historique des versions des annonces.
+
+## D033 — Confirmation de l'email par code (07/12/2026)
+
+CDC 4 et 13 : à l'inscription, le client reçoit par email un code à 6 chiffres, valable 10 minutes, avec 5 essais. L'espace client s'ouvre une fois le code saisi, puis le client revient là où il allait (brief, devis). Le code est stocké sous forme d'empreinte, jamais en clair ; il part tout de suite, sans file d'attente.
+
+Le CDC ne fixe pas la limite d'envois : 5 codes par heure et par compte, proposition réglable avec la durée et les essais dans Entités → ILMAAN → Contenus du site → Commun au groupe → Code de confirmation par email. Les comptes déjà créés sont considérés comme confirmés ; un client créé depuis un formulaire confirme son adresse en choisissant son mot de passe par le lien reçu. L'équipe n'est pas concernée (double authentification déjà obligatoire).

@@ -7,6 +7,7 @@ use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\BillingController;
 use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
+use App\Http\Controllers\Client\EmailVerificationController;
 use App\Http\Controllers\Client\FavoriteController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProjectController;
@@ -24,7 +25,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicSiteController::class, 'portal'])->name('portal');
 
-Route::middleware('auth:web')->group(function () {
+Route::middleware('auth:web')->controller(EmailVerificationController::class)->group(function () {
+    Route::get('/espace/confirmation', 'show')->name('verification.notice');
+    Route::post('/espace/confirmation', 'verify')->middleware('throttle:10,1')->name('verification.check');
+    Route::post('/espace/confirmation/renvoyer', 'resend')->middleware('throttle:6,1')->name('verification.resend');
+});
+
+// CDC 13: the client space opens once the email is confirmed by its code.
+Route::middleware(['auth:web', 'verified'])->group(function () {
     Route::get('/espace', DashboardController::class)->name('client.dashboard');
 
     Route::controller(BillingController::class)->group(function () {

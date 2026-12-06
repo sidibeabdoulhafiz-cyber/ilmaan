@@ -33,7 +33,7 @@ final class EntityContentForm
     public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
-    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects'];
+    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security'];
 
     /** Image settings stored as public URLs on the "site" disk. */
     public const IMAGES = ['header.logo', 'seo.share_image'];
@@ -272,6 +272,12 @@ final class EntityContentForm
                 TextInput::make('global.projects.delivery_reminder_days')->label('Rappel au client avant suppression (jours)')->integer()->minValue(0)->maxValue(60),
                 TextInput::make('global.projects.link_validity_days')->label('Validité du lien de validation (jours)')->integer()->minValue(1)->maxValue(90),
             ]),
+            Section::make('Code de confirmation par email')->columns(3)->collapsible()
+                ->description('Code à 6 chiffres envoyé à chaque nouveau client pour confirmer son adresse.')->schema([
+                    TextInput::make('global.security.code_validity_minutes')->label('Valable pendant (minutes)')->integer()->minValue(1)->maxValue(60)->required(),
+                    TextInput::make('global.security.code_max_attempts')->label('Essais permis')->integer()->minValue(1)->maxValue(10)->required(),
+                    TextInput::make('global.security.code_sends_per_hour')->label('Envois par heure au plus')->integer()->minValue(1)->maxValue(20)->required(),
+                ]),
         ]);
     }
 
