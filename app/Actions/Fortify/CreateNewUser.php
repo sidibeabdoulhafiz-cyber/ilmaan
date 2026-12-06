@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Actions\Emailing\RecordConsent;
 use App\Actions\Referrals\AttachReferral;
 use App\Enums\LegalPageKey;
 use App\Models\LegalPage;
@@ -49,6 +50,9 @@ class CreateNewUser implements CreatesNewUsers
         if (Role::query()->where('name', Role::CLIENT)->exists()) {
             $user->assignRole(Role::CLIENT);
         }
+
+        // CDC 13: consent to marketing emails is opt-in, logged with its source.
+        app(RecordConsent::class)($user, ! empty($input['marketing']), 'sign-up', request()->ip());
 
         app(AttachReferral::class)($user, $input['referral_code'], request()->ip(), request()->cookie(ReferralCode::DEVICE_COOKIE));
         if (request()->hasSession()) {

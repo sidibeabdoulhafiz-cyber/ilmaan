@@ -14,6 +14,10 @@
             </label>
             @error('terms')<p id="terms-error" class="field-error">{{ $message }}</p>@enderror
         </div>
+        <label class="flex min-h-12 items-start gap-3">
+            <input type="checkbox" name="marketing" value="1" class="mt-1 size-5" @checked(old('marketing'))>
+            <span>{{ __('auth_ui.marketing') }}</span>
+        </label>
         <button type="submit" class="btn btn-primary btn-lg"><span class="spinner busy-spinner"></span>{{ __('auth_ui.register_submit') }}</button>
     </form>
     <p class="mt-4"><a href="{{ route('login') }}" class="tap link text-sm">{{ __('auth_ui.has_account') }}</a></p>

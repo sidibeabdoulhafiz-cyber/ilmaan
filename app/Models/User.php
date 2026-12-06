@@ -25,6 +25,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string $email
  * @property string|null $phone
  * @property Carbon|null $birth_date
+ * @property bool $email_consent
+ * @property array<int, string>|null $topics
  * @property string|null $app_authentication_secret
  * @property array<int, string>|null $app_authentication_recovery_codes
  */
@@ -53,6 +55,8 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             'email_verified_at' => 'datetime',
             'terms_accepted_at' => 'datetime',
             'birth_date' => 'date',
+            'email_consent' => 'boolean',
+            'topics' => 'array',
             'legal_acceptances' => 'array',
             'password' => 'hashed',
             'app_authentication_secret' => 'encrypted',

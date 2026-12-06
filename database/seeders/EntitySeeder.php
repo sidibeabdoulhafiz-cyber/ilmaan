@@ -48,6 +48,8 @@ class EntitySeeder extends Seeder
             'security' => ['code_validity_minutes' => 10, 'code_max_attempts' => 5, 'code_sends_per_hour' => 5], // CDC 4 and 13
             // CDC 4: referral safety delay of 7 days. TODO(owner): daily cap and review threshold (Q47).
             // CDC 11.4: every loyalty mechanism stays off until ILMAAN sets it (Q49).
+            // CDC 4: 300 emails a day on the free plan; reserve, weekly cap and quiet hours are proposals (Q50).
+            'emailing' => ['daily_limit' => 300, 'transactional_reserve' => 50, 'weekly_cap' => 2, 'quiet_start' => 21, 'quiet_end' => 8],
             'loyalty' => ['cashback_enabled' => false, 'cashback_percent' => null, 'cashback_validity_days' => null, 'birthday_enabled' => false, 'birthday_percent' => null, 'birthday_validity_days' => 30],
             'referral' => ['enabled' => true, 'safety_days' => 7, 'daily_cap' => null, 'review_above' => null],
         ]);

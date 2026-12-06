@@ -12,10 +12,12 @@ use App\Http\Controllers\Client\EmailVerificationController;
 use App\Http\Controllers\Client\FavoriteController;
 use App\Http\Controllers\Client\PartnerController;
 use App\Http\Controllers\Client\PaymentReturnController;
+use App\Http\Controllers\Client\PreferencesController;
 use App\Http\Controllers\Client\ProductController as ClientProductController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\Client\ReferralController as ClientReferralController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\EmailTrackingController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\LegalPageController;
@@ -71,6 +73,8 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
     Route::get('/espace/parrainage', [ClientReferralController::class, 'show'])->name('client.referrals');
     Route::post('/espace/parrainage/anniversaire', [ClientReferralController::class, 'birthday'])->middleware('throttle:10,1')->name('client.birthday');
+    Route::get('/espace/preferences', [PreferencesController::class, 'show'])->name('client.preferences');
+    Route::put('/espace/preferences', [PreferencesController::class, 'update'])->middleware('throttle:10,1')->name('client.preferences.update');
     Route::get('/espace/partenaire', [PartnerController::class, 'show'])->name('client.partner');
     Route::post('/espace/partenaire', [PartnerController::class, 'apply'])->middleware('throttle:5,1')->name('client.partner.apply');
     Route::controller(ClientProductController::class)->group(function () {
@@ -122,6 +126,12 @@ Route::post('/paiement-test/{session}', [FakeCheckoutController::class, 'complet
 // CDC 11.2: the referral link counts the visit, keeps the code until sign-up, then opens the sign-up page.
 Route::get('/parrainage/{code}', ReferralLinkController::class)->where('code', '[A-Za-z0-9-]{3,20}')
     ->middleware('throttle:30,1')->name('referral.visit');
+
+// CDC 13.1: campaign email tracking and unsubscribe (the token is the secret; clicks are signed).
+Route::get('/e/o/{token}.gif', [EmailTrackingController::class, 'open'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:120,1')->name('email.open');
+Route::get('/e/c/{token}', [EmailTrackingController::class, 'click'])->where('token', '[A-Za-z0-9]{40}')->middleware(['signed', 'throttle:60,1'])->name('email.click');
+Route::get('/desinscription/{token}', [EmailTrackingController::class, 'unsubscribeForm'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:30,1')->name('email.unsubscribe');
+Route::post('/desinscription/{token}', [EmailTrackingController::class, 'unsubscribe'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:10,1')->name('email.unsubscribe.confirm');
 
 // CDC 5: robots.txt and sitemaps (an index, then one sitemap per entity).
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
