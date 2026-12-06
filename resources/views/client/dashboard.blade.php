@@ -43,5 +43,14 @@
             <span><span class="block text-sm text-muted">{{ __('client.stat_favorites') }}</span><span class="text-2xl font-bold tabular-nums">{{ $favoriteCount }}</span></span>
             <span class="arrow-link"><x-ui.icon name="heart" class="size-5" /></span>
         </a>
+        <a href="{{ route('client.academy') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+            <span><span class="block text-sm text-muted">{{ __('client.stat_courses') }}</span><span class="text-2xl font-bold tabular-nums">{{ $courseCount }}</span></span>
+            <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+        </a>
+        {{-- Always shown: a client given an access code enters it from there. --}}
+        <a href="{{ route('client.products') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+            <span><span class="block text-sm text-muted">{{ __('client.stat_products') }}</span><span class="text-2xl font-bold tabular-nums">{{ $productCount }}</span></span>
+            <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+        </a>
     </section>
 </x-layouts.client>

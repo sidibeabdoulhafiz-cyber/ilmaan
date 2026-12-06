@@ -11,6 +11,7 @@ use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\EmailVerificationController;
 use App\Http\Controllers\Client\FavoriteController;
 use App\Http\Controllers\Client\PaymentReturnController;
+use App\Http\Controllers\Client\ProductController as ClientProductController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\FakeCheckoutController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\FormController;
 use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\SeoController;
@@ -63,6 +65,14 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/projets/{project}/livraison', 'download')->middleware('throttle:20,1')->name('client.projects.download');
     });
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
+    Route::controller(ClientProductController::class)->group(function () {
+        Route::get('/espace/produits', 'index')->name('client.products');
+        Route::post('/espace/produits/code', 'redeem')->middleware('throttle:10,1')->name('client.products.redeem');
+        Route::get('/espace/produits/{product}/achat', 'create')->name('client.products.buy');
+        Route::post('/espace/produits/{product}/achat', 'store')->middleware('throttle:10,1')->name('client.products.buy.store');
+        Route::get('/espace/produits/licences/{license}/telecharger', 'download')->middleware('throttle:20,1')->name('client.products.download');
+        Route::get('/espace/produits/licences/{license}/fichier', 'file')->middleware(['signed', 'throttle:20,1'])->name('client.products.file');
+    });
     Route::controller(AcademyController::class)->group(function () {
         Route::get('/espace/formations', 'index')->name('client.academy');
         Route::get('/espace/formations/sessions/{session}/inscription', 'create')->name('client.academy.enroll');
@@ -140,6 +150,10 @@ Route::get('/{entitySlug}/brief', BriefLandingController::class)->where('entityS
 // CDC 9.3: anyone may check a certificate from its QR code.
 Route::get('/certificats/{code}', [CourseController::class, 'verify'])->where('code', '[A-Za-z0-9]{12}')
     ->middleware('throttle:30,1')->name('certificates.verify');
+
+Route::get('/{entitySlug}/produits/{productSlug}', [ProductController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'productSlug' => '[a-z0-9-]+'])
+    ->name('products.show');
 
 Route::get('/{entitySlug}/formations/{courseSlug}', [CourseController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'courseSlug' => '[a-z0-9-]+'])

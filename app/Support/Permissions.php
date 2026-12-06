@@ -28,6 +28,7 @@ final class Permissions
         'users' => 'Utilisateurs',
         'roles' => 'Rôles',
         'courses' => 'Formations et sessions',
+        'products' => 'Produits numériques',
     ];
 
     /** @var array<string, string> */

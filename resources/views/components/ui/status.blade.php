@@ -4,7 +4,7 @@
         'paid', 'success', 'accepted', 'validated', 'done', 'delivered', 'approved', 'confirmed', 'completed' => 'status-success',
         'active', 'scheduled' => 'status-info',
         'unpaid', 'pending', 'sent', 'submitted', 'in_progress', 'awaiting_client', 'changes_requested' => 'status-warning',
-        'failed', 'declined', 'cancelled', 'expired', 'spam' => 'status-danger',
+        'failed', 'declined', 'cancelled', 'expired', 'spam', 'revoked' => 'status-danger',
         default => 'status-neutral',
     };
 @endphp

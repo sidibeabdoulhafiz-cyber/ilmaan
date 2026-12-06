@@ -16,6 +16,8 @@ return [
     'stat_briefs' => 'Briefs',
     'stat_unpaid' => 'Reste à payer',
     'stat_favorites' => 'Mes favoris',
+    'stat_courses' => 'Mes formations',
+    'stat_products' => 'Mes produits',
 
     // Favorites
     'favorites_title' => 'Mes favoris',

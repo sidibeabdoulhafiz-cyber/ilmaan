@@ -48,7 +48,7 @@ class RolesAndPermissionsSeeder extends Seeder
         }
 
         // CDC 9.3: the Academy manager runs courses and sessions; a trainer only reaches the sessions assigned to them.
-        Role::query()->where('name', 'academy-manager')->firstOrFail()->givePermissionTo(Permissions::for(['courses'], Permissions::ACTIONS));
+        Role::query()->where('name', 'academy-manager')->firstOrFail()->givePermissionTo(Permissions::for(['courses', 'products'], Permissions::ACTIONS));
         $role('trainer', 'Formateur', true)->entities()->sync(Entity::query()->where('slug', 'academy')->pluck('id'));
 
         // CDC 3.1: the chief designer receives requests, assigns work and records client decisions.

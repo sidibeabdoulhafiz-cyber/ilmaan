@@ -48,6 +48,15 @@ final class SiteTexts
             'duration' => ['Titre : durée', 'Durée'],
             'contact' => ['Lien quand le prix est sur demande', 'Nous contacter'],
         ]],
+        'products' => ['label' => 'Produits numériques', 'texts' => [
+            'label' => ['Petit titre de la section', 'Ressources'],
+            'title' => ['Titre de la section', 'Produits numériques'],
+            'buy' => ['Bouton d’achat', 'Obtenir'],
+            'free' => ['Prix nul', 'Gratuit'],
+            'on_request' => ['Prix non affiché', 'Sur demande'],
+            'contents' => ['Titre : contenu', 'Ce que vous recevez'],
+            'delivery' => ['Note sous le bouton', 'Accès immédiat dans votre espace après le paiement.'],
+        ]],
         'contact' => ['label' => 'Bandeau contact', 'texts' => [
             'title' => ['Titre', 'Parlons de votre projet.'],
             'brief_label' => ['Bouton brief', 'Démarrer mon brief'],
