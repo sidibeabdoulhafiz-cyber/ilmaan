@@ -229,3 +229,12 @@ Deux mécanismes, chacun activé séparément dans Entités → ILMAAN → Conte
 
 Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent par les annonces (ciblage par site, page, visiteur ou client, D032), les codes promo par entité (D031) et les automatisations d'emailing (CDC 13), qui suivent. Un code promo peut désormais être réservé à un client.
 
+
+## D040 — Emailing : campagnes et automatisations (CDC 13, 13.1, 07/12/2026)
+
+- Consentement explicite : case non cochée à l'inscription, modifiable dans Espace client → Préférences (avec les centres d'intérêt). Chaque changement est inscrit dans un registre qu'on ne modifie jamais (`consents` : date, source, adresse IP). Seuls les clients consentants, à l'adresse vérifiée et hors équipe reçoivent une campagne.
+- Admin → Communication : modèles de message (4 brouillons à relire, Q50) et campagnes. Une campagne a un objet et un texte personnalisables ({{prenom}}, {{nom}}), un bouton facultatif, un public (tous, clients ayant payé, prospects, partenaires) et des branches d'intérêt (payé dans la branche ou intérêt coché). Le nombre de destinataires s'affiche pendant la saisie. Aperçu à 375 px, envoi d'essai à soi-même, programmation, annulation.
+- Automatisation récurrente : « répéter tous les N jours », nombre maximal d'envois, et arrêt pour les contacts qui ont agi (clic ou paiement depuis le premier envoi).
+- Plan d'envoi : quota quotidien (300) moins une réserve pour les emails transactionnels (50) ; le surplus part les jours suivants. Plafond de 2 campagnes par contact sur 7 jours. Rien ne part entre 21 h et 8 h. Tout se règle dans Entités → ILMAAN → Contenus du site → Emailing. La tâche `emailing:send` tourne toutes les 5 minutes.
+- Suivi : ouverture (image invisible), clics (liens signés, aucune redirection vers une adresse non signée), désinscription en un clic depuis chaque email (lien et en-tête de désinscription), confirmée sur une page.
+- L'envoi réel dépend du domaine d'envoi (Q23) ; en attendant, les emails vont au journal.

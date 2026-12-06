@@ -52,6 +52,10 @@
             <span><span class="block text-sm text-muted">{{ __('client.stat_products') }}</span><span class="text-2xl font-bold tabular-nums">{{ $productCount }}</span></span>
             <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
         </a>
+        <a href="{{ route('client.preferences') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+            <span class="font-semibold">{{ __('client.preferences_title') }}</span>
+            <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+        </a>
         @if ($isPartner)
             <a href="{{ route('client.partner') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
                 <span class="font-semibold">{{ __('partners.dashboard_card') }}</span>

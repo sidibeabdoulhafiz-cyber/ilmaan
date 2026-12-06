@@ -2,6 +2,7 @@
 
 // Generic interface labels (D008). Editorial content lives in app_settings.
 return [
+    'marketing' => 'J’accepte de recevoir les nouvelles et offres d’ILMAAN par email (facultatif).',
     'back_home' => 'Retour à l’accueil',
     'login_title' => 'Connexion',
     'login_for_brief' => 'Connectez-vous ou créez votre compte pour commencer votre brief : vos réponses seront enregistrées au fur et à mesure et vous retrouverez le suivi de votre projet dans votre espace.',
