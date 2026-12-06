@@ -6,6 +6,7 @@
         <x-field name="phone" type="tel" :label="__('auth_ui.phone')" autocomplete="tel" inputmode="tel" :hint="__('auth_ui.phone_hint')" placeholder="+225 07 00 00 00 00…" />
         <x-field name="password" type="password" :label="__('auth_ui.password')" autocomplete="new-password" :hint="__('auth_ui.password_hint')" required />
         <x-field name="password_confirmation" type="password" :label="__('auth_ui.password_confirm')" autocomplete="new-password" required />
+        <x-field name="referral_code" :label="__('referrals.register_code')" :hint="__('referrals.register_code_hint')" :value="session(\App\Models\ReferralCode::SESSION_KEY)" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" />
         <div class="grid gap-1">
             <label class="flex min-h-12 items-start gap-3">
                 <input type="checkbox" name="terms" value="1" class="mt-1 size-5" @error('terms') aria-invalid="true" aria-describedby="terms-error" @enderror>

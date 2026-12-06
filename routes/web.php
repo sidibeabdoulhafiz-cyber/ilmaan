@@ -13,6 +13,7 @@ use App\Http\Controllers\Client\FavoriteController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProductController as ClientProductController;
 use App\Http\Controllers\Client\ProjectController;
+use App\Http\Controllers\Client\ReferralController as ClientReferralController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\ReferralLinkController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShareImageController;
 use App\Http\Controllers\WaitlistController;
@@ -65,6 +67,7 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/projets/{project}/livraison', 'download')->middleware('throttle:20,1')->name('client.projects.download');
     });
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
+    Route::get('/espace/parrainage', ClientReferralController::class)->name('client.referrals');
     Route::controller(ClientProductController::class)->group(function () {
         Route::get('/espace/produits', 'index')->name('client.products');
         Route::post('/espace/produits/code', 'redeem')->middleware('throttle:10,1')->name('client.products.redeem');
@@ -110,6 +113,10 @@ Route::post('/portfolio/{item}/vue', [PortfolioController::class, 'view'])->midd
 
 Route::get('/paiement-test/{session}', [FakeCheckoutController::class, 'show'])->name('fake-checkout.show');
 Route::post('/paiement-test/{session}', [FakeCheckoutController::class, 'complete'])->name('fake-checkout.complete');
+
+// CDC 11.2: the referral link counts the visit, keeps the code until sign-up, then opens the sign-up page.
+Route::get('/parrainage/{code}', ReferralLinkController::class)->where('code', '[A-Za-z0-9-]{3,20}')
+    ->middleware('throttle:30,1')->name('referral.visit');
 
 // CDC 5: robots.txt and sitemaps (an index, then one sitemap per entity).
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');

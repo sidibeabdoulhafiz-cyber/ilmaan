@@ -29,6 +29,7 @@ final class Permissions
         'roles' => 'Rôles',
         'courses' => 'Formations et sessions',
         'products' => 'Produits numériques',
+        'referrals' => 'Parrainage et crédit',
     ];
 
     /** @var array<string, string> */
@@ -38,7 +39,7 @@ final class Permissions
     ];
 
     /** Sensitive resources reserved to the administrator by default. */
-    public const SENSITIVE = ['users', 'roles', 'payments'];
+    public const SENSITIVE = ['users', 'roles', 'payments', 'referrals'];
 
     /** @return array<int, string> */
     public static function all(): array

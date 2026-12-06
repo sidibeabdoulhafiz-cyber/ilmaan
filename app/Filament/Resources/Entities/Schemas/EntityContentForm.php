@@ -33,7 +33,7 @@ final class EntityContentForm
     public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
-    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security'];
+    public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral'];
 
     /** Image settings stored as public URLs on the "site" disk. */
     public const IMAGES = ['header.logo', 'seo.share_image'];
@@ -277,6 +277,15 @@ final class EntityContentForm
                     TextInput::make('global.security.code_validity_minutes')->label('Valable pendant (minutes)')->integer()->minValue(1)->maxValue(60)->required(),
                     TextInput::make('global.security.code_max_attempts')->label('Essais permis')->integer()->minValue(1)->maxValue(10)->required(),
                     TextInput::make('global.security.code_sends_per_hour')->label('Envois par heure au plus')->integer()->minValue(1)->maxValue(20)->required(),
+                ]),
+            Section::make('Parrainage')->columns(2)->collapsible()
+                ->description('Les récompenses elles-mêmes se règlent dans Parrainage → Règles de récompense.')->schema([
+                    Toggle::make('global.referral.enabled')->label('Programme de parrainage ouvert')->columnSpanFull(),
+                    TextInput::make('global.referral.safety_days')->label('Délai de sécurité après le paiement du filleul (jours)')->integer()->minValue(0)->maxValue(90)->required(),
+                    TextInput::make('global.referral.daily_cap')->label('Récompenses par personne et par jour')->integer()->minValue(1)->maxValue(100)
+                        ->placeholder('Sans plafond')->helperText('Au-delà, les suivantes attendent votre validation.'),
+                    TextInput::make('global.referral.review_above')->label('Valider à la main au-dessus de')->integer()->minValue(1)->suffix('FCFA')
+                        ->placeholder('Jamais'),
                 ]),
         ]);
     }

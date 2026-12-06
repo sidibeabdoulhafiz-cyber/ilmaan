@@ -46,6 +46,8 @@ class EntitySeeder extends Seeder
             'projects' => ['reminder_days' => 3, 'preview_retention_days' => 30, 'link_validity_days' => 14, 'delivery_retention_days' => 90, 'delivery_reminder_days' => 7], // delivery: proposal Q36
             'socials' => [], // TODO(owner): social links (Q15)
             'security' => ['code_validity_minutes' => 10, 'code_max_attempts' => 5, 'code_sends_per_hour' => 5], // CDC 4 and 13
+            // CDC 4: referral safety delay of 7 days. TODO(owner): daily cap and review threshold (Q47).
+            'referral' => ['enabled' => true, 'safety_days' => 7, 'daily_cap' => null, 'review_above' => null],
         ]);
 
         $portal = $this->entity('ILMAAN', 'ilmaan', EntityStatus::Active, 0, true, [

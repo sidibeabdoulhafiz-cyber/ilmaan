@@ -8,18 +8,17 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
 |---|---|
 | 0. Fondations | Terminée et validée. |
 | 1. Noyau, Creative, site | Terminée. Recette mobile de bout en bout faite (brief → devis → code promo → acompte → étapes → livraison → solde → téléchargement). Le propriétaire a validé le passage en phase 2. |
-| 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035). |
+| 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036). |
 | 3. Sawa et extensions | À faire. |
 | 4. Amélioration continue | À faire. |
 
 ### Reste à faire en phase 2, dans l'ordre conseillé
 
-1. **Parrainage, partenaires, crédit** (CDC 11, tables CDC 17 : `referral_codes`, `referrals`, `reward_rules`, `reward_grants`, `partner_profiles`, `credit_ledger`).
-   - Critère d'acceptation : un parrainage récompensé après paiement.
-   - Le tableau « Cas » du CDC 11 est **illustratif** : chaque valeur de récompense est un réglage, avec `TODO(owner)` et une question ouverte.
-   - Délai de sécurité de 7 jours après le paiement du filleul (CDC 4, « Réglages parrainage »).
-   - Déclencheur : l'événement `App\Events\InvoicePaid`.
-   - Fidélité (CDC 11.4) : chaque mécanisme s'active séparément.
+1. **Suite du parrainage** (D036 fait : codes, liens, règles, récompenses après paiement et délai, registre de crédit, anti-fraude ; critère d'acceptation couvert par `tests/Feature/ReferralTest.php`).
+   - **Crédit en paiement partiel** (CDC 11.2) : déduire le crédit d'une facture avant paiement ; consommer `reward_grants.remaining` dans l'ordre d'expiration (statut « utilisée »). Toujours écrire par `App\Actions\Credit\RecordCredit`.
+   - **Partenaires** (CDC 11.3) : table `partner_profiles`, rôle `partner` (déjà créé), paliers Bronze, Argent, Or, tableau de bord partenaire, supports à partager.
+   - **Fidélité** (CDC 11.4) : chaque mécanisme s'active séparément.
+   - Valeurs des récompenses : Q47 (aucune règle créée par défaut).
 2. **Emailing depuis l'admin** (CDC 13.1), **campagnes et automatisations**.
    - Critère d'acceptation : une automatisation récurrente testée.
    - Quota quotidien du plan d'envoi : 300 par jour, avec une part réservée au transactionnel. Le surplus est étalé.
@@ -57,7 +56,7 @@ php -d memory_limit=1G vendor/bin/phpstan analyse --no-progress    # Larastan ni
 
 - **Domaine des liens signés :** `APP_URL` vaut `localhost:8000`. Un lien signé généré en ligne de commande s'ouvre sur `localhost:8000`, pas sur `127.0.0.1`.
 - **Comptes de démo :** voir `database/seeders/DemoUserSeeder.php` (admin, creative, chef designer, designer, academy, formateur, client). Ne jamais recopier le mot de passe dans une réponse. Les comptes de l'équipe passent par la double authentification.
-- **File d'attente :** `QUEUE_CONNECTION=database`. Le planificateur (`routes/console.php`) lance `queue:work` chaque minute, ainsi que `academy:close-sessions` toutes les heures.
+- **File d'attente :** `QUEUE_CONNECTION=database`. Le planificateur (`routes/console.php`) lance `queue:work` chaque minute, ainsi que `academy:close-sessions` et `referrals:release` toutes les heures.
 - **Données de test locales :**
   - code promo `RECETTE10` ;
   - devis DEV-2026-0002 ;
@@ -111,7 +110,7 @@ Le même schéma sert pour les devis, les formations et les produits.
 
 ### Migrations
 
-- Elles sont datées `2026_12_07_000X00`. La dernière est `000300` (produits numériques).
+- Elles sont datées `2026_12_07_000X00`. La dernière est `000400` (parrainage et crédit).
 
 ### Accès
 
