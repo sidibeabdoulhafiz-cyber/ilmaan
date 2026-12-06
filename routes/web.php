@@ -4,6 +4,7 @@ use App\Enums\LegalPageKey;
 use App\Http\Controllers\Admin\AnnouncementPreviewController;
 use App\Http\Controllers\Admin\FormFileController;
 use App\Http\Controllers\Admin\PaymentProofFileController;
+use App\Http\Controllers\AnnouncementSignalController;
 use App\Http\Controllers\BriefLandingController;
 use App\Http\Controllers\Client\AcademyController;
 use App\Http\Controllers\Client\BillingController;
@@ -127,6 +128,8 @@ Route::middleware(['signed', 'throttle:30,1'])->group(function () {
 });
 
 // CDC 10 view counter: a beacon from the page (no CSRF token on a beacon; counting is harmless and rate-limited).
+// CDC 18 A/B tests: views and clicks of the announcements, same rules as the portfolio counter.
+Route::post('/annonces/{announcement}/signal', AnnouncementSignalController::class)->middleware('throttle:60,1')->name('announcements.signal');
 Route::post('/portfolio/{item}/vue', [PortfolioController::class, 'view'])->middleware('throttle:60,1')->name('portfolio.view');
 
 Route::get('/paiement-test/{session}', [FakeCheckoutController::class, 'show'])->name('fake-checkout.show');

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -18,6 +19,7 @@ use Illuminate\Support\Str;
  * CDC 6: an announcement or special banner, scheduled and targeted.
  *
  * @property int $id
+ * @property int|null $variant_of_id
  * @property int|null $entity_id
  * @property AnnouncementKind $kind
  * @property AnnouncementTemplate|null $template
@@ -53,7 +55,7 @@ class Announcement extends Model
     public const DEVICES = ['all' => 'Mobile et ordinateur', 'mobile' => 'Mobile seulement', 'desktop' => 'Ordinateur seulement'];
 
     protected $fillable = [
-        'entity_id', 'kind', 'template', 'title', 'text', 'image_path', 'button_label', 'button_url', 'coupon_id', 'countdown', 'tone',
+        'variant_of_id', 'entity_id', 'kind', 'template', 'title', 'text', 'image_path', 'button_label', 'button_url', 'coupon_id', 'countdown', 'tone',
         'starts_at', 'ends_at', 'priority', 'frequency', 'audience', 'device', 'pages', 'is_published',
     ];
 
@@ -73,13 +75,46 @@ class Announcement extends Model
 
     protected static function booted(): void
     {
-        static::deleted(fn (Announcement $announcement) => $announcement->image_path !== null ? Storage::disk('site')->delete($announcement->image_path) : null);
+        // A kept A/B version may share its image with the announcement it came from.
+        static::deleted(fn (Announcement $announcement) => $announcement->image_path !== null && ! self::query()->where('image_path', $announcement->image_path)->exists()
+            ? Storage::disk('site')->delete($announcement->image_path) : null);
     }
 
     /** @return BelongsTo<Entity, $this> */
     public function entity(): BelongsTo
     {
         return $this->belongsTo(Entity::class);
+    }
+
+    /** @return BelongsTo<Announcement, $this> */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(Announcement::class, 'variant_of_id');
+    }
+
+    /** @return HasMany<Announcement, $this> */
+    public function variants(): HasMany
+    {
+        return $this->hasMany(Announcement::class, 'variant_of_id');
+    }
+
+    /** @return HasMany<AnnouncementStat, $this> */
+    public function stats(): HasMany
+    {
+        return $this->hasMany(AnnouncementStat::class);
+    }
+
+    public function isVariant(): bool
+    {
+        return $this->variant_of_id !== null;
+    }
+
+    /** A variant only changes the content: place, dates, targeting and frequency stay those of the tested announcement. */
+    public function asVariantOf(Announcement $parent): self
+    {
+        $this->forceFill($parent->only(['entity_id', 'kind', 'starts_at', 'ends_at', 'countdown', 'frequency', 'audience', 'device', 'pages', 'priority']));
+
+        return $this;
     }
 
     /** @return BelongsTo<Coupon, $this> */
@@ -95,7 +130,7 @@ class Announcement extends Model
      */
     public function scopeLiveOn(Builder $query, Entity $entity): void
     {
-        $query->where('is_published', true)
+        $query->where('is_published', true)->whereNull('variant_of_id')
             ->where(fn (Builder $q) => $q->whereNull('entity_id')->orWhere('entity_id', $entity->id))
             ->where(fn (Builder $q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
             ->where(fn (Builder $q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()));

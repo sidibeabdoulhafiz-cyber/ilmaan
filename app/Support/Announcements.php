@@ -22,13 +22,33 @@ final class Announcements
             ->orderByDesc('priority')->latest('id')->get()
             ->filter(fn (Announcement $announcement): bool => $announcement->targets($request))
             ->unique(fn (Announcement $announcement): string => $announcement->kind->value)
-            ->keyBy(fn (Announcement $announcement): string => $announcement->kind->value);
+            ->keyBy(fn (Announcement $announcement): string => $announcement->kind->value)
+            ->map(fn (Announcement $announcement): Announcement => self::versionFor($announcement, $request));
 
         if (($preview = self::preview($request)) !== null) {
             $shown->put($preview->kind->value, $preview);
         }
 
         return $shown;
+    }
+
+    /**
+     * CDC 18 A/B tests: each visitor gets one version of a tested announcement, drawn at random once and kept for the visit.
+     */
+    public static function versionFor(Announcement $announcement, Request $request): Announcement
+    {
+        $versions = collect([$announcement])->merge($announcement->variants()->where('is_published', true)->with('coupon')->orderBy('id')->get());
+        if ($versions->count() === 1 || ! $request->hasSession()) {
+            return $announcement;
+        }
+        $key = 'ab_version.'.$announcement->id;
+        $chosen = $versions->firstWhere('id', $request->session()->get($key));
+        if ($chosen === null) {
+            $chosen = $versions->random();
+            $request->session()->put($key, $chosen->id);
+        }
+
+        return $chosen === $announcement ? $announcement : $chosen->asVariantOf($announcement);
     }
 
     public static function isPreview(Request $request): bool

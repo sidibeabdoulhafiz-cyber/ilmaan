@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(RedirectMovedPages::class); // global: also catches addresses no route matches
         $middleware->web(append: [RememberPromoCode::class, RecordBranchActivity::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->validateCsrfTokens(except: ['webhooks/*', 'portfolio/*/vue']);
+        $middleware->validateCsrfTokens(except: ['webhooks/*', 'portfolio/*/vue', 'annonces/*/signal']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

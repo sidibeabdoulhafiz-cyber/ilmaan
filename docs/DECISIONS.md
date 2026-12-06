@@ -285,3 +285,11 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Bloc « Activité », affiché selon les droits de chacun : demandes en cours (formulaires nouveaux ou en cours et briefs à valider), projets en cours, montant encaissé sur la période (paiements réussis, comparé à la période précédente), montant restant à encaisser (factures impayées, crédit déduit) et transferts à vérifier.
 - Bloc « Satisfaction des participants », réservé aux comptes qui voient les formations : note moyenne avec répartition par étoile, part qui recommande, taux de réponse des présents, nombre de notes basses (1 ou 2). La liste des commentaires de la période se filtre sur les notes de 1 à 3.
 - Synthèse rédigée des commentaires par IA : en attente du fournisseur (Q32).
+
+## D047 — Tests A/B des bannières (CDC 6, 18 phase 4, 07/12/2026)
+
+- Dans Contenus → Annonces, « Tester une variante » crée une copie non publiée de l'annonce. On change son contenu (titre, texte, image, bouton, code promo, couleurs), puis on la publie. L'emplacement, les dates, le ciblage et la fréquence restent ceux de l'annonce testée.
+- Chaque visiteur reçoit une version tirée au hasard et la garde pendant toute sa visite. Il n'y a pas de cookie dédié : le choix est gardé dans la session.
+- Les vues (annonce vraiment affichée) et les clics sur son bouton sont envoyés par la page. Ils sont comptés une fois par visite et par demi-heure, sans les robots, et agrégés par jour (`announcement_stats`), sans donnée personnelle. La liste des annonces montre les vues, les clics et le taux sur 30 jours.
+- « Résultats du test » compare les versions. Une version n'est déclarée gagnante qu'avec au moins 100 vues par version et un écart net (test de deux proportions à 95 %) ; sinon le message dit d'attendre.
+- « Garder cette version » recopie le contenu gagnant dans l'annonce testée et dépublie les variantes. Leurs chiffres restent consultables.
