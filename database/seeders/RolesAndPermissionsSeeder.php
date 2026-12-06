@@ -43,6 +43,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permissions::for(['projects'], ['view']),
                 Permissions::for(['portfolio'], ['view', 'create', 'update', 'delete', 'publish', 'export']),
                 Permissions::for(['legal'], ['view', 'create', 'update']), // entity additions only (policy)
+                Permissions::for(['posts'], ['view', 'create', 'update', 'delete', 'publish']),
             ));
             $manager->entities()->sync(Entity::query()->where('slug', $slug)->pluck('id'));
         }
@@ -68,9 +69,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permissions::for(['settings'], ['view', 'update', 'publish']),
                 Permissions::for(['legal'], ['view', 'create', 'update', 'publish']),
                 Permissions::for(['seo'], ['view', 'create', 'update', 'delete']),
+                Permissions::for(['posts'], ['view', 'create', 'update', 'delete', 'publish']),
+                Permissions::for(['campaigns'], Permissions::ACTIONS), // CDC 13.1: the communication manager sends messages
             ));
         $editor = $role('editor', 'Éditeur', true);
-        $editor->syncPermissions(array_merge(Permissions::for(['settings'], ['view', 'update']), Permissions::for(['portfolio'], ['view', 'update'])));
+        $editor->syncPermissions(array_merge(Permissions::for(['settings'], ['view', 'update']), Permissions::for(['portfolio'], ['view', 'update']), Permissions::for(['posts'], ['view', 'create', 'update'])));
         $editor->entities()->sync(Entity::query()->where('slug', 'creative')->pluck('id'));
     }
 }

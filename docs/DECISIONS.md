@@ -249,3 +249,11 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Admin → Communication → Notifications : titre, texte court, page ouverte au toucher, sujet, branche prioritaire, date ; essai sur ses propres appareils ; compteurs reçues, échecs, appareils retirés. Envoi par la file d'attente, par lots de 100 (`push:send` chaque minute) ; les appareils qui n'acceptent plus les notifications sont supprimés.
 - Affinité par branche : pages vues (clients connectés, hors équipe) et paiements sont comptés par entité et par jour (`user_activity`). Une notification liée à une branche part d'abord vers les plus actifs sur cette branche sur 90 jours (un paiement compte comme 5 pages vues).
 
+## D042 — Blog « Conseils » par branche (CDC 5, 07/12/2026)
+
+- Chaque entité a sa page /<entité>/conseils (12 articles par page, du plus récent au plus ancien) et ses articles /<entité>/conseils/<adresse>. Les trois derniers apparaissent sur la page d'accueil de l'entité.
+- Article : titre, adresse, chapô, texte mis en forme (intertitres, listes, citations, liens ; tout code HTML est retiré), image de couverture convertie en plusieurs tailles légères (description obligatoire), date de publication (une date future programme l'article), titre et description pour les moteurs de recherche.
+- Articles liés : jusqu'à 3 choisis dans l'admin, complétés par les derniers de l'entité.
+- Référencement : données BlogPosting, partage en format article, plan du site (la page Conseils, chaque article, et désormais les formations, qui y manquaient).
+- Admin → Contenus → Conseils (blog), droit « Conseils (blog) » : chaque responsable d'entité écrit et publie pour son entité, le responsable communication pour toutes ; l'éditeur écrit sans publier. Le responsable communication reçoit aussi les droits d'emailing et de notifications que le CDC 13.1 lui donne.
+

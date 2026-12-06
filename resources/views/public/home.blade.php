@@ -68,6 +68,10 @@
         @include('partials.portfolio-seen')
     @endif
 
+    @if (isset($posts) && $posts->isNotEmpty())
+        @include('sections.posts')
+    @endif
+
     @if ($ai = $settings->get('sections.ai'))
         <section class="section container-page" aria-labelledby="ai-title">
             <div class="grid gap-8 border-t border-ink pt-10 lg:grid-cols-12">

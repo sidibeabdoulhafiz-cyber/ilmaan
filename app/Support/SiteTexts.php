@@ -32,6 +32,17 @@ final class SiteTexts
             'related' => ['Titre : autres réalisations', 'Autres réalisations'],
             'home_link' => ['Lien de la section d’accueil', 'Tout le portfolio'],
         ]],
+        'blog' => ['label' => 'Conseils (blog)', 'texts' => [
+            'label' => ['Petit titre de la section', 'Conseils'],
+            'title' => ['Titre de la section et de la page', 'Nos conseils'],
+            'lead' => ['Introduction de la page', ''],
+            'all' => ['Lien vers tous les articles', 'Tous les conseils'],
+            'read' => ['Lien d’un article', 'Lire l’article'],
+            'minutes' => ['Temps de lecture (après le nombre)', 'min de lecture'],
+            'related' => ['Titre : articles liés', 'À lire aussi'],
+            'empty' => ['Aucun article publié', 'Nos premiers conseils arrivent bientôt.'],
+            'cta' => ['Bouton en fin d’article', 'Parler de votre projet'],
+        ]],
         'courses' => ['label' => 'Formations', 'texts' => [
             'label' => ['Petit titre de la section', 'Formations'],
             'title' => ['Titre de la section', 'Nos formations'],

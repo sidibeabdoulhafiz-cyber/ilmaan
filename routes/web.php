@@ -24,6 +24,7 @@ use App\Http\Controllers\FormController;
 use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
@@ -188,6 +189,12 @@ Route::get('/{entitySlug}/produits/{productSlug}', [ProductController::class, 's
 Route::get('/{entitySlug}/formations/{courseSlug}', [CourseController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'courseSlug' => '[a-z0-9-]+'])
     ->name('courses.show');
+
+// CDC 5: the « Conseils » blog of each entity.
+Route::get('/{entitySlug}/conseils', [PostController::class, 'index'])->where('entitySlug', '[a-z0-9-]+')->name('posts.index');
+Route::get('/{entitySlug}/conseils/{postSlug}', [PostController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'postSlug' => '[a-z0-9-]+'])
+    ->name('posts.show');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])
