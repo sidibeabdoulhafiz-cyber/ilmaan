@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Actions\Auth\SendVerificationCode;
 use Database\Factories\UserFactory;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -23,16 +25,24 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null $app_authentication_secret
  * @property array<int, string>|null $app_authentication_recovery_codes
  */
-class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery
+class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
+
+    use \Illuminate\Auth\MustVerifyEmail;
 
     protected string $guard_name = 'web';
 
     protected $fillable = ['name', 'email', 'phone', 'password', 'terms_accepted_at', 'legal_acceptances'];
 
     protected $hidden = ['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'];
+
+    /** CDC 13: a 6-digit code by email, not a link (Registered event and the confirmation page). */
+    public function sendEmailVerificationNotification(): void
+    {
+        app(SendVerificationCode::class)($this);
+    }
 
     protected function casts(): array
     {

@@ -29,7 +29,7 @@ class DemoUserSeeder extends Seeder
 
         foreach ($users as [$email, $name, $role, $phone]) {
             $user = User::query()->updateOrCreate(['email' => $email], [
-                'name' => $name, 'phone' => $phone, 'password' => self::PASSWORD, 'terms_accepted_at' => now(),
+                'name' => $name, 'phone' => $phone, 'password' => self::PASSWORD, 'terms_accepted_at' => now(), 'email_verified_at' => now(),
             ]);
             $user->syncRoles([$role]);
         }
