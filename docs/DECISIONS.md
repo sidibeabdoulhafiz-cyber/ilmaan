@@ -202,10 +202,21 @@ Crédit : registre en ajout seul (`credit_ledger`), chaque ligne porte le solde 
 
 Anti-fraude : un même numéro de téléphone est déjà impossible (un numéro = un compte) ; une inscription depuis le navigateur du parrain (témoin posé sur sa page de parrainage) est refusée et gardée au journal (Parrainage → Filleuls). Restent à valider par l'équipe (Parrainage → Récompenses, compteur dans le menu) : un montant au-dessus du seuil, le plafond quotidien atteint, une même adresse de connexion qu'un autre filleul du même parrain. Droit « Parrainage et crédit » réservé à l'administrateur par défaut.
 
-Non couvert ici : profils partenaires, paliers Bronze, Argent, Or et tableau de bord partenaire (CDC 11.3), fidélité (CDC 11.4).
+Partenaires : D038. Non couvert ici : fidélité (CDC 11.4).
 
 ## D037 — Crédit en paiement partiel (CDC 11.2, 07/12/2026)
 
 Sur une facture à payer, le client qui a du crédit voit « Utiliser mon crédit » : un bouton déduit tout ce qu'il peut, jusqu'au reste à payer. Le paiement en ligne ne porte ensuite que sur le reste ; si le crédit couvre tout, la facture est réglée tout de suite et la livraison suit comme après un paiement (formation, produit, projet). Les récompenses sont consommées en commençant par celles qui expirent le plus tôt ; une récompense vidée passe « utilisée ».
 
 Le crédit est refusé tant qu'une page de paiement déjà ouverte pour l'ancien montant n'a pas expiré, pour qu'un client ne paie jamais deux fois. Pas de retour en arrière par le client : si l'équipe annule la facture, le crédit utilisé revient dans le portefeuille (nouvelle ligne « Crédit rendu », sans date d'expiration). Le reçu et la liste des factures de l'admin indiquent la part payée en crédit.
+
+## D038 — Partenaires (CDC 11.3, 07/12/2026)
+
+Un client demande à devenir partenaire depuis Espace client → Parrainage → « Devenir partenaire » (structure, type : agence, influenceur, école, entreprise, autre ; site ; message). Un formulaire de type « Partenariat » envoyé par un compte connecté fait de même. Le profil est « en attente » ; l'administrateur reçoit un email et voit un compteur dans Parrainage → Partenaires. Il valide (rôle « Partenaire », code dédié facultatif, par exemple HORIZON, email au partenaire), suspend (l'espace se ferme, le compte client, le crédit et les filleuls restent) ou ajoute lui-même un partenaire à partir d'un compte existant. Un profil n'est jamais supprimé.
+
+Paliers (Parrainage → Paliers partenaires) : nom, seuil de parrainages validés (filleul ayant réglé sa première facture), avantages affichés. Aucun palier n'est créé par défaut : Bronze, Argent et Or sont des exemples du CDC (Q48).
+
+Avantages : une règle de récompense peut viser les parrains « clients » (hors partenaires), « partenaires », et un palier précis ; chaque palier peut ainsi avoir sa commission. Un code promo peut être réservé aux clients ou aux partenaires, à partir d'un palier (remise sur leurs propres prestations selon leur performance). Le cas « prestation offerte au Ne parrainage » se règle avec un code promo « prestation offerte » réservé au palier correspondant.
+
+Tableau de bord partenaire (Espace client → Espace partenaire, carte sur l'accueil) : palier, barre de progression vers le suivant, clics, inscrits, conversions, gains, lien et code avec copie et partage WhatsApp, supports à partager (visuels déposés dans Parrainage → Supports à partager, avec un texte proposé auquel le lien du partenaire est ajouté), liste des paliers.
+

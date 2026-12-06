@@ -8,7 +8,7 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
 |---|---|
 | 0. Fondations | Terminée et validée. |
 | 1. Noyau, Creative, site | Terminée. Recette mobile de bout en bout faite (brief → devis → code promo → acompte → étapes → livraison → solde → téléchargement). Le propriétaire a validé le passage en phase 2. |
-| 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036), crédit en paiement partiel (D037). |
+| 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036), crédit en paiement partiel (D037), partenaires (D038). |
 | 3. Sawa et extensions | À faire. |
 | 4. Amélioration continue | À faire. |
 
@@ -17,9 +17,9 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
 1. **Suite du parrainage** (D036 fait : codes, liens, règles, récompenses après paiement et délai, registre de crédit, anti-fraude ; critère d'acceptation couvert par `tests/Feature/ReferralTest.php`).
    - Crédit en paiement partiel : fait (D037), `App\Actions\Credit\ApplyCredit`.
    - Montant à encaisser : toujours `Invoice::amountDue()` (montant moins `credit_used`), jamais `amount`.
-   - **Partenaires** (CDC 11.3) : table `partner_profiles`, rôle `partner` (déjà créé), paliers Bronze, Argent, Or, tableau de bord partenaire, supports à partager.
+   - Partenaires : fait (D038). Public d'une règle ou d'un code : `App\Support\PartnerAudience`.
    - **Fidélité** (CDC 11.4) : chaque mécanisme s'active séparément.
-   - Valeurs des récompenses : Q47 (aucune règle créée par défaut).
+   - Valeurs des récompenses : Q47 ; paliers partenaires : Q48 (rien n'est créé par défaut).
 2. **Emailing depuis l'admin** (CDC 13.1), **campagnes et automatisations**.
    - Critère d'acceptation : une automatisation récurrente testée.
    - Quota quotidien du plan d'envoi : 300 par jour, avec une part réservée au transactionnel. Le surplus est étalé.
@@ -111,7 +111,7 @@ Le même schéma sert pour les devis, les formations et les produits.
 
 ### Migrations
 
-- Elles sont datées `2026_12_07_000X00`. La dernière est `000500` (crédit utilisé sur les factures).
+- Elles sont datées `2026_12_07_000X00`. La dernière est `000600` (partenaires).
 
 ### Accès
 

@@ -3,25 +3,12 @@
     <h1 class="rise text-3xl font-bold tracking-tight">{{ __('referrals.title') }}</h1>
 
     @if ($open && $code)
-        @php $link = $code->link(); @endphp
         <section class="card rise rise-1 grid gap-4" aria-labelledby="share-title">
             <h2 id="share-title" class="text-lg font-semibold">{{ __('referrals.your_link') }}</h2>
             <p class="text-ink-soft">{{ __('referrals.intro') }}</p>
             <p class="text-sm text-muted">{{ __('referrals.your_code') }} : <span class="font-semibold tabular-nums text-ink">{{ $code->code }}</span></p>
-            <input id="referral-link" type="text" class="field" value="{{ $link }}" readonly aria-label="{{ __('referrals.your_link') }}">
-            <div class="grid gap-3 sm:flex sm:flex-wrap">
-                <button type="button" id="copy-link" class="btn btn-primary" data-copied="{{ __('referrals.copied') }}"><x-ui.icon name="link" />{{ __('referrals.copy') }}</button>
-                <a href="https://wa.me/?text={{ rawurlencode(__('referrals.whatsapp_message', ['link' => $link, 'code' => $code->code])) }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><x-ui.icon name="whatsapp" />{{ __('referrals.share_whatsapp') }}</a>
-            </div>
+            @include('client.referrals._share', ['code' => $code])
             <p class="text-sm text-muted">{{ __('referrals.delay', ['days' => $safetyDays]) }}</p>
-            <script>
-                // Copy the link; the field stays selectable when the clipboard is unavailable.
-                document.getElementById('copy-link').addEventListener('click', async (e) => {
-                    const field = document.getElementById('referral-link');
-                    field.select();
-                    try { await navigator.clipboard.writeText(field.value); e.currentTarget.lastChild.textContent = e.currentTarget.dataset.copied; } catch (_) {}
-                });
-            </script>
         </section>
     @elseif (! $open)
         <p class="alert alert-info rise rise-1">{{ __('referrals.disabled') }}</p>
@@ -80,4 +67,8 @@
             <p class="empty-state">{{ __('referrals.history_empty') }}</p>
         @endforelse
     </section>
+    <a href="{{ route('client.partner') }}" class="card rise rise-3 group flex items-center justify-between gap-3 transition-colors duration-200 hover:border-ink">
+        <span><span class="block font-semibold">{{ __('partners.cta_title') }}</span><span class="text-sm text-muted">{{ __('partners.cta_text') }}</span></span>
+        <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+    </a>
 </x-layouts.client>

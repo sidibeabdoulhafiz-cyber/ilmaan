@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\Coupons;
 
+use App\Enums\Audience;
 use App\Enums\CouponType;
 use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Coupons\Pages\ManageCoupons;
 use App\Models\Coupon;
 use App\Models\Entity;
+use App\Models\PartnerTier;
 use App\Models\User;
 use App\Support\Money;
 use BackedEnum;
@@ -79,6 +81,10 @@ class CouponResource extends Resource
                     ->helperText('Vide : tous les packs et devis de l’entité.'),
                 TextInput::make('min_amount')->label('Montant minimum du devis')->integer()->minValue(0)->suffix('FCFA'),
                 Toggle::make('first_order_only')->label('Réservé à une première commande'),
+                Select::make('audience')->label('Public')->options(Audience::options())->required()->live()->default(Audience::All->value),
+                Select::make('partner_tier_id')->label('À partir du palier (facultatif)')->options(fn (): array => PartnerTier::query()->orderBy('min_referrals')->pluck('name', 'id')->all())
+                    ->placeholder('Tous les partenaires')->helperText('Remise réservée aux partenaires qui ont atteint ce palier.')
+                    ->visible(fn (Get $get): bool => $get('audience') === Audience::Partners->value),
             ]),
             Fieldset::make('Limites')->columns(2)->schema([
                 TextInput::make('max_uses')->label('Utilisations au total')->integer()->minValue(1)->placeholder('Illimité'),

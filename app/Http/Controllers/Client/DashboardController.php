@@ -13,6 +13,7 @@ use App\Models\Brief;
 use App\Models\CreditLedgerEntry;
 use App\Models\Enrollment;
 use App\Models\Invoice;
+use App\Models\PartnerProfile;
 use App\Models\PortfolioReaction;
 use App\Models\ProductLicense;
 use App\Models\Project;
@@ -49,6 +50,7 @@ class DashboardController extends Controller
             'productCount' => ProductLicense::query()->where('user_id', $user->id)->where('status', LicenseStatus::Active->value)->count(),
             'creditBalance' => CreditLedgerEntry::balanceOf($user),
             'referralsOpen' => ReferralSettings::enabled(),
+            'isPartner' => PartnerProfile::activeFor($user->id) !== null,
             'briefCount' => Brief::query()->where('user_id', $user->id)->count(),
             'unpaidTotal' => (int) Invoice::query()->whereBelongsTo($user, 'client')->where('status', InvoiceStatus::Unpaid->value)->sum(DB::raw('amount - credit_used')),
             'nextQuote' => Quote::query()->whereBelongsTo($user, 'client')

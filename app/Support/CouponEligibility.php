@@ -2,8 +2,10 @@
 
 namespace App\Support;
 
+use App\Enums\Audience;
 use App\Enums\QuoteStatus;
 use App\Models\Coupon;
+use App\Models\PartnerProfile;
 use App\Models\Quote;
 
 /** CDC 11.1: every condition of a promo code, checked on the server for one quote. */
@@ -16,6 +18,7 @@ final class CouponEligibility
 
         return match (true) {
             ! $coupon->is_active, $coupon->starts_at?->isFuture() === true, $coupon->ends_at?->isPast() === true => 'Ce code n’est pas valable en ce moment.',
+            $coupon->audience !== Audience::All && ! PartnerAudience::matches($coupon->audience, $coupon->partner_tier_id, PartnerProfile::activeFor($quote->user_id), exactTier: false) => 'Ce code est réservé à un autre public.',
             $coupon->entity_id !== null && $coupon->entity_id !== $quote->entity_id => 'Ce code ne s’applique pas à cette prestation.',
             $coupon->packs()->exists() && ! $coupon->packs()->whereKey($quote->pack_id)->exists() => 'Ce code ne s’applique pas à ce pack.',
             $coupon->min_amount !== null && $subtotal < $coupon->min_amount => 'Ce code demande un devis d’au moins '.Money::fcfa($coupon->min_amount).'.',

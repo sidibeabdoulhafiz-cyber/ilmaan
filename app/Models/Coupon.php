@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Audience;
 use App\Enums\CouponType;
 use App\Support\Money;
 use Database\Factories\CouponFactory;
@@ -24,6 +25,8 @@ use Illuminate\Support\Carbon;
  * @property string|null $free_service
  * @property int|null $min_amount
  * @property bool $first_order_only
+ * @property Audience $audience
+ * @property int|null $partner_tier_id
  * @property int|null $max_uses
  * @property int $max_uses_per_client
  * @property Carbon|null $starts_at
@@ -35,8 +38,11 @@ class Coupon extends Model
     /** @use HasFactory<CouponFactory> */
     use HasFactory;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['audience' => 'all'];
+
     protected $fillable = [
-        'code', 'label', 'entity_id', 'type', 'value', 'free_service', 'min_amount', 'first_order_only',
+        'code', 'label', 'entity_id', 'type', 'value', 'free_service', 'min_amount', 'first_order_only', 'audience', 'partner_tier_id',
         'max_uses', 'max_uses_per_client', 'starts_at', 'ends_at', 'is_active',
     ];
 
@@ -47,6 +53,7 @@ class Coupon extends Model
             'value' => 'integer',
             'min_amount' => 'integer',
             'first_order_only' => 'boolean',
+            'audience' => Audience::class,
             'max_uses' => 'integer',
             'max_uses_per_client' => 'integer',
             'starts_at' => 'datetime',
@@ -83,6 +90,12 @@ class Coupon extends Model
     public function packs(): BelongsToMany
     {
         return $this->belongsToMany(Pack::class);
+    }
+
+    /** @return BelongsTo<PartnerTier, $this> */
+    public function partnerTier(): BelongsTo
+    {
+        return $this->belongsTo(PartnerTier::class);
     }
 
     /** @return HasMany<CouponRedemption, $this> */

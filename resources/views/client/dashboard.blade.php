@@ -52,6 +52,12 @@
             <span><span class="block text-sm text-muted">{{ __('client.stat_products') }}</span><span class="text-2xl font-bold tabular-nums">{{ $productCount }}</span></span>
             <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
         </a>
+        @if ($isPartner)
+            <a href="{{ route('client.partner') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
+                <span class="font-semibold">{{ __('partners.dashboard_card') }}</span>
+                <span class="arrow-link"><x-ui.icon name="arrow" class="size-5" /></span>
+            </a>
+        @endif
         @if ($referralsOpen || $creditBalance > 0)
             <a href="{{ route('client.referrals') }}" class="card group flex items-center justify-between transition-colors duration-200 hover:border-ink">
                 <span><span class="block text-sm text-muted">{{ __('referrals.title') }}</span><span class="text-2xl font-bold tabular-nums">{{ \App\Support\Money::fcfa($creditBalance) }}</span></span>
