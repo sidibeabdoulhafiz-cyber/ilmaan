@@ -66,6 +66,12 @@ class Invoice extends Model
         return $this->hasOne(Enrollment::class);
     }
 
+    /** @return HasOne<ProductLicense, $this> */
+    public function license(): HasOne
+    {
+        return $this->hasOne(ProductLicense::class);
+    }
+
     /** @return HasMany<Payment, $this> */
     public function payments(): HasMany
     {

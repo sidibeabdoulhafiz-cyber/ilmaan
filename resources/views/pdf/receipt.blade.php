@@ -26,6 +26,12 @@
             <tbody><tr><td>{{ $enrolledSession->course->title }} — {{ $enrolledSession->when() }}</td><td class="right">{{ $invoice->enrollment->seats }}</td><td class="right">{{ Money::fcfa($invoice->amount) }}</td></tr></tbody>
         </table>
     @endif
+    @if ($invoice->license)
+        <table>
+            <thead><tr><th>Produit numérique</th><th class="right">Code d’accès</th><th class="right">Montant</th></tr></thead>
+            <tbody><tr><td>{{ $invoice->license->product->title }}</td><td class="right">{{ $invoice->license->code }}</td><td class="right">{{ Money::fcfa($invoice->amount) }}</td></tr></tbody>
+        </table>
+    @endif
     @if ($invoice->quote)
         <table>
             <thead><tr><th>Prestation (devis {{ $invoice->quote->number }})</th><th class="right">Qté</th><th class="right">Montant</th></tr></thead>

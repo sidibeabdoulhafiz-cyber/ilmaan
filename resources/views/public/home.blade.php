@@ -55,6 +55,10 @@
         @include('sections.courses')
     @endif
 
+    @if (isset($products) && $products->isNotEmpty())
+        @include('sections.products')
+    @endif
+
     @if ($settings->get('services'))
         @include('sections.services')
     @endif

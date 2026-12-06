@@ -183,3 +183,9 @@ Catalogue de formations, sessions datées (fuseau horaire, en ligne ou sur place
 La présence est notée sur l'inscription (pas de table séparée, une session = une présence). À la fin de la session, elle passe « terminée » et la fiche de satisfaction part automatiquement ; la synthèse (note moyenne, part de recommandations) s'affiche au-dessus de la liste des participants. Les certificats PDF, avec QR code vers une page publique de vérification, sont délivrés en un clic aux participants confirmés et présents.
 
 Rôle « Formateur » ajouté : il ne voit que ses sessions, marque les présences et dépose les supports, sans modifier la session. Produits numériques, inscriptions saisies par l'équipe et remboursements d'une place : branches suivantes.
+
+## D035 — Produits numériques (CDC 9.3, 07/12/2026)
+
+Un produit numérique (par exemple Job Starter : guide PDF et boîte à outils) a un fichier privé, un lien d'accès, ou les deux, et un mode d'emploi. L'achat crée une facture ; la licence, avec son code d'accès (ILM-XXXX-XXXX), n'est activée que par le paiement vérifié. Un produit à 0 FCFA s'obtient avec un compte ; sans prix, il n'est pas vendu en ligne.
+
+Le fichier se télécharge par un lien signé valable 10 minutes, avec une limite de téléchargements par client réglable. L'équipe crée des codes d'accès (partenaires, concours, vente sur place) : chaque code donne le produit une seule fois à la personne qui le saisit dans son espace. Une licence se révoque, elle ne se supprime pas. Les produits se gèrent dans Academy → Produits numériques et se placent sur la page de n'importe quelle entité.

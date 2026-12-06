@@ -14,6 +14,7 @@
         <p class="text-4xl font-bold tracking-tight tabular-nums">{{ Money::fcfa($invoice->amount) }}</p>
         <dl class="mt-6 grid gap-0 text-sm">
             @if ($invoice->enrollment)<div class="flex justify-between gap-3 border-t border-line py-3"><dt class="text-muted">{{ __('academy.certificate_course') }}</dt><dd class="text-right"><a class="link" href="{{ route('client.academy') }}">{{ $invoice->enrollment->session->course->title }}</a></dd></div>@endif
+            @if ($invoice->license)<div class="flex justify-between gap-3 border-t border-line py-3"><dt class="text-muted">{{ __('products.buy_title') }}</dt><dd class="text-right"><a class="link" href="{{ route('client.products') }}">{{ $invoice->license->product->title }}</a></dd></div>@endif
             @if ($invoice->quote)<div class="flex justify-between border-t border-line py-3"><dt class="text-muted">{{ __('client.quote') }}</dt><dd><a class="link" href="{{ route('client.quotes.show', $invoice->quote) }}">{{ $invoice->quote->number }}</a></dd></div>@endif
             @if ($invoice->due_at && ! $invoice->isPaid())<div class="flex justify-between border-t border-line py-3"><dt class="text-muted">{{ __('client.pay_before') }}</dt><dd class="font-medium">{{ $invoice->due_at->format('d/m/Y') }}</dd></div>@endif
             @if ($invoice->paid_at)<div class="flex justify-between border-t border-line py-3"><dt class="text-muted">{{ __('client.paid_on') }}</dt><dd class="font-medium">{{ $invoice->paid_at->format('d/m/Y') }}</dd></div>@endif

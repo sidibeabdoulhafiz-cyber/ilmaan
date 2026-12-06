@@ -63,6 +63,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q43 | Packs par domaine | Catégories en place (05/12/2026) : « Branding et identité visuelle » et « Infographie spécial tournoi » (packs, prix et contenus de l'affiche du propriétaire). À confirmer pour les packs tournoi : délai de livraison et nombre de révisions incluses (2 par défaut, CDC 6.3). Autres catégories (communication événementielle…) : à créer dans l'admin avec leur contenu. Le numéro WhatsApp de l'affiche (+225 07 16 64 05 78) est confirmé pour le site (06/12/2026). | Phase 1 | ouvert |
 | Q44 | Portfolio ILMAAN Soft | Plateformes COFFACI et Mondialito Sports ajoutées le 05/12/2026 avec des captures des sites en ligne, publiées sur la page « bientôt » de Soft. À confirmer : accord de publication des deux clients, date de réalisation, témoignage éventuel. | Phase 1 | ouvert |
 | Q45 | Academy — catalogue | Formations à publier (CDC 9.3 cite la formation IA et Job Starter) : titres, contenus, durée, prix par participant, dates des premières sessions, formateurs, lien de visioconférence. Rien n'est publié tant que ces informations manquent ; tout se saisit dans Academy → Formations et Academy → Sessions. | Phase 2 | ouvert |
+| Q46 | Produits numériques | Job Starter (CDC 9.3) : fichier du guide, lien de la boîte à outils, prix, nombre de téléchargements permis, texte de présentation. Rien n'est publié tant que ces éléments manquent ; tout se saisit dans Academy → Produits numériques. | Phase 2 | ouvert |
 
 ## Propositions par défaut (06/12/2026)
 

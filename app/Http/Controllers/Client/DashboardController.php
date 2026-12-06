@@ -3,13 +3,17 @@
 namespace App\Http\Controllers\Client;
 
 use App\Enums\BriefStatus;
+use App\Enums\EnrollmentStatus;
 use App\Enums\InvoiceStatus;
+use App\Enums\LicenseStatus;
 use App\Enums\QuoteStatus;
 use App\Enums\StageStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Brief;
+use App\Models\Enrollment;
 use App\Models\Invoice;
 use App\Models\PortfolioReaction;
+use App\Models\ProductLicense;
 use App\Models\Project;
 use App\Models\ProjectStage;
 use App\Models\Quote;
@@ -38,6 +42,8 @@ class DashboardController extends Controller
                 ->whereHas('project', fn ($query) => $query->where('user_id', $user->id))->with('project')->oldest('sent_at')->first(),
             'projectCount' => Project::query()->where('user_id', $user->id)->count(),
             'favoriteCount' => PortfolioReaction::query()->where('user_id', $user->id)->count(),
+            'courseCount' => Enrollment::query()->where('user_id', $user->id)->where('status', '!=', EnrollmentStatus::Cancelled->value)->count(),
+            'productCount' => ProductLicense::query()->where('user_id', $user->id)->where('status', LicenseStatus::Active->value)->count(),
             'briefCount' => Brief::query()->where('user_id', $user->id)->count(),
             'unpaidTotal' => (int) Invoice::query()->whereBelongsTo($user, 'client')->where('status', InvoiceStatus::Unpaid->value)->sum('amount'),
             'nextQuote' => Quote::query()->whereBelongsTo($user, 'client')
