@@ -175,3 +175,11 @@ Non couvert ici : le ciblage par rôle (les clients n'ont pas de rôle en phase 
 CDC 4 et 13 : à l'inscription, le client reçoit par email un code à 6 chiffres, valable 10 minutes, avec 5 essais. L'espace client s'ouvre une fois le code saisi, puis le client revient là où il allait (brief, devis). Le code est stocké sous forme d'empreinte, jamais en clair ; il part tout de suite, sans file d'attente.
 
 Le CDC ne fixe pas la limite d'envois : 5 codes par heure et par compte, proposition réglable avec la durée et les essais dans Entités → ILMAAN → Contenus du site → Commun au groupe → Code de confirmation par email. Les comptes déjà créés sont considérés comme confirmés ; un client créé depuis un formulaire confirme son adresse en choisissant son mot de passe par le lien reçu. L'équipe n'est pas concernée (double authentification déjà obligatoire).
+
+## D034 — Formations Academy (CDC 9.3, 07/12/2026)
+
+Catalogue de formations, sessions datées (fuseau horaire, en ligne ou sur place, places, formateur, prix propre facultatif), inscriptions individuelles ou par organisation (plusieurs places, une seule facture). La place est réservée dès l'inscription et confirmée par le paiement vérifié, comme pour les devis ; une session gratuite est confirmée tout de suite. Le lien de visioconférence et les supports ne sont visibles que des participants confirmés.
+
+La présence est notée sur l'inscription (pas de table séparée, une session = une présence). À la fin de la session, elle passe « terminée » et la fiche de satisfaction part automatiquement ; la synthèse (note moyenne, part de recommandations) s'affiche au-dessus de la liste des participants. Les certificats PDF, avec QR code vers une page publique de vérification, sont délivrés en un clic aux participants confirmés et présents.
+
+Rôle « Formateur » ajouté : il ne voit que ses sessions, marque les présences et dépose les supports, sans modifier la session. Produits numériques, inscriptions saisies par l'équipe et remboursements d'une place : branches suivantes.

@@ -19,6 +19,13 @@
     <p class="muted">Facture {{ $invoice->number }} · {{ $invoice->kind->label() }} · payée le {{ $invoice->paid_at?->format('d/m/Y') }}</p>
     <p>Client : {{ $invoice->client->name }}<br>{{ $invoice->client->email }}</p>
 
+    @if ($invoice->enrollment)
+        @php $enrolledSession = $invoice->enrollment->session; @endphp
+        <table>
+            <thead><tr><th>Formation</th><th class="right">Participants</th><th class="right">Montant</th></tr></thead>
+            <tbody><tr><td>{{ $enrolledSession->course->title }} — {{ $enrolledSession->when() }}</td><td class="right">{{ $invoice->enrollment->seats }}</td><td class="right">{{ Money::fcfa($invoice->amount) }}</td></tr></tbody>
+        </table>
+    @endif
     @if ($invoice->quote)
         <table>
             <thead><tr><th>Prestation (devis {{ $invoice->quote->number }})</th><th class="right">Qté</th><th class="right">Montant</th></tr></thead>

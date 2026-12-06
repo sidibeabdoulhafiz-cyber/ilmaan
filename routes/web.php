@@ -4,6 +4,7 @@ use App\Enums\LegalPageKey;
 use App\Http\Controllers\Admin\AnnouncementPreviewController;
 use App\Http\Controllers\Admin\FormFileController;
 use App\Http\Controllers\BriefLandingController;
+use App\Http\Controllers\Client\AcademyController;
 use App\Http\Controllers\Client\BillingController;
 use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Client\EmailVerificationController;
 use App\Http\Controllers\Client\FavoriteController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProjectController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\LegalPageController;
@@ -61,6 +63,14 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/espace/projets/{project}/livraison', 'download')->middleware('throttle:20,1')->name('client.projects.download');
     });
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
+    Route::controller(AcademyController::class)->group(function () {
+        Route::get('/espace/formations', 'index')->name('client.academy');
+        Route::get('/espace/formations/sessions/{session}/inscription', 'create')->name('client.academy.enroll');
+        Route::post('/espace/formations/sessions/{session}/inscription', 'store')->middleware('throttle:10,1')->name('client.academy.enroll.store');
+        Route::post('/espace/formations/{enrollment}/avis', 'evaluate')->middleware('throttle:10,1')->name('client.academy.evaluate');
+        Route::get('/espace/formations/{enrollment}/supports/{index}', 'material')->whereNumber('index')->name('client.academy.material');
+        Route::get('/espace/formations/{enrollment}/certificat', 'certificate')->middleware('throttle:20,1')->name('client.academy.certificate');
+    });
     Route::post('/portfolio/{item}/coeur', [PortfolioController::class, 'react'])->middleware('throttle:30,1')->name('portfolio.react');
     Route::get('/espace/paiements/{payment}/retour', PaymentReturnController::class)
         ->middleware('throttle:30,1')->name('client.payments.return');
@@ -126,6 +136,14 @@ Route::get('/{entitySlug}/portfolio', [PortfolioController::class, 'index'])->wh
 Route::get('/{entitySlug}/portfolio/{itemSlug}', [PortfolioController::class, 'show'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'itemSlug' => '[a-z0-9-]+'])->name('portfolio.show');
 Route::get('/{entitySlug}/brief', BriefLandingController::class)->where('entitySlug', '[a-z0-9-]+')->name('brief.landing');
+
+// CDC 9.3: anyone may check a certificate from its QR code.
+Route::get('/certificats/{code}', [CourseController::class, 'verify'])->where('code', '[A-Za-z0-9]{12}')
+    ->middleware('throttle:30,1')->name('certificates.verify');
+
+Route::get('/{entitySlug}/formations/{courseSlug}', [CourseController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'courseSlug' => '[a-z0-9-]+'])
+    ->name('courses.show');
 
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])

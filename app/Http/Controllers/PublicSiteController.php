@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\EntityStatus;
+use App\Models\Course;
 use App\Models\Entity;
 use App\Models\Pack;
 use App\Models\PortfolioItem;
@@ -35,6 +36,7 @@ class PublicSiteController extends Controller
             'entities' => Entity::query()->publiclyListed()->get(),
             'portal' => $this->current->portal(),
             'packs' => Pack::query()->published()->where('entity_id', $entity->id)->with('category', 'entity')->get(),
+            'courses' => Course::query()->published()->where('entity_id', $entity->id)->with(['entity', 'upcomingSessions.course'])->get(),
             'portfolioItems' => PortfolioItem::query()->published()->where('entity_id', $entity->id)
                 ->with('cover', 'entity')->withCount('reactions')->limit(6)->get(),
         ]);

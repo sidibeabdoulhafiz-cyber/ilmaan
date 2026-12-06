@@ -4,6 +4,7 @@ namespace App\Actions\Billing;
 
 use App\Enums\InvoiceStatus;
 use App\Enums\PaymentStatus;
+use App\Events\InvoicePaid;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Notifications\PaymentReceived;
@@ -69,6 +70,7 @@ class ConfirmPayment
         $payment->refresh();
         if ($paidNow) {
             $payment->invoice->client->notify(new PaymentReceived($payment));
+            InvoicePaid::dispatch($payment->invoice);
         }
 
         return $payment;
