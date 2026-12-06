@@ -202,7 +202,7 @@ Crédit : registre en ajout seul (`credit_ledger`), chaque ligne porte le solde 
 
 Anti-fraude : un même numéro de téléphone est déjà impossible (un numéro = un compte) ; une inscription depuis le navigateur du parrain (témoin posé sur sa page de parrainage) est refusée et gardée au journal (Parrainage → Filleuls). Restent à valider par l'équipe (Parrainage → Récompenses, compteur dans le menu) : un montant au-dessus du seuil, le plafond quotidien atteint, une même adresse de connexion qu'un autre filleul du même parrain. Droit « Parrainage et crédit » réservé à l'administrateur par défaut.
 
-Partenaires : D038. Non couvert ici : fidélité (CDC 11.4).
+Partenaires : D038. Fidélité : D039.
 
 ## D037 — Crédit en paiement partiel (CDC 11.2, 07/12/2026)
 
@@ -219,4 +219,13 @@ Paliers (Parrainage → Paliers partenaires) : nom, seuil de parrainages validé
 Avantages : une règle de récompense peut viser les parrains « clients » (hors partenaires), « partenaires », et un palier précis ; chaque palier peut ainsi avoir sa commission. Un code promo peut être réservé aux clients ou aux partenaires, à partir d'un palier (remise sur leurs propres prestations selon leur performance). Le cas « prestation offerte au Ne parrainage » se règle avec un code promo « prestation offerte » réservé au palier correspondant.
 
 Tableau de bord partenaire (Espace client → Espace partenaire, carte sur l'accueil) : palier, barre de progression vers le suivant, clics, inscrits, conversions, gains, lien et code avec copie et partage WhatsApp, supports à partager (visuels déposés dans Parrainage → Supports à partager, avec un texte proposé auquel le lien du partenaire est ajouté), liste des paliers.
+
+## D039 — Fidélité (CDC 11.4, 07/12/2026)
+
+Deux mécanismes, chacun activé séparément dans Entités → ILMAAN → Contenus du site → Fidélité, tous deux éteints tant que ILMAAN n'a pas fixé les valeurs (Q49) :
+
+- Crédit après chaque paiement : un pourcentage de la part payée en ligne (jamais sur la part déjà réglée en crédit) revient en crédit dès le paiement vérifié, avec une durée de validité facultative. Il se dépense et expire comme le crédit de parrainage.
+- Offre d'anniversaire : le client indique, s'il le veut, sa date de naissance (Espace client → Parrainage et crédit ; le champ n'apparaît que si l'offre est active). Le jour venu (tâche quotidienne à 8 h ; un 29 février est fêté le 28 hors année bissextile), il reçoit par email un code promo personnel (pourcentage, valable N jours, 30 par défaut), utilisable par lui seul et une seule fois, une fois par an.
+
+Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent par les annonces (ciblage par site, page, visiteur ou client, D032), les codes promo par entité (D031) et les automatisations d'emailing (CDC 13), qui suivent. Un code promo peut désormais être réservé à un client.
 

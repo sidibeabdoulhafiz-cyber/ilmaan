@@ -31,6 +31,18 @@
         <p class="text-sm text-muted">{{ __('referrals.balance_hint') }}</p>
     </section>
 
+    @if ($birthdayOffer)
+        <form method="POST" action="{{ route('client.birthday') }}" class="card rise rise-2 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end" data-busy>
+            @csrf
+            <div class="grid gap-1 sm:col-span-2">
+                <h2 class="text-lg font-semibold">{{ __('referrals.birthday_title') }}</h2>
+                <p class="text-sm text-muted">{{ __('referrals.birthday_text') }}</p>
+            </div>
+            <x-field name="birth_date" type="date" :label="__('referrals.birthday_label')" :value="$birthDate?->format('Y-m-d')" autocomplete="bday" />
+            <button class="btn btn-outline"><span class="spinner busy-spinner"></span>{{ __('referrals.birthday_save') }}</button>
+        </form>
+    @endif
+
     <section class="card rise rise-3 grid gap-3" aria-labelledby="rewards-title">
         <h2 id="rewards-title" class="text-lg font-semibold">{{ __('referrals.rewards_title') }}</h2>
         @forelse ($grants as $grant)

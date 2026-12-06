@@ -28,6 +28,9 @@ class AcquireReward
             }
 
             $locked->load('referral.qualifyingInvoice', 'rule', 'beneficiary');
+            if ($locked->referral === null || $locked->rule === null) {
+                return false; // loyalty credit is acquired when it is created
+            }
             if ($locked->referral->qualifyingInvoice?->isPaid() !== true) {
                 $locked->forceFill(['status' => RewardGrantStatus::Cancelled, 'review_reason' => 'Le paiement du filleul n’est plus valable.'])->save();
 
