@@ -189,3 +189,17 @@ Rôle « Formateur » ajouté : il ne voit que ses sessions, marque les présenc
 Un produit numérique (par exemple Job Starter : guide PDF et boîte à outils) a un fichier privé, un lien d'accès, ou les deux, et un mode d'emploi. L'achat crée une facture ; la licence, avec son code d'accès (ILM-XXXX-XXXX), n'est activée que par le paiement vérifié. Un produit à 0 FCFA s'obtient avec un compte ; sans prix, il n'est pas vendu en ligne.
 
 Le fichier se télécharge par un lien signé valable 10 minutes, avec une limite de téléchargements par client réglable. L'équipe crée des codes d'accès (partenaires, concours, vente sur place) : chaque code donne le produit une seule fois à la personne qui le saisit dans son espace. Une licence se révoque, elle ne se supprime pas. Les produits se gèrent dans Academy → Produits numériques et se placent sur la page de n'importe quelle entité.
+
+## D036 — Parrainage et crédit ILMAAN (CDC 11.2, 07/12/2026)
+
+Chaque client reçoit un code (prénom + 3 caractères, par exemple AMINA7K3) et un lien `/parrainage/CODE`, visibles dans Espace client → Parrainage et crédit, avec un bouton de copie et un message WhatsApp prérempli. Le lien compte une visite par visiteur, garde le code pendant la visite et ouvre l'inscription, où le champ « Code de parrainage » est prérempli et modifiable. Un code inconnu est refusé à l'inscription.
+
+La récompense naît au premier paiement complet du filleul (événement de facture payée) : chaque règle active qui s'applique (entité, montant minimum, palier « au Ne filleul ayant payé ») crée une récompense « en attente ». Elle devient du crédit après le délai de sécurité (7 jours, CDC 4), par une tâche horaire, si le paiement tient toujours ; sinon elle est annulée. Statuts : en attente, acquise, utilisée, expirée (et annulée par l'équipe). Le bénéficiaire reçoit un email quand le crédit arrive.
+
+Deux calculs, tous deux versés en crédit : montant fixe, ou pourcentage du paiement avec plafond. La « réduction » et la « prestation offerte » du CDC passent par ce crédit ou par un code promo ; un avantage directement déduit du premier devis du filleul viendra avec l'utilisation du crédit en paiement. Aucune règle n'est créée par défaut (Q47).
+
+Crédit : registre en ajout seul (`credit_ledger`), chaque ligne porte le solde après mouvement ; une ligne ne se modifie ni ne se supprime, une correction est une nouvelle ligne ; le solde ne descend jamais sous zéro. Le crédit non utilisé expire à la fin de sa validité. Son utilisation pour régler une partie d'une facture fait l'objet de la branche suivante.
+
+Anti-fraude : un même numéro de téléphone est déjà impossible (un numéro = un compte) ; une inscription depuis le navigateur du parrain (témoin posé sur sa page de parrainage) est refusée et gardée au journal (Parrainage → Filleuls). Restent à valider par l'équipe (Parrainage → Récompenses, compteur dans le menu) : un montant au-dessus du seuil, le plafond quotidien atteint, une même adresse de connexion qu'un autre filleul du même parrain. Droit « Parrainage et crédit » réservé à l'administrateur par défaut.
+
+Non couvert ici : profils partenaires, paliers Bronze, Argent, Or et tableau de bord partenaire (CDC 11.3), fidélité (CDC 11.4).

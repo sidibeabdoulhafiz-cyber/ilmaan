@@ -11,6 +11,7 @@ Artisan::command('inspire', function () {
 Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')->everyMinute()->withoutOverlapping();
 Schedule::command('payments:reconcile')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('academy:close-sessions')->hourly()->withoutOverlapping();
+Schedule::command('referrals:release')->hourly()->withoutOverlapping();
 Schedule::command('projects:remind')->dailyAt('09:00')->withoutOverlapping();
 Schedule::command('projects:purge-previews')->dailyAt('03:30')->withoutOverlapping();
 Schedule::command('projects:purge-deliveries')->dailyAt('03:45')->withoutOverlapping();

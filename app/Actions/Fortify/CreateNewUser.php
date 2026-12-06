@@ -2,8 +2,10 @@
 
 namespace App\Actions\Fortify;
 
+use App\Actions\Referrals\AttachReferral;
 use App\Enums\LegalPageKey;
 use App\Models\LegalPage;
+use App\Models\ReferralCode;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\Phone;
@@ -20,6 +22,10 @@ class CreateNewUser implements CreatesNewUsers
     {
         $input['phone'] = Phone::normalize($input['phone'] ?? null);
         $input['email'] = mb_strtolower(trim((string) ($input['email'] ?? '')));
+        // CDC 11.2: the code typed in; the one kept from a referral link when the form had no such field.
+        $typed = array_key_exists('referral_code', $input) ? $input['referral_code']
+            : (request()->hasSession() ? request()->session()->get(ReferralCode::SESSION_KEY) : null);
+        $input['referral_code'] = ReferralCode::normalize(is_string($typed) ? $typed : null) ?: null;
 
         Validator::make($input, [
             'name' => ['required', 'string', 'max:120'],
@@ -27,7 +33,8 @@ class CreateNewUser implements CreatesNewUsers
             'phone' => ['nullable', 'string', 'regex:'.Phone::PATTERN, Rule::unique(User::class)],
             'password' => $this->passwordRules(),
             'terms' => ['accepted'],
-        ])->validate();
+            'referral_code' => ['nullable', 'string', 'max:20', Rule::exists('referral_codes', 'code')->where('is_active', true)],
+        ], ['referral_code.exists' => __('referrals.register_code_invalid')])->validate();
 
         $user = User::create([
             'name' => $input['name'],
@@ -41,6 +48,11 @@ class CreateNewUser implements CreatesNewUsers
 
         if (Role::query()->where('name', Role::CLIENT)->exists()) {
             $user->assignRole(Role::CLIENT);
+        }
+
+        app(AttachReferral::class)($user, $input['referral_code'], request()->ip(), request()->cookie(ReferralCode::DEVICE_COOKIE));
+        if (request()->hasSession()) {
+            request()->session()->forget(ReferralCode::SESSION_KEY);
         }
 
         return $user;

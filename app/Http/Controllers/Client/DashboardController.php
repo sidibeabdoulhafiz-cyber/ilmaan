@@ -10,6 +10,7 @@ use App\Enums\QuoteStatus;
 use App\Enums\StageStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Brief;
+use App\Models\CreditLedgerEntry;
 use App\Models\Enrollment;
 use App\Models\Invoice;
 use App\Models\PortfolioReaction;
@@ -20,6 +21,7 @@ use App\Models\Quote;
 use App\Models\User;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
+use App\Support\ReferralSettings;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -44,6 +46,8 @@ class DashboardController extends Controller
             'favoriteCount' => PortfolioReaction::query()->where('user_id', $user->id)->count(),
             'courseCount' => Enrollment::query()->where('user_id', $user->id)->where('status', '!=', EnrollmentStatus::Cancelled->value)->count(),
             'productCount' => ProductLicense::query()->where('user_id', $user->id)->where('status', LicenseStatus::Active->value)->count(),
+            'creditBalance' => CreditLedgerEntry::balanceOf($user),
+            'referralsOpen' => ReferralSettings::enabled(),
             'briefCount' => Brief::query()->where('user_id', $user->id)->count(),
             'unpaidTotal' => (int) Invoice::query()->whereBelongsTo($user, 'client')->where('status', InvoiceStatus::Unpaid->value)->sum('amount'),
             'nextQuote' => Quote::query()->whereBelongsTo($user, 'client')
