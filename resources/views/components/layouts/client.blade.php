@@ -16,6 +16,7 @@
     <meta name="theme-color" content="#ffffff">
     <title>{{ $title ? $title.' — '.$account : $account }}</title>
     {{ $head ?? '' }}
+    @include('partials.pwa-head')
     <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <style>html:root{@foreach ($settings->themeTokens() as $name => $value){{ $name }}:{{ $value }};@endforeach}</style>
     @vite(['resources/css/app.css'])
@@ -56,6 +57,9 @@
                     <div role="alert" class="alert alert-danger rise"><x-ui.icon name="alert" class="size-5 shrink-0" /><div>@foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div></div>
                 @endif
                 {{ $slot }}
+                @if (session('push_offer'))
+                    @include('partials.push-offer')
+                @endif
             </main>
         </div>
     </div>

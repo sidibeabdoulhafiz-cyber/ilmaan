@@ -238,3 +238,14 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Plan d'envoi : quota quotidien (300) moins une réserve pour les emails transactionnels (50) ; le surplus part les jours suivants. Plafond de 2 campagnes par contact sur 7 jours. Rien ne part entre 21 h et 8 h. Tout se règle dans Entités → ILMAAN → Contenus du site → Emailing. La tâche `emailing:send` tourne toutes les 5 minutes.
 - Suivi : ouverture (image invisible), clics (liens signés, aucune redirection vers une adresse non signée), désinscription en un clic depuis chaque email (lien et en-tête de désinscription), confirmée sur une page.
 - L'envoi réel dépend du domaine d'envoi (Q23) ; en attendant, les emails vont au journal.
+
+## D041 — Notifications push et application installable (CDC 7, 13, 13.2, 07/12/2026)
+
+- Le site s'installe sur l'écran d'accueil : manifeste, icônes dessinées aux couleurs du portail (lettre et barre d'accent, tant qu'aucune icône n'est fournie), page « Pas de connexion » quand une page ne charge pas. Les pages viennent toujours du réseau ; seule la page hors ligne est gardée.
+- Push web standard signé avec les clés VAPID de l'application, via une bibliothèque libre (`minishlink/web-push`, ajoutée pour cela), derrière une interface : sans clés, les notifications vont au journal. Aucun service de push payant.
+- L'abonnement est proposé après une action utile (brief envoyé, paiement confirmé, inscription à une formation), jamais à l'arrivée ; « Plus tard » le masque 30 jours. Sur iPhone hors écran d'accueil, la carte explique d'abord comment ajouter le site à l'écran d'accueil.
+- Sujets : Creative, Academy, Sawa, Offres, Mes projets (tous cochés par défaut), modifiables dans Espace client → Mes préférences, qui permet aussi d'arrêter sur l'appareil en un geste. Tout décocher arrête les notifications sur tous les appareils. Chaque accord ou retrait est inscrit au registre des consentements (canal push).
+- « Mes projets » : les nouvelles d'un projet (livraison, message, étape à valider) arrivent aussi en notification au client qui a choisi ce sujet ; l'email reste envoyé.
+- Admin → Communication → Notifications : titre, texte court, page ouverte au toucher, sujet, branche prioritaire, date ; essai sur ses propres appareils ; compteurs reçues, échecs, appareils retirés. Envoi par la file d'attente, par lots de 100 (`push:send` chaque minute) ; les appareils qui n'acceptent plus les notifications sont supprimés.
+- Affinité par branche : pages vues (clients connectés, hors équipe) et paiements sont comptés par entité et par jour (`user_activity`). Une notification liée à une branche part d'abord vers les plus actifs sur cette branche sur 90 jours (un paiement compte comme 5 pages vues).
+

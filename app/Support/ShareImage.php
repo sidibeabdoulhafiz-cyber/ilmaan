@@ -130,7 +130,7 @@ class ShareImage
     }
 
     /** @return array{int, int, int} */
-    private static function colour(mixed $value, string $fallback): array
+    public static function colour(mixed $value, string $fallback): array
     {
         $hex = is_string($value) && preg_match('/^#[0-9a-f]{6}$/i', $value) ? $value : $fallback;
 

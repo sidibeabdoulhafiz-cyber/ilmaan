@@ -51,9 +51,11 @@ class AcademyController extends Controller
 
         $enrollment = $enroll($this->user($request), $session, (int) $data['seats'], $data['organization'] ?? null);
 
-        return $enrollment->invoice !== null && ! $enrollment->invoice->isPaid()
+        $redirect = $enrollment->invoice !== null && ! $enrollment->invoice->isPaid()
             ? redirect()->route('client.invoices.show', $enrollment->invoice)
             : redirect()->route('client.academy');
+
+        return $redirect->with('push_offer', true); // CDC 13: notifications are offered after a useful action
     }
 
     public function evaluate(Request $request, Enrollment $enrollment): RedirectResponse

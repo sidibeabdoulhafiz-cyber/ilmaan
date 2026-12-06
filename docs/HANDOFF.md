@@ -8,7 +8,7 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
 |---|---|
 | 0. Fondations | Terminée et validée. |
 | 1. Noyau, Creative, site | Terminée. Recette mobile de bout en bout faite (brief → devis → code promo → acompte → étapes → livraison → solde → téléchargement). Le propriétaire a validé le passage en phase 2. |
-| 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036), crédit en paiement partiel (D037), partenaires (D038), fidélité (D039), emailing (D040). |
+| 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036), crédit en paiement partiel (D037), partenaires (D038), fidélité (D039), emailing (D040), notifications push et application installable (D041). |
 | 3. Sawa et extensions | À faire. |
 | 4. Amélioration continue | À faire. |
 
@@ -21,7 +21,7 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
    - Fidélité : fait (D039), valeurs Q49.
    - Valeurs des récompenses : Q47 ; paliers partenaires : Q48 (rien n'est créé par défaut).
 2. **Emailing** : fait (D040). Critère « une automatisation récurrente testée » couvert par `tests/Feature/EmailingTest.php`. Réglages et textes : Q50 ; envoi réel : Q23.
-3. **Push web autonome** (CDC 13) : proposé après une action utile, jamais dès l'arrivée.
+3. **Push web** : fait (D041). Clés à générer au déploiement (`php artisan push:keys`), questions Q51. L'enregistrement du service worker n'a pas pu être vérifié dans le navigateur intégré (il le refuse) : à tester sur un vrai téléphone en recette.
 4. **Blog « Conseils »** par branche.
 5. **OCR de preuve de paiement** : la proposition Q33 était de ne pas en faire en phase 1. À reconfirmer avec le propriétaire.
 
@@ -53,7 +53,7 @@ php -d memory_limit=1G vendor/bin/phpstan analyse --no-progress    # Larastan ni
 
 - **Domaine des liens signés :** `APP_URL` vaut `localhost:8000`. Un lien signé généré en ligne de commande s'ouvre sur `localhost:8000`, pas sur `127.0.0.1`.
 - **Comptes de démo :** voir `database/seeders/DemoUserSeeder.php` (admin, creative, chef designer, designer, academy, formateur, client). Ne jamais recopier le mot de passe dans une réponse. Les comptes de l'équipe passent par la double authentification.
-- **File d'attente :** `QUEUE_CONNECTION=database`. Le planificateur (`routes/console.php`) lance `queue:work` chaque minute, ainsi que `academy:close-sessions` et `referrals:release` toutes les heures, `loyalty:birthdays` chaque jour à 8 h, `emailing:send` toutes les 5 minutes.
+- **File d'attente :** `QUEUE_CONNECTION=database`. Le planificateur (`routes/console.php`) lance `queue:work` chaque minute, ainsi que `academy:close-sessions` et `referrals:release` toutes les heures, `loyalty:birthdays` chaque jour à 8 h, `emailing:send` toutes les 5 minutes, `push:send` chaque minute.
 - **Données de test locales :**
   - code promo `RECETTE10` ;
   - devis DEV-2026-0002 ;
@@ -107,7 +107,7 @@ Le même schéma sert pour les devis, les formations et les produits.
 
 ### Migrations
 
-- Elles sont datées `2026_12_07_000X00`. La dernière est `000800` (emailing).
+- Elles sont datées `2026_12_07_000X00`. La dernière est `000900` (notifications push).
 
 ### Accès
 

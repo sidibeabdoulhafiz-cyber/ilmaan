@@ -39,4 +39,12 @@ return [
         // Email goes through SMTP (config/mail.php); this key serves the Brevo API (contacts, transactional).
         'api_key' => env('BREVO_API_KEY'),
     ],
+
+    // CDC 13.2: web push signed with the application's own VAPID keys (php artisan push:keys). Without keys, notifications go to the log.
+    'webpush' => [
+        'public_key' => env('VAPID_PUBLIC_KEY'),
+        'private_key' => env('VAPID_PRIVATE_KEY'),
+        'subject' => env('VAPID_SUBJECT', env('APP_URL')),
+        'batch_size' => (int) env('PUSH_BATCH_SIZE', 100),
+    ],
 ];

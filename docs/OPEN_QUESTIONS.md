@@ -68,6 +68,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q48 | Partenaires — paliers et avantages | Paliers à créer (Bronze, Argent, Or ?) avec leur seuil de parrainages validés, les avantages de chacun (commission en crédit, remise sur leurs prestations, prestation offerte au 5e parrainage ?), et les visuels à partager. Tout se saisit dans Parrainage → Paliers partenaires, Règles de récompense, Codes promo et Supports à partager. | Phase 2 | ouvert |
 | Q49 | Fidélité — valeurs | Part de chaque paiement rendue en crédit (et sa durée de validité), remise de l'offre d'anniversaire et sa durée. Les deux mécanismes restent éteints tant qu'ils ne sont pas activés dans Entités → ILMAAN → Contenus du site → Fidélité. | Phase 2 | ouvert |
 | Q50 | Emailing — réglages et textes | Réserve transactionnelle (50/jour), plafond de 2 campagnes par semaine et par contact, heures calmes 21 h – 8 h : à confirmer. Relire les 4 modèles (Newsletter, Offre, Demande d'avis, Relance) dans Communication → Modèles. L'envoi réel attend le domaine d'envoi (Q23). | Phase 2 | ouvert |
+| Q51 | Notifications push | Adresse de contact à déclarer avec les clés (`VAPID_SUBJECT`, par exemple mailto:contact@…), icône d'application définitive (sinon la lettre aux couleurs du portail), et sujets Soft et Company à ajouter quand ces branches ouvrent. | Phase 2 | ouvert |
 
 ## Propositions par défaut (06/12/2026)
 

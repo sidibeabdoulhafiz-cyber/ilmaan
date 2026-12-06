@@ -15,6 +15,7 @@ use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\PreferencesController;
 use App\Http\Controllers\Client\ProductController as ClientProductController;
 use App\Http\Controllers\Client\ProjectController;
+use App\Http\Controllers\Client\PushSubscriptionController;
 use App\Http\Controllers\Client\ReferralController as ClientReferralController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EmailTrackingController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectValidationController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\PwaController;
 use App\Http\Controllers\ReferralLinkController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShareImageController;
@@ -75,6 +77,8 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
     Route::post('/espace/parrainage/anniversaire', [ClientReferralController::class, 'birthday'])->middleware('throttle:10,1')->name('client.birthday');
     Route::get('/espace/preferences', [PreferencesController::class, 'show'])->name('client.preferences');
     Route::put('/espace/preferences', [PreferencesController::class, 'update'])->middleware('throttle:10,1')->name('client.preferences.update');
+    Route::post('/espace/notifications', [PushSubscriptionController::class, 'store'])->middleware('throttle:10,1')->name('client.push.store');
+    Route::delete('/espace/notifications', [PushSubscriptionController::class, 'destroy'])->middleware('throttle:10,1')->name('client.push.destroy');
     Route::get('/espace/partenaire', [PartnerController::class, 'show'])->name('client.partner');
     Route::post('/espace/partenaire', [PartnerController::class, 'apply'])->middleware('throttle:5,1')->name('client.partner.apply');
     Route::controller(ClientProductController::class)->group(function () {
@@ -150,6 +154,10 @@ Route::post('/{entitySlug}/liste-attente', [WaitlistController::class, 'store'])
 Route::get('/formulaires/{formSlug}', [FormController::class, 'showPortal'])->where('formSlug', '[a-z0-9-]+')->name('forms.portal.show');
 Route::post('/formulaires/{formSlug}', [FormController::class, 'storePortal'])->middleware('throttle:5,1')
     ->where('formSlug', '[a-z0-9-]+')->name('forms.portal.store');
+// Installable app (CDC 7, 13.2): manifest, icons and the page shown offline.
+Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+Route::get('/icones/{size}.png', [PwaController::class, 'icon'])->whereNumber('size')->middleware('throttle:60,1')->name('pwa.icon');
+Route::get('/hors-ligne', [PwaController::class, 'offline'])->name('pwa.offline');
 // Generated share picture (Q40), before the entity routes so "/partage/..." is never read as an entity page.
 Route::get('/partage/{entitySlug}.png', ShareImageController::class)->where('entitySlug', '[a-z0-9-]+')
     ->middleware('throttle:60,1')->name('share-image');
