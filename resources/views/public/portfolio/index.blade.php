@@ -44,7 +44,7 @@
             @if ($items->isNotEmpty())
                 <div class="work-grid">
                     @foreach ($items as $item)
-                        @include('partials.portfolio-card', ['item' => $item, 'eager' => $loop->index < 3])
+                        @include('partials.portfolio-card', ['item' => $item, 'eager' => $loop->index < 3, 'headingLevel' => 2])
                     @endforeach
                 </div>
             @elseif ($type || $sector)
