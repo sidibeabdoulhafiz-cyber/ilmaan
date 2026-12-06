@@ -35,6 +35,7 @@ class EntitySeeder extends Seeder
                     ['label' => 'Projets', 'url' => '/espace/projets'],
                     ['label' => 'Briefs', 'url' => '/espace/briefs'],
                     ['label' => 'Paiements', 'url' => '/espace/factures'],
+                    ['label' => 'Formations', 'url' => '/espace/formations'],
                     // Messages and profile return with their modules (no link to a page that does not exist yet).
                 ],
                 'next_action_title' => 'Votre prochaine action',

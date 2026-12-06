@@ -27,6 +27,7 @@ final class Permissions
         'payments' => 'Paiements et frais',
         'users' => 'Utilisateurs',
         'roles' => 'Rôles',
+        'courses' => 'Formations et sessions',
     ];
 
     /** @var array<string, string> */

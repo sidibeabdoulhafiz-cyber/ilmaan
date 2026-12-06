@@ -51,6 +51,10 @@
         @include('sections.packs')
     @endif
 
+    @if (isset($courses) && $courses->isNotEmpty())
+        @include('sections.courses')
+    @endif
+
     @if ($settings->get('services'))
         @include('sections.services')
     @endif

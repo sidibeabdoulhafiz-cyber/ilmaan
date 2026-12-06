@@ -24,6 +24,8 @@ class DemoUserSeeder extends Seeder
             ['creative@ilmaan.test', 'Responsable Creative démo', 'creative-manager', null],
             ['chef.designer@ilmaan.test', 'Chef designer démo', 'chief-designer', null],
             ['designer@ilmaan.test', 'Designer démo', 'designer', null],
+            ['academy@ilmaan.test', 'Responsable Academy démo', 'academy-manager', null],
+            ['formateur@ilmaan.test', 'Formateur démo', 'trainer', null],
             ['client@ilmaan.test', 'Client démo', 'client', '+2250700000001'],
         ];
 

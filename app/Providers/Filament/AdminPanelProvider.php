@@ -45,6 +45,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Facturation'),
                 NavigationGroup::make('Contenus')->collapsed(),
                 NavigationGroup::make('Creative')->collapsed(),
+                NavigationGroup::make('Academy')->collapsed(),
                 NavigationGroup::make('Groupe')->collapsed(),
                 NavigationGroup::make('Accès')->collapsed(),
             ])
