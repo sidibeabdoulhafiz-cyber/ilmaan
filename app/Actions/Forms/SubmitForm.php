@@ -2,7 +2,9 @@
 
 namespace App\Actions\Forms;
 
+use App\Actions\Partners\RequestPartnership;
 use App\Enums\FieldType;
+use App\Enums\RequestType;
 use App\Enums\SubmissionStatus;
 use App\Models\Form;
 use App\Models\FormSubmission;
@@ -55,6 +57,11 @@ class SubmitForm
             'utm' => $this->utm($request) ?: null,
             'device' => $this->device((string) $request->userAgent()),
         ]);
+
+        // CDC 8.1: a partnership request from a signed-in account opens a pending partner profile.
+        if ($form->request_type === RequestType::Partnership && $request->user() instanceof User) {
+            app(RequestPartnership::class)($request->user(), ['organization' => $request->user()->name, 'kind' => 'other'], $submission);
+        }
 
         $this->notifyTeam($form, $submission);
         if ($email !== null && filled($form->autoreply_body)) {

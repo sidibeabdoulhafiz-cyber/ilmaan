@@ -7,6 +7,7 @@ use App\Enums\ReferralStatus;
 use App\Enums\RewardBeneficiary;
 use App\Enums\RewardGrantStatus;
 use App\Models\Invoice;
+use App\Models\PartnerProfile;
 use App\Models\Referral;
 use App\Models\RewardGrant;
 use App\Models\RewardRule;
@@ -39,10 +40,11 @@ class QualifyReferral
             $paidReferrals = Referral::query()->where('referrer_id', $referral->referrer_id)
                 ->whereIn('status', [ReferralStatus::Qualified->value, ReferralStatus::Rewarded->value])->count();
 
+            $partner = PartnerProfile::activeFor($referral->referrer_id);
             $grants = [];
             foreach (RewardRule::query()->where('is_active', true)->orderBy('id')->get() as $rule) {
                 $amount = $rule->rewardFor($invoice);
-                if (! $rule->appliesTo($invoice, $paidReferrals) || $amount <= 0) {
+                if (! $rule->appliesTo($invoice, $paidReferrals, $partner) || $amount <= 0) {
                     continue;
                 }
 

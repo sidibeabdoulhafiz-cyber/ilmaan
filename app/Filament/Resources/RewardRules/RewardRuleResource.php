@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\RewardRules;
 
+use App\Enums\Audience;
 use App\Enums\RewardBeneficiary;
 use App\Enums\RewardKind;
 use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\RewardRules\Pages\ManageRewardRules;
 use App\Models\Entity;
+use App\Models\PartnerTier;
 use App\Models\RewardRule;
 use App\Models\User;
 use App\Support\Money;
@@ -68,6 +70,11 @@ class RewardRuleResource extends Resource
                     ->visible(fn (Get $get): bool => $get('kind') === RewardKind::Commission->value),
             ]),
             Fieldset::make('Conditions')->columns(2)->schema([
+                Select::make('audience')->label('Parrain concerné')->options(Audience::options())->required()->live()->default(Audience::All->value)
+                    ->helperText('« Partenaires » : seulement quand le parrain est un partenaire validé.'),
+                Select::make('partner_tier_id')->label('Au palier (facultatif)')->options(fn (): array => PartnerTier::query()->orderBy('min_referrals')->pluck('name', 'id')->all())
+                    ->placeholder('Tous les paliers')->helperText('La règle s’applique quand le partenaire est à ce palier ; chaque palier peut avoir sa propre règle.')
+                    ->visible(fn (Get $get): bool => $get('audience') === Audience::Partners->value),
                 Select::make('entity_id')->label('Paiement à l’entité')->required(! $allEntities)
                     ->placeholder($allEntities ? 'Toutes les entités' : null)
                     ->options(fn (): array => Entity::query()->accessibleBy(self::user())->where('is_portal', false)->orderBy('sort_order')->pluck('name', 'id')->all()),
@@ -88,6 +95,7 @@ class RewardRuleResource extends Resource
                 TextColumn::make('name')->label('Nom')->searchable()->weight('bold'),
                 TextColumn::make('beneficiary')->label('Pour')->formatStateUsing(fn (RewardBeneficiary $state): string => $state->label()),
                 TextColumn::make('summary')->label('Récompense')->state(fn (RewardRule $record): string => $record->summary()),
+                TextColumn::make('audience')->label('Parrain')->formatStateUsing(fn (Audience $state, RewardRule $record): string => $state->label().($record->partnerTier ? ' · '.$record->partnerTier->name : '')),
                 TextColumn::make('entity.name')->label('Entité')->placeholder('Toutes'),
                 TextColumn::make('nth_referral')->label('Palier')->formatStateUsing(fn (?int $state): string => $state ? $state.'e filleul' : '')->placeholder('Chaque filleul'),
                 TextColumn::make('grants_sum_amount')->label('Récompenses')->sum('grants', 'amount')->formatStateUsing(fn (?int $state): string => Money::fcfa((int) $state)),
@@ -101,7 +109,7 @@ class RewardRuleResource extends Resource
     {
         $ids = self::user()->accessibleEntityIds();
 
-        return RewardRule::query()->with('entity')->when($ids !== null, fn (Builder $q) => $q->whereIn('entity_id', $ids));
+        return RewardRule::query()->with('entity', 'partnerTier')->when($ids !== null, fn (Builder $q) => $q->whereIn('entity_id', $ids));
     }
 
     private static function user(): User

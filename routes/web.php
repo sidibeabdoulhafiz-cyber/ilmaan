@@ -10,6 +10,7 @@ use App\Http\Controllers\Client\BriefController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\EmailVerificationController;
 use App\Http\Controllers\Client\FavoriteController;
+use App\Http\Controllers\Client\PartnerController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProductController as ClientProductController;
 use App\Http\Controllers\Client\ProjectController;
@@ -69,6 +70,8 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
     });
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
     Route::get('/espace/parrainage', ClientReferralController::class)->name('client.referrals');
+    Route::get('/espace/partenaire', [PartnerController::class, 'show'])->name('client.partner');
+    Route::post('/espace/partenaire', [PartnerController::class, 'apply'])->middleware('throttle:5,1')->name('client.partner.apply');
     Route::controller(ClientProductController::class)->group(function () {
         Route::get('/espace/produits', 'index')->name('client.products');
         Route::post('/espace/produits/code', 'redeem')->middleware('throttle:10,1')->name('client.products.redeem');

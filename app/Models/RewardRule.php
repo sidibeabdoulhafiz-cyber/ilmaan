@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\Audience;
 use App\Enums\RewardBeneficiary;
 use App\Enums\RewardKind;
 use App\Support\Money;
+use App\Support\PartnerAudience;
 use Database\Factories\RewardRuleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,13 +28,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $nth_referral
  * @property int|null $validity_days
  * @property bool $is_active
+ * @property Audience $audience
+ * @property int|null $partner_tier_id
  */
 class RewardRule extends Model
 {
     /** @use HasFactory<RewardRuleFactory> */
     use HasFactory;
 
-    protected $fillable = ['entity_id', 'name', 'beneficiary', 'kind', 'amount', 'percent', 'max_amount', 'min_invoice_amount', 'nth_referral', 'validity_days', 'is_active'];
+    /** @var array<string, mixed> */
+    protected $attributes = ['audience' => 'all'];
+
+    protected $fillable = ['entity_id', 'name', 'beneficiary', 'kind', 'amount', 'percent', 'max_amount', 'min_invoice_amount', 'nth_referral', 'validity_days', 'is_active', 'audience', 'partner_tier_id'];
 
     protected function casts(): array
     {
@@ -46,6 +53,7 @@ class RewardRule extends Model
             'nth_referral' => 'integer',
             'validity_days' => 'integer',
             'is_active' => 'boolean',
+            'audience' => Audience::class,
         ];
     }
 
@@ -53,6 +61,12 @@ class RewardRule extends Model
     public function entity(): BelongsTo
     {
         return $this->belongsTo(Entity::class);
+    }
+
+    /** @return BelongsTo<PartnerTier, $this> */
+    public function partnerTier(): BelongsTo
+    {
+        return $this->belongsTo(PartnerTier::class);
     }
 
     /** @return HasMany<RewardGrant, $this> */
@@ -65,10 +79,12 @@ class RewardRule extends Model
      * Does this rule reward a referral that qualified with this invoice?
      *
      * @param  int  $paidReferrals  the referrer's paying referrals, this one included
+     * @param  PartnerProfile|null  $partner  the referrer's active partner profile (CDC 11.3)
      */
-    public function appliesTo(Invoice $invoice, int $paidReferrals): bool
+    public function appliesTo(Invoice $invoice, int $paidReferrals, ?PartnerProfile $partner = null): bool
     {
         return $this->is_active
+            && PartnerAudience::matches($this->audience, $this->partner_tier_id, $partner, $paidReferrals)
             && ($this->entity_id === null || $this->entity_id === $invoice->entity_id)
             && ($this->min_invoice_amount === null || $invoice->amount >= $this->min_invoice_amount)
             && ($this->nth_referral === null || $this->beneficiary !== RewardBeneficiary::Referrer || $paidReferrals === $this->nth_referral);

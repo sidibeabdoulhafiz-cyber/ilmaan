@@ -29,7 +29,7 @@ final class Permissions
         'roles' => 'Rôles',
         'courses' => 'Formations et sessions',
         'products' => 'Produits numériques',
-        'referrals' => 'Parrainage et crédit',
+        'referrals' => 'Parrainage, partenaires et crédit',
     ];
 
     /** @var array<string, string> */
