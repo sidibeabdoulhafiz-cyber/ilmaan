@@ -21,7 +21,7 @@
                     <nav aria-label="{{ $column['title'] ?? '' }}">
                         <p class="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{{ $column['title'] ?? '' }}</p>
                         <ul class="mt-3 grid gap-1 text-sm">
-                            @foreach ((array) ($column['links'] ?? []) as $link)
+                            @foreach (\App\Support\MenuAudience::filter((array) ($column['links'] ?? []), auth('web')->user()) as $link)
                                 <li><a href="{{ $link['url'] ?? '#' }}" class="tap">{{ $link['label'] ?? '' }}</a></li>
                             @endforeach
                         </ul>

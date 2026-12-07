@@ -1,6 +1,6 @@
 # Passation — état du développement ILMAAN (07/12/2026)
 
-Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cahier-des-charges-v1.2.docx` (CDC, source de vérité, sections 0 à 20), `docs/DECISIONS.md` (D001 à D035) et `docs/OPEN_QUESTIONS.md` (Q01 à Q46).
+Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cahier-des-charges-v1.2.docx` (CDC, source de vérité, sections 0 à 20), `docs/DECISIONS.md` (D001 à D059) et `docs/OPEN_QUESTIONS.md` (Q01 à Q53).
 
 ## 1. Où en est le projet
 
@@ -10,6 +10,7 @@ Document pour l'agent qui reprend le projet. À lire avec `CLAUDE.md`, `docs/cah
 | 1. Noyau, Creative, site | Terminée. Recette mobile de bout en bout faite (brief → devis → code promo → acompte → étapes → livraison → solde → téléchargement). Le propriétaire a validé le passage en phase 2. |
 | 2. Academy et fidélité | **En cours.** Fait : formations, sessions, inscriptions, présences, satisfaction, certificats (D034) ; produits numériques et codes d'accès (D035) ; parrainage et crédit (D036), crédit en paiement partiel (D037), partenaires (D038), fidélité (D039), emailing (D040), notifications push et application installable (D041), blog « Conseils » (D042), paiement par transfert (D044). |
 | 3. Sawa et extensions | En cours : SMS en option fait (D043), questions fréquentes avec recherche sans IA (D045), analyse des retours sans IA dans le tableau de bord (D046). Réservations Sawa faites en module générique (D048) ; pas d'IA, décision du propriétaire (Q32 close). |
+| Transversal (CDC 6) | Fait : emplacements d'images (D049), badge d'en-tête (D050), vidéo de héros (D051), identité par entité (D052), mode sombre (D053), témoignages (D054), badge IA (D055), pages par blocs versionnées (D056), maintenance (D057), journal des modifications (D058), visibilité des menus par rôle (D059). |
 | 4. Amélioration continue | En cours : tableau de bord par branche et par période (D046), tests A/B des bannières (D047). Restent les optimisations après mesure en ligne et les nouvelles branches (contenu à fournir). |
 
 ### Reste à faire en phase 2, dans l'ordre conseillé

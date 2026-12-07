@@ -466,3 +466,14 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
 - **Secrets :** les mots de passe, codes et clés ne sont jamais écrits ; le journal indique seulement « •••• ».
 - **Où :** dans l'admin, groupe « Accès », écran « Journal des modifications ». Il est réservé à ceux qui gèrent l'équipe. On peut le filtrer par membre, par type et par action. Il ne peut être ni modifié ni supprimé.
 - **Durée :** un an, puis effacement automatique chaque nuit.
+
+## D059 — Visibilité des liens de menu par rôle, et icônes de la barre basse (CDC 6 « Navigation »)
+
+- **Branche :** chaque entité a déjà ses propres menus.
+- **Rôle :** chaque lien du menu d'en-tête et du pied de page a un réglage « Visible par » :
+  - tout le monde ;
+  - les visiteurs non connectés ;
+  - les clients connectés ;
+  - les partenaires actifs.
+- **Espace client :** chaque lien a une icône à choisir (sinon, une icône automatique) et peut être réservé aux partenaires actifs ou aux clients non partenaires. Par exemple, « Mes gains » pour les uns et « Devenir partenaire » pour les autres.
+- **Par défaut :** un lien sans réglage est visible par tous, comme avant.

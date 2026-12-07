@@ -41,7 +41,7 @@ it('edits an entity’s site content with plain fields and keeps keys the form d
 
     expect(setting($this->creative->id, 'hero'))->toMatchArray(['title' => 'Des marques qui marquent', 'arabic_name' => 'kept'])
         ->and(setting($this->creative->id, 'header')['menu'])->toBe([
-            ['label' => 'Packs', 'url' => '/creative#packs'], ['label' => 'Contact', 'url' => '#contact'],
+            ['label' => 'Packs', 'url' => '/creative#packs', 'audience' => null], ['label' => 'Contact', 'url' => '#contact', 'audience' => null],
         ]);
 
     $this->get('/creative')->assertSee('Des marques qui marquent');

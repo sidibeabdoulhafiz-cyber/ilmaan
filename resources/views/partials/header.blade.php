@@ -1,6 +1,6 @@
 @php
     $cta = $settings->get('header.cta');
-    $menu = $settings->list('header.menu');
+    $menu = \App\Support\MenuAudience::filter($settings->list('header.menu'), auth('web')->user());
     $logoText = $settings->get('header.logo_text', $entity->name);
     $accountUrl = auth('web')->check() ? route('client.dashboard') : route('login');
     $accountLabel = $settings->get('labels.account', 'Espace client');
