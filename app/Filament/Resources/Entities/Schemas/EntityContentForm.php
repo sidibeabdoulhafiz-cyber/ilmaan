@@ -27,6 +27,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -43,7 +44,7 @@ final class EntityContentForm
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
 
     /** Image settings stored as public URLs on the "site" disk. */
-    public const IMAGES = ['header.logo', 'seo.share_image'];
+    public const IMAGES = ['header.logo', 'seo.share_image', 'hero.image', 'hero.mobile_image'];
 
     public static function configure(Schema $schema, Entity $entity, bool $canEditGroup): Schema
     {
@@ -91,9 +92,20 @@ final class EntityContentForm
 
     private static function home(Entity $entity): Tab
     {
+        $photo = fn (string $key, string $label, string $help) => FileUpload::make($key)->label($label)->disk('site')->directory($entity->slug)->visibility('public')
+            ->image()->acceptedFileTypes(['image/jpeg', 'image/webp'])->maxSize(2048)->imageResizeMode('contain')->imageResizeUpscale(false)
+            ->imageResizeTargetWidth('2400')->imageResizeTargetHeight('2400')->helperText($help);
+
         return Tab::make('Accueil')->schema([
             Section::make('Grand titre (héros)')->schema([
-                Select::make('hero.background')->label('Fond')->options(['aurora' => 'Dégradé bleu', 'plain' => 'Sombre uni'])->default('aurora')->selectablePlaceholder(false),
+                Select::make('hero.background')->label('Fond sans photo')->options(['aurora' => 'Dégradé bleu', 'plain' => 'Sombre uni'])->default('aurora')->selectablePlaceholder(false),
+                Grid::make(2)->schema([
+                    $photo('hero.image', 'Photo de fond (ordinateur)', 'Paysage, 2 000 px de large conseillé, JPEG ou WebP, 2 Mo au plus. Un voile sombre garde le titre lisible.'),
+                    $photo('hero.mobile_image', 'Photo de fond (téléphone)', 'Portrait, 1 200 px de haut conseillé. Vide : la photo ordinateur, recadrée.'),
+                ]),
+                TextInput::make('hero.image_alt')->label('Description de la photo')->maxLength(200)
+                    ->required(fn (Get $get): bool => filled($get('hero.image')) || filled($get('hero.mobile_image')))
+                    ->helperText('Ce que montre la photo, pour les personnes malvoyantes et les moteurs de recherche. Elle apparaît aussi sur la carte de l’entité, sur le portail.'),
                 TextInput::make('hero.title')->label('Titre')->maxLength(140)->required(),
                 TextInput::make('hero.mobile_title')->label('Titre court sur mobile')->maxLength(80)->helperText('Vide : le même titre.'),
                 Textarea::make('hero.text')->label('Texte')->rows(3)->maxLength(400),

@@ -27,8 +27,12 @@
             <ol class="mt-14 border-b border-line">
                 @foreach ($entities->where('is_portal', false)->values() as $i => $card)
                     @php $cardSettings = new \App\Support\EntitySettings($card); @endphp
-                    <li class="index-row reveal group sm:px-3">
+                    @php $cardPhoto = $cardSettings->get('hero.image') ?: $cardSettings->get('hero.mobile_image'); @endphp
+                    <li @class(['index-row reveal group sm:px-3', 'index-row--photo' => filled($cardPhoto)])>
                         <span class="index text-sm">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        @if (filled($cardPhoto))
+                            <span class="index-thumb"><img src="{{ $cardPhoto }}" alt="{{ $cardSettings->get('hero.image_alt', '') }}" loading="lazy" decoding="async"></span>
+                        @endif
                         <div>
                             <h3 class="flex flex-wrap items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
                                 <a href="{{ url($card->publicPath()) }}" class="stretched">{{ $card->name }}</a>

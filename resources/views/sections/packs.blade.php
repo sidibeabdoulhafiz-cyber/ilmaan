@@ -29,6 +29,7 @@
             <ol class="{{ $grouped ? 'mt-10' : 'mt-14' }} grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($group->values() as $i => $pack)
                     <li @class(['reveal group', 'pack-col', 'pack-col--featured' => $pack->is_featured])>
+                        @include('partials.offer-cover', ['offer' => $pack, 'sizes' => '(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw'])
                         <div class="flex items-center justify-between">
                             <span @class(['index text-sm', '!text-accent' => $pack->is_featured])>{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
                             @if ($pack->is_featured && ! empty($l['featured']))<span class="status bg-accent text-accent-contrast">{{ $l['featured'] }}</span>@endif
