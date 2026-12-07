@@ -7,6 +7,7 @@ use App\Enums\EntityStatus;
 use App\Enums\LogoType;
 use App\Enums\MobileMoneyOperator;
 use App\Models\Entity;
+use App\Support\MenuAudience;
 use App\Support\Phone;
 use App\Support\SiteTexts;
 use App\Support\SmsSettings;
@@ -89,7 +90,7 @@ final class EntityContentForm
     private static function header(): Tab
     {
         return Tab::make('En-tête')->schema([
-            Repeater::make('header.menu')->label('Menu principal')->schema(self::link())->columns(2)
+            Repeater::make('header.menu')->label('Menu principal')->schema([...self::link(), self::audience(MenuAudience::PUBLIC_OPTIONS)])->columns(3)
                 ->reorderable()->defaultItems(0)->maxItems(8)->addActionLabel('Ajouter un lien')
                 ->helperText('Six liens au plus pour que le menu tienne sur une ligne.'),
             Fieldset::make('Bouton principal (en haut à droite)')->schema(self::link('header.cta', false))->columns(2),
@@ -222,7 +223,7 @@ final class EntityContentForm
             Textarea::make('footer.about')->label('Texte de présentation')->rows(3)->maxLength(400),
             Repeater::make('footer.columns')->label('Colonnes de liens')->schema([
                 TextInput::make('title')->label('Titre de la colonne')->required()->maxLength(40),
-                Repeater::make('links')->label('Liens')->schema(self::link())->columns(2)->reorderable()->defaultItems(1)->addActionLabel('Ajouter un lien'),
+                Repeater::make('links')->label('Liens')->schema([...self::link(), self::audience(MenuAudience::PUBLIC_OPTIONS)])->columns(3)->reorderable()->defaultItems(1)->addActionLabel('Ajouter un lien'),
             ])->reorderable()->defaultItems(0)->maxItems(3)->collapsible()->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
                 ->addActionLabel('Ajouter une colonne')
                 ->helperText('Les liens vers les pages légales et les autres entités sont ajoutés automatiquement.'),
@@ -327,7 +328,11 @@ final class EntityContentForm
             Section::make('Espace client')->collapsible()->schema([
                 TextInput::make('global.client.next_action_title')->label('Titre « prochaine action »')->maxLength(60),
                 Textarea::make('global.client.empty_text')->label('Message sans action en attente')->rows(2)->maxLength(300),
-                Repeater::make('global.client.nav')->label('Menu de l’espace client')->schema(self::link())->columns(2)->reorderable()->defaultItems(0)->maxItems(5),
+                Repeater::make('global.client.nav')->label('Menu de l’espace client (barre du bas sur téléphone)')->schema([
+                    ...self::link(),
+                    Select::make('icon')->label('Icône')->options(MenuAudience::ICONS)->placeholder('Automatique'),
+                    self::audience(MenuAudience::CLIENT_OPTIONS),
+                ])->columns(4)->reorderable()->defaultItems(0)->maxItems(5),
             ]),
             Section::make('Facturation et projets')->columns(3)->collapsible()->schema([
                 TextInput::make('global.billing.deposit_percent')->label('Acompte (%)')->integer()->minValue(0)->maxValue(100),
@@ -407,6 +412,17 @@ final class EntityContentForm
                         ->placeholder('Jamais'),
                 ]),
         ]);
+    }
+
+    /**
+     * Who sees a menu link (D059).
+     *
+     * @param  array<string, string>  $options
+     */
+    private static function audience(array $options): Select
+    {
+        return Select::make('audience')->label('Visible par')->options($options)->default('all')->selectablePlaceholder(false)
+            ->in(array_keys($options));
     }
 
     /**

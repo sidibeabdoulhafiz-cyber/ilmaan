@@ -2,10 +2,10 @@
 @php
     $entity = app(\App\Support\CurrentEntity::class)->portal();
     $settings = new \App\Support\EntitySettings($entity);
-    $nav = $settings->list('client.nav');
     $account = $settings->get('labels.account', 'Espace client');
     $icons = ['/espace' => 'home', '/espace/projets' => 'layers', '/espace/briefs' => 'brief', '/espace/factures' => 'wallet'];
     $user = auth('web')->user();
+    $nav = \App\Support\MenuAudience::filter($settings->list('client.nav'), $user);
 @endphp
 <!DOCTYPE html>
 <html lang="fr" class="h-full">
@@ -32,7 +32,7 @@
             <nav class="side-nav grid gap-1 px-3 pt-4" aria-label="{{ $account }}">
                 @foreach ($nav as $item)
                     <a href="{{ $item['url'] ?? '#' }}" @if (($item['url'] ?? '') === $active) aria-current="page" @endif>
-                        <x-ui.icon :name="$icons[$item['url'] ?? ''] ?? 'arrow'" />{{ $item['label'] ?? '' }}
+                        <x-ui.icon :name="$item['icon'] ?? $icons[$item['url'] ?? ''] ?? 'arrow'" />{{ $item['label'] ?? '' }}
                     </a>
                 @endforeach
             </nav>
@@ -66,7 +66,7 @@
     <nav class="bottom-nav" aria-label="{{ $account }}">
         <ul class="flex">
             @foreach ($nav as $item)
-                <li class="flex flex-1"><a href="{{ $item['url'] ?? '#' }}" @if (($item['url'] ?? '') === $active) aria-current="page" @endif><x-ui.icon :name="$icons[$item['url'] ?? ''] ?? 'arrow'" />{{ $item['label'] ?? '' }}</a></li>
+                <li class="flex flex-1"><a href="{{ $item['url'] ?? '#' }}" @if (($item['url'] ?? '') === $active) aria-current="page" @endif><x-ui.icon :name="$item['icon'] ?? $icons[$item['url'] ?? ''] ?? 'arrow'" />{{ $item['label'] ?? '' }}</a></li>
             @endforeach
         </ul>
     </nav>
