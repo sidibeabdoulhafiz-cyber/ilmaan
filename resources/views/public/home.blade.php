@@ -93,6 +93,10 @@
         @include('partials.logo-band')
     @endif
 
+    @if (isset($testimonials) && $testimonials->isNotEmpty())
+        @include('sections.testimonials')
+    @endif
+
     @include('sections.faq')
 
     @include('sections.contact')
