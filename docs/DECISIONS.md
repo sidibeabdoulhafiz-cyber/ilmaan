@@ -351,3 +351,12 @@ Particularités du badge :
 - Le badge mène au lien du bouton. Le texte facultatif s'affiche au survol.
 - Il ne se ferme pas, ce qui rend la fréquence sans effet, et il n'a pas de compte à rebours.
 - Un point pulsé, à la couleur choisie, attire l'œil. Il reste immobile si le visiteur a demandé moins d'animations.
+
+## D051 — Vidéo légère dans le grand titre (CDC 2.1, 07/12/2026)
+
+Le CDC prévoit pour le grand titre de chaque entité un « visuel ou vidéo légère ». Dans Contenus du site → Accueil, une vidéo de fond facultative s'ajoute à la photo.
+
+- **Format :** MP4 ou WebM, 4 Mo au plus. Le conseil donné est une boucle sans son de 10 à 20 secondes.
+- **Photo obligatoire :** une vidéo exige une photo ordinateur, qui sert de première image et de solution de repli.
+- **Chargement :** la vidéo n'est chargée que sur un écran large (1 024 px et plus). Elle ne l'est pas si le visiteur a demandé moins d'animations ou active le mode économie de données. Les téléphones gardent la photo : la page reste rapide et le forfait du visiteur est épargné.
+- **Affichage :** la vidéo apparaît quand elle joue, sous le même voile sombre que la photo. Sans son ni commande, elle est masquée aux lecteurs d'écran.
