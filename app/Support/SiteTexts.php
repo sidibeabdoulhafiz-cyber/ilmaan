@@ -64,6 +64,23 @@ final class SiteTexts
             'duration' => ['Titre : durée', 'Durée'],
             'contact' => ['Lien quand le prix est sur demande', 'Nous contacter'],
         ]],
+        'spaces' => ['label' => 'Espaces et réservations', 'texts' => [
+            'label' => ['Petit titre de la section', 'Réserver'],
+            'title' => ['Titre de la section', 'Nos espaces'],
+            'capacity' => ['Capacité (avant le nombre)', 'Jusqu’à'],
+            'people' => ['Capacité (après le nombre)', 'personnes'],
+            'on_request' => ['Prix non affiché', 'Tarif sur devis'],
+            'book' => ['Bouton de réservation', 'Demander une réservation'],
+            'photos' => ['Titre (lu par les lecteurs d’écran) : photos', 'Photos'],
+            'calendar' => ['Titre : calendrier', 'Disponibilités'],
+            'calendar_lead' => ['Texte sous le titre du calendrier', 'Les dates ci-dessous sont déjà prises. Toutes les autres sont libres.'],
+            'calendar_empty' => ['Aucune date prise', 'Aucune date prise dans les trois prochains mois.'],
+            'how' => ['Titre : comment réserver', 'Comment réserver'],
+            'steps' => ['Étapes (une par ligne)', 'Choisissez vos dates et envoyez votre demande.
+Recevez votre devis dans votre espace.
+Payez l’acompte : la réservation est confirmée.'],
+            'deposit' => ['Acompte (avant le pourcentage)', 'Acompte à la confirmation :'],
+        ]],
         'products' => ['label' => 'Produits numériques', 'texts' => [
             'label' => ['Petit titre de la section', 'Ressources'],
             'title' => ['Titre de la section', 'Produits numériques'],

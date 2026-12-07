@@ -293,3 +293,25 @@ Les « relances » et les « offres ciblées par branche » du CDC 11.4 passent 
 - Les vues (annonce vraiment affichée) et les clics sur son bouton sont envoyés par la page. Ils sont comptés une fois par visite et par demi-heure, sans les robots, et agrégés par jour (`announcement_stats`), sans donnée personnelle. La liste des annonces montre les vues, les clics et le taux sur 30 jours.
 - « Résultats du test » compare les versions. Une version n'est déclarée gagnante qu'avec au moins 100 vues par version et un écart net (test de deux proportions à 95 %) ; sinon le message dit d'attendre.
 - « Garder cette version » recopie le contenu gagnant dans l'annonce testée et dépublie les variantes. Leurs chiffres restent consultables.
+
+## D048 — Sawa : espaces, photos et réservations avec acompte (CDC 9.4, 07/12/2026)
+
+Le propriétaire a demandé de construire Sawa sans attendre le concept détaillé (Q12). Le module est donc générique : il sert à toute entité et ne contient aucun espace ni aucun prix inventé.
+
+- **Admin, menu Sawa → Espaces et services :**
+  - Type d'espace (terrain, chambre, espace événementiel, service), accroche, description et capacité.
+  - Mode de réservation (à l'heure, à la journée, à la nuit, par événement), prix (vide : « Tarif sur devis ») et acompte en %. L'acompte vaut 50 % par défaut, comme sur les devis.
+  - Photo de couverture, galerie (plusieurs photos ajoutées d'un coup, ordre par glisser-déposer, description obligatoire pour qu'elles s'affichent) et dates fermées.
+  - Le responsable Sawa reçoit les droits « Espaces et réservations » et peut écrire les devis.
+- **Les photos d'abord**, à la demande du propriétaire (« pour Sawa c'est l'image qui parle ») :
+  - La page d'un espace s'ouvre sur sa photo de couverture en grand, avec un voile sombre pour la lisibilité.
+  - La galerie est en mosaïque. La visionneuse plein écran du portfolio (balayage, partage de la photo) est désormais commune.
+  - Les données Place sont lues par les moteurs de recherche, avec les photos.
+- **Calendrier :** les dates fermées et les réservations confirmées des trois prochains mois sont affichées comme prises, sans motif ni client. Une demande sur des dates prises est refusée.
+- **Parcours :**
+  1. Le client connecté demande des dates, avec une estimation du prix. L'équipe de l'entité reçoit un e-mail.
+  2. « Préparer le devis » ouvre un devis prérempli : espace × nombre d'heures, de jours ou de nuits, avec l'acompte de l'espace. L'équipe le complète et l'envoie.
+  3. Le client accepte et paie l'acompte. Le paiement vérifié confirme la réservation, bloque les dates et prévient le client.
+  4. L'équipe peut aussi confirmer sans acompte (réglé hors du site), refuser avec un motif ou annuler. Le client peut retirer une demande ouverte.
+- **Ouverture au public :** les espaces ne sont visibles et réservables que lorsque l'entité Sawa est « Active ». Elle reste « Bientôt » tant que le propriétaire ne l'ouvre pas, et son titre de référencement contient encore « Bientôt ».
+

@@ -32,6 +32,7 @@ final class Permissions
         'referrals' => 'Parrainage, partenaires et crédit',
         'campaigns' => 'Emailing, notifications et campagnes',
         'posts' => 'Conseils (blog)',
+        'bookings' => 'Espaces et réservations',
     ];
 
     /** @var array<string, string> */
