@@ -1,5 +1,9 @@
 @php
     $contacts = (array) $settings->get('contacts', []);
+    // An entity without its own details shows the group's, so « Contact » never leads nowhere.
+    if (! array_filter($contacts) && ! $entity->is_portal && ($portalEntity = app(\App\Support\CurrentEntity::class)->portal())) {
+        $contacts = (array) (new \App\Support\EntitySettings($portalEntity))->get('contacts', []);
+    }
     $band = (array) $settings->get('sections.contact', []);
     $briefUrl = \App\Models\BriefTemplate::query()->active()->where('entity_id', $entity->id)->exists() ? url($entity->slug.'/brief') : null;
     $quoteForm = \App\Models\Form::query()->active()->where('entity_id', $entity->id)->orderBy('id')->first();
