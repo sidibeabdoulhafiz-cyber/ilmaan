@@ -9,6 +9,7 @@ use App\Models\Entity;
 use App\Models\Form;
 use App\Models\LegalPage;
 use App\Models\Pack;
+use App\Models\Page;
 use App\Models\PortfolioItem;
 use App\Models\Post;
 use Carbon\CarbonInterface;
@@ -53,6 +54,11 @@ class SeoController extends Controller
         $urls = [['loc' => url($entity->publicPath()), 'lastmod' => $entity->updated_at]];
         if ($entity->status === EntityStatus::ComingSoon) {
             return $urls; // waiting page only
+        }
+
+        foreach (Page::query()->live()->where('entity_id', $entity->id)->get() as $page) {
+            $page->setRelation('entity', $entity);
+            $urls[] = ['loc' => $page->publicUrl(), 'lastmod' => $page->updated_at];
         }
 
         foreach (Pack::query()->published()->where('entity_id', $entity->id)->get() as $pack) {

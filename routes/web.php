@@ -25,6 +25,7 @@ use App\Http\Controllers\EmailTrackingController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\LegalPageController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PostController;
@@ -219,6 +220,11 @@ Route::get('/{entitySlug}/espaces/{spaceSlug}', [SpaceController::class, 'show']
 Route::get('/{entitySlug}/packs/{packSlug}', [PublicSiteController::class, 'pack'])
     ->where(['entitySlug' => '[a-z0-9-]+', 'packSlug' => '[a-z0-9-]+'])
     ->name('entity.pack');
+
+// CDC 6: pages built from blocks in the admin; every other entity address is matched above (D056).
+Route::get('/{entitySlug}/{pageSlug}', [PageController::class, 'show'])
+    ->where(['entitySlug' => '[a-z0-9-]+', 'pageSlug' => '[a-z0-9-]+'])
+    ->name('pages.show');
 
 Route::get('/{entitySlug}', [PublicSiteController::class, 'entity'])
     ->where('entitySlug', '[a-z0-9-]+')
