@@ -342,8 +342,41 @@
     .index-thumb { @apply -order-1 block aspect-[16/9] overflow-hidden rounded-[var(--ilm-radius)] bg-surface-alt sm:order-none sm:col-start-3 sm:row-start-1; }
     .index-thumb img { @apply size-full object-cover; transition: transform 600ms var(--ilm-ease); }
     .index-row:hover .index-thumb img { transform: scale(1.04); }
-    .pack-col { @apply relative flex flex-col gap-4 border-t-2 border-ink pt-6; }
-    .pack-col--featured { @apply rounded-[var(--ilm-radius-lg)] border-t-0 bg-night p-6 text-white; }
+    .pack-col { @apply relative flex flex-col gap-4 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-5 sm:p-6; }
+    .pack-col--featured { @apply border-night bg-night text-white; }
+
+    /* Offer cards (packs, courses, products): on pointer devices the card lifts, takes a tinted ring,
+       a tab slides out from behind its top edge and the call to action fills in with its arrow. */
+    .pack-col { transition: transform 320ms var(--ilm-ease), background-color 320ms var(--ilm-ease), box-shadow 320ms var(--ilm-ease), border-color 320ms var(--ilm-ease); }
+    /* The recommended pack carries a tab on its top edge; it rises a little more on hover. */
+    .pack-tab {
+        @apply absolute inset-x-4 bottom-full truncate rounded-t-[var(--ilm-radius)] bg-accent px-3 py-1.5 text-center text-xs font-semibold text-accent-contrast;
+        transform-origin: bottom;
+        transition: transform 320ms var(--ilm-ease), padding 320ms var(--ilm-ease);
+    }
+    .pack-cta {
+        @apply mt-1 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full border border-line px-5 text-sm font-semibold text-ink;
+        transition: background-color 240ms var(--ilm-ease), color 240ms var(--ilm-ease), border-color 240ms var(--ilm-ease);
+    }
+    .pack-cta svg { @apply size-4; transition: transform 240ms var(--ilm-ease), opacity 240ms var(--ilm-ease), width 240ms var(--ilm-ease); }
+    .pack-col--featured .pack-cta { @apply border-white/25 text-white; }
+    @media (hover: hover) and (pointer: fine) {
+        .pack-cta svg { width: 0; opacity: 0; transform: translateX(-6px); }
+        .pack-col:hover, .pack-col:focus-within { transform: translateY(-4px); }
+        .pack-col:not(.pack-col--featured):hover, .pack-col:not(.pack-col--featured):focus-within {
+            border-color: color-mix(in oklab, var(--ilm-primary) 45%, transparent);
+            background: color-mix(in oklab, var(--ilm-primary) 5%, var(--ilm-surface));
+            box-shadow: 0 22px 44px -28px color-mix(in oklab, var(--ilm-primary) 55%, transparent);
+        }
+        .pack-col--featured:hover, .pack-col--featured:focus-within { box-shadow: 0 0 0 1px var(--ilm-accent), 0 22px 44px -26px rgb(0 0 0 / 0.5); }
+        .pack-col:hover .pack-tab, .pack-col:focus-within .pack-tab { @apply pb-2.5; }
+        .pack-col:hover .pack-cta, .pack-col:focus-within .pack-cta { @apply border-ink bg-ink text-surface; }
+        .pack-col--featured:hover .pack-cta, .pack-col--featured:focus-within .pack-cta { @apply border-white bg-white text-night; }
+        .pack-col:hover .pack-cta svg, .pack-col:focus-within .pack-cta svg { width: 1rem; opacity: 1; transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .pack-col:hover, .pack-col:focus-within { transform: none; }
+    }
     .service-row { @apply grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-6; }
     .stat { @apply grid gap-1 border-l border-white/15 pl-5; }
     .stat dt { @apply text-xs font-medium tracking-[0.14em] text-white/60 uppercase; }
