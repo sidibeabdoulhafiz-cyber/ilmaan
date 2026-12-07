@@ -70,6 +70,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q50 | Emailing — réglages et textes | Réserve transactionnelle (50/jour), plafond de 2 campagnes par semaine et par contact, heures calmes 21 h – 8 h : à confirmer. Relire les 4 modèles (Newsletter, Offre, Demande d'avis, Relance) dans Communication → Modèles. L'envoi réel attend le domaine d'envoi (Q23). | Phase 2 | ouvert |
 | Q51 | Notifications push | Adresse de contact à déclarer avec les clés (`VAPID_SUBJECT`, par exemple mailto:contact@…), icône d'application définitive (sinon la lettre aux couleurs du portail), et sujets Soft et Company à ajouter quand ces branches ouvrent. | Phase 2 | ouvert |
 | Q52 | Paiement par transfert (secours) | Numéros Mobile Money où recevoir les transferts (service, numéro, titulaire) et consignes à afficher. L'option reste éteinte tant qu'ils ne sont pas saisis (D044). | Phase 2 | ouvert |
+| Q53 | Police d'accent par entité | Le CDC prévoit une police d'accent par entité. Quelle police pour Creative, Academy et Sawa (nom exact, fichiers ou licence) ? Sans réponse, toutes gardent Poppins (D052). | Phase 4 | ouvert |
 
 ## Propositions par défaut (06/12/2026)
 

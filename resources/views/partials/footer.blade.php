@@ -3,7 +3,11 @@
     <div class="container-page border-t border-white/10 pt-16 pb-10">
         <div class="grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-5">
-                <p class="text-lg font-bold text-white">{{ $settings->get('header.logo_text', $entity->name) }}</p>
+                @if ($darkLogo = $settings->get('header.logo_dark'))
+                    <img src="{{ $darkLogo }}" alt="{{ $settings->get('header.logo_text', $entity->name) }}" class="h-10 w-auto" loading="lazy" decoding="async">
+                @else
+                    <p class="text-lg font-bold text-white">{{ $settings->get('header.logo_text', $entity->name) }}</p>
+                @endif
                 @if ($about = $settings->get('footer.about'))
                     <p class="mt-3 max-w-md text-sm leading-relaxed">{{ $about }}</p>
                 @endif

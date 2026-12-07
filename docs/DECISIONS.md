@@ -360,3 +360,16 @@ Le CDC prévoit pour le grand titre de chaque entité un « visuel ou vidéo lé
 - **Photo obligatoire :** une vidéo exige une photo ordinateur, qui sert de première image et de solution de repli.
 - **Chargement :** la vidéo n'est chargée que sur un écran large (1 024 px et plus). Elle ne l'est pas si le visiteur a demandé moins d'animations ou active le mode économie de données. Les téléphones gardent la photo : la page reste rapide et le forfait du visiteur est épargné.
 - **Affichage :** la vidéo apparaît quand elle joue, sous le même voile sombre que la photo. Sans son ni commande, elle est masquée aux lecteurs d'écran.
+
+## D052 — Thème par entité : icône d'onglet, logo pour fond sombre, coins et boutons (CDC 2.1, 07/12/2026)
+
+Le CDC donne à chaque entité un thème complet : palette, logo clair et sombre, favicon, police d'accent et style des boutons. Ces réglages s'ajoutent dans Contenus du site :
+
+- **Identité → Icône de l'onglet (favicon) :** PNG carré, recadré en 512 × 512 avant l'envoi. Sans icône, celle du groupe reste affichée.
+- **Identité → Logo pour fond sombre :** version claire du logo, affichée dans le pied de page sombre. Sans ce logo, le nom s'affiche en texte.
+- **Couleurs → Coins des cartes et des images :** presque droits, arrondis ou très arrondis. Les grands blocs suivent, avec des coins une fois et demie plus grands.
+- **Couleurs → Style des boutons :** carrés, arrondis ou en pilule. Par défaut, les boutons suivent les cartes.
+
+Deux points restent en suspens :
+- **La police d'accent** n'est pas proposée : il faut un fichier de police servi par le site et le choix du propriétaire (Q53).
+- **Le mode sombre** du site public n'existe pas encore. Le CDC demande qu'il « suive la même règle ». Il fait l'objet d'une fonctionnalité séparée.

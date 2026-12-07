@@ -44,7 +44,7 @@ final class EntityContentForm
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
 
     /** Uploaded files (images, the hero video) stored as public URLs on the "site" disk. */
-    public const IMAGES = ['header.logo', 'seo.share_image', 'hero.image', 'hero.mobile_image', 'hero.video'];
+    public const IMAGES = ['header.logo', 'header.logo_dark', 'header.favicon', 'seo.share_image', 'hero.image', 'hero.mobile_image', 'hero.video'];
 
     public static function configure(Schema $schema, Entity $entity, bool $canEditGroup): Schema
     {
@@ -74,6 +74,12 @@ final class EntityContentForm
             FileUpload::make('header.logo')->label('Logo')->disk('site')->directory($entity->slug)->visibility('public')
                 ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(1024)
                 ->helperText('PNG, JPEG ou WebP, 1 Mo au plus, fond transparent de préférence. Vide : le monogramme « ilm ».'),
+            FileUpload::make('header.logo_dark')->label('Logo pour fond sombre')->disk('site')->directory($entity->slug)->visibility('public')
+                ->image()->acceptedFileTypes(['image/png', 'image/webp'])->maxSize(1024)
+                ->helperText('Version claire du logo, affichée dans le pied de page sombre. PNG ou WebP transparent. Vide : le nom en texte.'),
+            FileUpload::make('header.favicon')->label('Icône de l’onglet (favicon)')->disk('site')->directory($entity->slug)->visibility('public')
+                ->image()->acceptedFileTypes(['image/png'])->maxSize(512)->imageResizeMode('cover')->imageResizeTargetWidth('512')->imageResizeTargetHeight('512')
+                ->helperText('PNG carré, 512 × 512 px conseillé. Vide : l’icône du groupe.'),
             Textarea::make('summary')->label('Présentation courte (carte sur le portail)')->rows(2)->maxLength(200)
                 ->visible(! $entity->is_portal),
         ]);
@@ -257,6 +263,12 @@ final class EntityContentForm
                 $color('accent-contrast', 'Texte sur l’accent', 'Souvent très foncé.'),
                 $color('accent-text', 'Accent pour du texte', 'Version plus foncée de l’accent, lisible sur fond clair.'),
                 $color('surface-alt', 'Fond des sections alternées', 'Très clair.'),
+            ]),
+            Grid::make(2)->schema([
+                Select::make('theme.radius')->label('Coins des cartes et des images')->placeholder('Arrondis (par défaut)')
+                    ->options(['0.125rem' => 'Presque droits', '0.5rem' => 'Arrondis', '1rem' => 'Très arrondis']),
+                Select::make('theme.btn-radius')->label('Style des boutons')->placeholder('Comme les cartes (par défaut)')
+                    ->options(['0px' => 'Carrés', '0.5rem' => 'Arrondis', '999px' => 'Pilule']),
             ]),
         ]);
     }

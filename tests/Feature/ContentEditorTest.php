@@ -8,6 +8,8 @@ use App\Support\EntitySettings;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\EntitySeeder;
 use Filament\Facades\Filament;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Livewire\livewire;
 
@@ -78,4 +80,26 @@ it('never overwrites admin edits when the starting data is seeded again', functi
     $this->seed(EntitySeeder::class);
 
     expect(setting($this->creative->id, 'hero'))->toBe(['title' => 'Modifié dans l’admin']);
+});
+
+it('gives each entity its own tab icon, a logo for the dark footer and its own corner and button style', function () {
+    Storage::fake('site');
+    $this->actingAs(User::where('email', 'creative@ilmaan.test')->firstOrFail(), 'staff');
+
+    livewire(EditEntityContent::class, ['record' => $this->creative->getRouteKey()])
+        ->fillForm([
+            'header.favicon' => UploadedFile::fake()->image('icon.png', 512, 512),
+            'header.logo_dark' => UploadedFile::fake()->image('logo-clair.png', 400, 120),
+            'theme.radius' => '1rem', 'theme.btn-radius' => '999px',
+        ])->call('save')->assertHasNoFormErrors();
+
+    $header = setting($this->creative->id, 'header');
+    $this->get('/creative')->assertOk()
+        ->assertSee('<link rel="icon" type="image/png" href="'.$header['favicon'].'">', false)
+        ->assertSee('<img src="'.$header['logo_dark'].'"', false)
+        ->assertSee('--ilm-radius:1rem;', false)->assertSee('--ilm-btn-radius:999px;', false);
+    $this->get('/academy')->assertDontSee($header['favicon'], false);
+
+    livewire(EditEntityContent::class, ['record' => $this->creative->getRouteKey()])
+        ->fillForm(['theme.btn-radius' => '1px;}body{display:none'])->call('save')->assertHasFormErrors(['theme.btn-radius']);
 });
