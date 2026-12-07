@@ -48,7 +48,8 @@
     --ilm-info-soft: #e8efff;
     /* Shape and depth */
     --ilm-radius: 0.5rem;
-    --ilm-radius-lg: 0.75rem;
+    --ilm-radius-lg: calc(var(--ilm-radius) * 1.5);
+    --ilm-btn-radius: var(--ilm-radius);
     --ilm-shadow-overlay: 0 1px 2px rgb(13 21 38 / 0.06), 0 12px 32px -8px rgb(13 21 38 / 0.18);
     /* Rhythm */
     --ilm-section: clamp(4rem, 9vw, 7.5rem);
@@ -128,7 +129,7 @@
 
     /* ---------- Buttons ---------- */
     .btn {
-        @apply relative inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[var(--ilm-radius)] px-5 text-[0.95rem] font-semibold whitespace-nowrap select-none;
+        @apply relative inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[var(--ilm-btn-radius)] px-5 text-[0.95rem] font-semibold whitespace-nowrap select-none;
         transition: background-color 180ms var(--ilm-ease), color 180ms var(--ilm-ease), border-color 180ms var(--ilm-ease), transform 120ms var(--ilm-ease);
     }
     .btn:active:not(:disabled) { transform: scale(0.98); }

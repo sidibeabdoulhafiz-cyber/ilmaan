@@ -61,6 +61,9 @@
     <style>html:root{@foreach ($tokens as $name => $value){{ $name }}:{{ $value }};@endforeach}</style>
     <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css'])
+    @if ($favicon = $settings->get('header.favicon'))
+        <link rel="icon" type="image/png" href="{{ $favicon }}">
+    @endif
     @include('partials.pwa-head')
 </head>
 <body class="min-h-full bg-surface text-ink antialiased">
