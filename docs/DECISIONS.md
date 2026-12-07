@@ -411,3 +411,35 @@ Le CDC 6.4 prévoit qu'un badge « IA » discret accompagne les formations conce
 - **Admin :** la fiche d'une formation a une case « Formation sur l'intelligence artificielle ».
 - **Site :** une fois la case cochée, un petit badge à la couleur d'accent s'affiche en haut à droite de la carte de la formation et au-dessus de son titre, sur sa page.
 - **Texte :** le mot du badge se change dans Contenus du site → Textes → Formations.
+
+## D056 — Constructeur de pages par blocs (CDC 6, 07/12/2026)
+
+Le CDC demande un constructeur de pages par blocs, avec aperçu, publication programmée et versions. L'écran est dans Contenus → Pages.
+
+- **Une page :**
+  - un site (une entité, hors portail), un titre et une adresse `/{entité}/{adresse}` ;
+  - les adresses déjà prises par le site sont refusées : portfolio, brief, conseils, pages légales, etc. ;
+  - les blocs, glissés dans l'ordre voulu et duplicables ;
+  - un référencement propre, et la page figure dans le plan du site une fois en ligne.
+- **Les dix blocs du CDC :**
+  - **Grand titre :** avec photo facultative et bouton.
+  - **Texte et image :** image à gauche ou à droite.
+  - **Grille de services.**
+  - **Packs et tarifs :** tous les packs de l'entité, ou une catégorie.
+  - **Portfolio :** 3, 6 ou 9 réalisations.
+  - **Témoignages.**
+  - **Questions fréquentes :** avec leur recherche.
+  - **Appel à l'action :** sombre, accent ou clair.
+  - **Formulaire :** un formulaire de l'entité, intégré dans la page ; la page est enregistrée comme provenance de la demande.
+  - **Compteurs :** à remplir uniquement avec des chiffres vrais.
+  Les packs, réalisations, témoignages et questions sont ceux déjà gérés ailleurs : rien n'est saisi deux fois.
+- **Aperçu :** le bouton « Aperçu » ouvre la page telle qu'elle sera publiée, même en brouillon, par un lien valable 30 minutes. L'aperçu est marqué « Aperçu » et n'est pas indexé.
+- **Publication :**
+  - réservée à ceux qui ont le droit de publier ;
+  - une date de mise en ligne peut être programmée : la page apparaît à cette heure-là ;
+  - une entité « Bientôt » n'affiche que sa page d'attente : ses pages restent visibles en aperçu seulement.
+- **Versions :**
+  - chaque enregistrement qui change le titre ou les blocs garde une version, avec sa date et son auteur ; les 30 dernières sont conservées ;
+  - « Versions » rétablit l'une d'elles, ce qui crée une nouvelle version : rien n'est perdu.
+- **Droits :** ceux de « Réglages et contenus ». Comme pour les annonces, pouvoir modifier les contenus suffit pour ajouter ou retirer une page de ses entités.
+- **Sécurité :** seuls les dix types de blocs sont acceptés. Les textes sont affichés tels quels, sans HTML, et les liens suivent les mêmes règles que les menus.
