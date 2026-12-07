@@ -7,6 +7,7 @@
     <ol class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($courses as $i => $course)
             <li class="reveal group pack-col">
+                @include('partials.offer-cover', ['offer' => $course])
                 <span class="index text-sm">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
                 <h3 class="text-2xl font-bold tracking-tight"><a href="{{ $course->publicUrl() }}" class="stretched">{{ $course->title }}</a></h3>
                 @if ($course->tagline)<p class="text-muted">{{ $course->tagline }}</p>@endif

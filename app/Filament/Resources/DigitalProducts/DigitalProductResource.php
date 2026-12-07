@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\DigitalProducts;
 
+use App\Filament\Components\CoverSection;
 use App\Filament\Components\PriceHelper;
 use App\Filament\Components\SeoSection;
 use App\Filament\Concerns\FrenchLabels;
@@ -82,6 +83,7 @@ class DigitalProductResource extends Resource
                         ->helperText('Visible seulement des clients qui ont le produit.')->columnSpanFull(),
                     Textarea::make('access_instructions')->label('Mode d’emploi affiché au client')->rows(3)->maxLength(2000)->columnSpanFull(),
                 ]),
+            CoverSection::make('Elle montre le produit sur sa page et sur sa carte : aperçu, maquette ou capture.'),
             Section::make('Publication')->columns(2)->schema([
                 Toggle::make('is_published')->label('Publié')->disabled(fn (): bool => ! self::user()->can('products.publish')),
                 TextInput::make('sort_order')->label('Ordre')->integer()->default(0),

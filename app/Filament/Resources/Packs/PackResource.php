@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Packs;
 
 use App\Enums\TrackingMode;
+use App\Filament\Components\CoverSection;
 use App\Filament\Components\PriceHelper;
 use App\Filament\Components\SeoSection;
 use App\Filament\Concerns\FrenchLabels;
@@ -90,6 +91,7 @@ class PackResource extends Resource
                         TextInput::make('price')->label('Prix (FCFA)')->integer()->minValue(0),
                     ])->columns(2)->defaultItems(0),
             ]),
+            CoverSection::make('Elle illustre le pack sur sa page et sur sa carte : un exemple de réalisation fait toujours mieux qu’un texte.'),
             Section::make('Publication')->columns(3)->schema([
                 Toggle::make('is_featured')->label('Mis en avant'),
                 Toggle::make('is_published')->label('Publié')->disabled(fn (): bool => ! self::user()->can('packs.publish')),

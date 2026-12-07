@@ -9,16 +9,20 @@
         'description' => $description,
         'brand' => ['@type' => 'Organization', 'name' => $entity->name],
     ];
+    if ($product->coverUrl()) {
+        $data['image'] = \App\Support\StructuredData::absolute($product->coverUrl(2000));
+    }
     if ($product->price !== null) {
         $data['offers'] = ['@type' => 'Offer', 'price' => (string) $product->price, 'priceCurrency' => 'XOF', 'availability' => 'https://schema.org/InStock', 'url' => $product->publicUrl()];
     }
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
-    :title="$product->seo_title ?: $product->title.' — '.$entity->name" :description="$description" :canonical="$product->publicUrl()"
+    :title="$product->seo_title ?: $product->title.' — '.$entity->name" :description="$description" :canonical="$product->publicUrl()" :image="$product->coverUrl(1200)"
     :breadcrumbs="[[$entity->name, url($entity->publicPath())], [$settings->text('products.title'), url($entity->slug.'#produits')], [$product->title, $product->publicUrl()]]">
     <script type="application/ld+json">{!! json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
-    <section class="hero hero--aurora" aria-labelledby="product-title">
-        <div class="container-page grid gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
+    <section @class(['hero', 'hero--photo' => $product->coverUrl(), 'hero--aurora' => ! $product->coverUrl()]) aria-labelledby="product-title">
+        @if ($product->coverUrl())@include('partials.hero-photo', ['model' => $product])@endif
+        <div class="container-page grid w-full gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-8">
                 <nav aria-label="Fil d’Ariane" class="rise flex flex-wrap items-center gap-2 text-sm text-white/60">
                     <a href="{{ url($entity->publicPath()) }}" class="tap hover:text-white">{{ $entity->name }}</a><span aria-hidden="true">/</span>

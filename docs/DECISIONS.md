@@ -315,3 +315,24 @@ Le propriétaire a demandé de construire Sawa sans attendre le concept détaill
   4. L'équipe peut aussi confirmer sans acompte (réglé hors du site), refuser avec un motif ou annuler. Le client peut retirer une demande ouverte.
 - **Ouverture au public :** les espaces ne sont visibles et réservables que lorsque l'entité Sawa est « Active ». Elle reste « Bientôt » tant que le propriétaire ne l'ouvre pas, et son titre de référencement contient encore « Bientôt ».
 
+
+## D049 — Places pour les images qui vendent (07/12/2026)
+
+Le propriétaire veut des emplacements d'images partout où une photo rend l'offre plus désirable ou l'entité plus crédible. Toutes ces images sont facultatives : sans image, la page garde son aspect actuel.
+
+- **Formations, packs et produits numériques :** une section « Image de couverture » dans leur fiche d'admin.
+  - L'image est convertie en plusieurs tailles légères, comme pour les articles et les espaces Sawa. Sa description est obligatoire.
+  - Elle s'affiche en haut de la carte, dans les listes de l'accueil de l'entité.
+  - Sur la page de l'offre, elle s'affiche en grand derrière le titre, sous un voile sombre.
+  - Elle sert aussi d'image de partage (WhatsApp, réseaux sociaux) et d'image dans les données lues par les moteurs de recherche.
+- **Grand titre de chaque entité :** dans Contenus du site → Accueil, une photo de fond pour ordinateur et une autre pour téléphone, réglables séparément (CDC 6 : « version mobile réglable séparément »).
+  - Sans photo téléphone, la photo ordinateur est recadrée.
+  - Une description est obligatoire dès qu'une photo est posée.
+  - La photo est réduite à 2 400 px au plus avant l'envoi. JPEG ou WebP, 2 Mo au plus.
+- **Portail :** la photo du grand titre d'une entité illustre aussi sa ligne dans « Nos entités ».
+- **Déjà en place :**
+  - les bannières et fenêtres d'annonce, avec leur image ;
+  - les articles « Conseils » ;
+  - le portfolio ;
+  - les espaces Sawa et leur galerie ;
+  - le logo et l'image de partage de chaque entité.

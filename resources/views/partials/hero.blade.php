@@ -3,9 +3,19 @@
     $heroSecondary = $settings->get('hero.secondary_cta');
     $heroStyle = $settings->get('hero.background');
     $stats = $stats ?? [];
+    $heroImage = $settings->get('hero.image');
+    $heroMobileImage = $settings->get('hero.mobile_image');
+    $hasPhoto = filled($heroImage) || filled($heroMobileImage);
 @endphp
-<section @class(['hero', 'hero--aurora' => $heroStyle === 'aurora']) aria-labelledby="hero-title">
-    <div class="container-page grid gap-12 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-12 lg:items-end">
+<section @class(['hero', 'hero--photo' => $hasPhoto, 'hero--aurora' => ! $hasPhoto && $heroStyle === 'aurora']) aria-labelledby="hero-title">
+    @if ($hasPhoto)
+        {{-- D049: a photo set by the team, with its own framing on phones. --}}
+        <picture class="hero-photo">
+            @if (filled($heroMobileImage) && filled($heroImage))<source media="(max-width: 639px)" srcset="{{ $heroMobileImage }}">@endif
+            <img src="{{ $heroImage ?: $heroMobileImage }}" alt="{{ $settings->get('hero.image_alt', '') }}" fetchpriority="high" decoding="async">
+        </picture>
+    @endif
+    <div class="container-page grid w-full gap-12 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-12 lg:items-end">
         <div @class(['lg:col-span-8' => $stats, 'lg:col-span-12' => ! $stats])>
             <p class="eyebrow rise text-white/70">{{ $entity->is_portal ? $settings->get('labels.group_switcher', 'Groupe ILMAAN') : $entity->name }}</p>
             @if ($entity->is_portal && ($arabic = $settings->get('hero.arabic_name')))

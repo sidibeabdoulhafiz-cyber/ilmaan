@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Courses;
 
+use App\Filament\Components\CoverSection;
 use App\Filament\Components\SeoSection;
 use App\Filament\Concerns\FrenchLabels;
 use App\Filament\Resources\Courses\Pages\CreateCourse;
@@ -66,6 +67,7 @@ class CourseResource extends Resource
                 TextInput::make('price')->label('Prix par participant (FCFA, tout compris)')->integer()->minValue(0)
                     ->helperText('Vide : « tarif sur demande », pas d’inscription en ligne. 0 : gratuite. Une session peut avoir son propre prix.'),
             ]),
+            CoverSection::make('Elle illustre la formation sur sa page et sur sa carte : salle, formateur, participants en action.'),
             Section::make('Publication')->columns(2)->schema([
                 Toggle::make('is_published')->label('Publiée')->disabled(fn (): bool => ! self::user()->can('courses.publish')),
                 TextInput::make('sort_order')->label('Ordre')->integer()->default(0),

@@ -18,16 +18,20 @@
     if ($instances) {
         $data['hasCourseInstance'] = $instances;
     }
+    if ($course->coverUrl()) {
+        $data['image'] = \App\Support\StructuredData::absolute($course->coverUrl(2000));
+    }
     if ($course->price) {
         $data['offers'] = ['@type' => 'Offer', 'price' => (string) $course->price, 'priceCurrency' => 'XOF', 'category' => 'Paid'];
     }
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
-    :title="$course->seo_title ?: $course->title.' — '.$entity->name" :description="$description" :canonical="$course->publicUrl()"
+    :title="$course->seo_title ?: $course->title.' — '.$entity->name" :description="$description" :canonical="$course->publicUrl()" :image="$course->coverUrl(1200)"
     :breadcrumbs="[[$entity->name, url($entity->publicPath())], [$settings->text('courses.title'), url($entity->slug.'#formations')], [$course->title, $course->publicUrl()]]">
     <script type="application/ld+json">{!! json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
-    <section class="hero hero--aurora" aria-labelledby="course-title">
-        <div class="container-page grid gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
+    <section @class(['hero', 'hero--photo' => $course->coverUrl(), 'hero--aurora' => ! $course->coverUrl()]) aria-labelledby="course-title">
+        @if ($course->coverUrl())@include('partials.hero-photo', ['model' => $course])@endif
+        <div class="container-page grid w-full gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-8">
                 <nav aria-label="Fil d’Ariane" class="rise flex flex-wrap items-center gap-2 text-sm text-white/60">
                     <a href="{{ url($entity->publicPath()) }}" class="tap hover:text-white">{{ $entity->name }}</a><span aria-hidden="true">/</span>

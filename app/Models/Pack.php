@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TrackingMode;
+use App\Models\Concerns\HasCoverImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,13 +33,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read BriefTemplate|null $briefTemplate
  * @property string|null $seo_title
  * @property string|null $seo_description
+ * @property string|null $cover_path
+ * @property array<int, int>|null $cover_sizes
+ * @property int|null $cover_width
+ * @property int|null $cover_height
+ * @property string|null $cover_placeholder
+ * @property string|null $cover_alt
  */
 class Pack extends Model
 {
+    use HasCoverImage;
+
     protected $fillable = [
         'entity_id', 'pack_category_id', 'brief_template_id', 'name', 'slug', 'tagline', 'description', 'features', 'price', 'delivery_label',
         'delivery_days', 'logo_proposals', 'revisions_included', 'extra_revision_price', 'tracking_mode',
-        'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description', 'volume_label',
+        'is_featured', 'is_published', 'sort_order', 'cover_path', 'cover_sizes', 'cover_width', 'cover_height', 'cover_placeholder', 'cover_alt', 'seo_title', 'seo_description', 'volume_label',
     ];
 
     protected static function booted(): void
@@ -59,7 +68,7 @@ class Pack extends Model
 
     protected function casts(): array
     {
-        return [
+        return ['cover_sizes' => 'array',
             'features' => 'array',
             'price' => 'integer',
             'tracking_mode' => TrackingMode::class,

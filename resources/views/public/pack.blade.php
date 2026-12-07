@@ -11,16 +11,20 @@
         'description' => $packDescription,
         'provider' => ['@type' => 'Organization', 'name' => $entity->name, 'url' => url($entity->publicPath())],
     ];
+    if ($pack->coverUrl()) {
+        $offer['image'] = \App\Support\StructuredData::absolute($pack->coverUrl(2000));
+    }
     if ($pack->price) {
         $offer['offers'] = ['@type' => 'Offer', 'price' => (string) $pack->price, 'priceCurrency' => 'XOF'];
     }
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
-    :title="$pack->seo_title ?: $pack->name.($pack->category ? ' · '.$pack->category->name : '').' — '.$entity->name" :description="$packDescription" :canonical="$pack->publicUrl()"
+    :title="$pack->seo_title ?: $pack->name.($pack->category ? ' · '.$pack->category->name : '').' — '.$entity->name" :description="$packDescription" :canonical="$pack->publicUrl()" :image="$pack->coverUrl(1200)"
     :breadcrumbs="array_values(array_filter([[$entity->name, url($entity->publicPath())], $pack->category ? [$pack->category->name, url($entity->slug.'#packs-'.$pack->category->slug)] : null, [$pack->name, $pack->publicUrl()]]))">
     <script type="application/ld+json">{!! json_encode($offer, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
-    <section class="hero hero--aurora" aria-labelledby="pack-title">
-        <div class="container-page grid gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
+    <section @class(['hero', 'hero--photo' => $pack->coverUrl(), 'hero--aurora' => ! $pack->coverUrl()]) aria-labelledby="pack-title">
+        @if ($pack->coverUrl())@include('partials.hero-photo', ['model' => $pack])@endif
+        <div class="container-page grid w-full gap-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-8">
                 <nav aria-label="Fil d’Ariane" class="rise flex flex-wrap items-center gap-2 text-sm text-white/60">
                     <a href="{{ url($entity->publicPath()) }}" class="hover:text-white">{{ $entity->name }}</a><span aria-hidden="true">/</span>
