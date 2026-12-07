@@ -474,7 +474,8 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
   - tout le monde ;
   - les visiteurs non connectés ;
   - les clients connectés ;
-  - les partenaires actifs.
+  - les partenaires actifs ;
+  - personne : le lien reste enregistré dans l'admin mais n'est affiché nulle part, pour le remettre plus tard sans le recréer.
 - **Espace client :** chaque lien a une icône à choisir (sinon, une icône automatique) et peut être réservé aux partenaires actifs ou aux clients non partenaires. Par exemple, « Mes gains » pour les uns et « Devenir partenaire » pour les autres.
 - **Par défaut :** un lien sans réglage est visible par tous, comme avant.
 

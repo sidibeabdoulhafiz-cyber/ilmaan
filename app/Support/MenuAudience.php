@@ -17,6 +17,7 @@ final class MenuAudience
         'guests' => 'Visiteurs non connectés',
         'clients' => 'Clients connectés',
         'partners' => 'Partenaires actifs',
+        'nobody' => 'Personne (lien masqué)',
     ];
 
     /** @var array<string, string> */
@@ -24,6 +25,7 @@ final class MenuAudience
         'all' => 'Tous les clients',
         'partners' => 'Partenaires actifs',
         'non_partners' => 'Clients non partenaires',
+        'nobody' => 'Personne (lien masqué)',
     ];
 
     /** @var array<string, string> icons offered for the client bottom bar */
@@ -61,6 +63,7 @@ final class MenuAudience
                 'clients' => $user !== null,
                 'partners' => $partner(),
                 'non_partners' => $user !== null && ! $partner(),
+                'nobody' => false, // kept in the admin, shown to no one
                 default => true,
             },
         ));
