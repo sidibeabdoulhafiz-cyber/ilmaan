@@ -336,3 +336,18 @@ Le propriétaire veut des emplacements d'images partout où une photo rend l'off
   - le portfolio ;
   - les espaces Sawa et leur galerie ;
   - le logo et l'image de partage de chaque entité.
+
+## D050 — Badge d'actualité dans l'en-tête (CDC 2.1, 07/12/2026)
+
+Le CDC demande un badge d'actualité réglable et planifiable dans l'en-tête, par exemple « Session Academy ouverte » sur le site Creative. C'est un nouvel emplacement d'annonce, « Badge d'actualité dans l'en-tête », dans Contenus → Annonces. Il hérite donc de tout ce que font déjà les annonces :
+
+- le choix du site, qui peut être celui d'une autre entité que le lien ;
+- les dates de début et de fin, la priorité, le public, l'écran et les pages ;
+- l'aperçu avant publication ;
+- le comptage des vues et des clics, et les tests A/B.
+
+Particularités du badge :
+- Le titre fait 32 caractères au plus. Sur un petit téléphone, 22 restent entiers ; au-delà, le texte est coupé par « … ».
+- Le badge mène au lien du bouton. Le texte facultatif s'affiche au survol.
+- Il ne se ferme pas, ce qui rend la fréquence sans effet, et il n'a pas de compte à rebours.
+- Un point pulsé, à la couleur choisie, attire l'œil. Il reste immobile si le visiteur a demandé moins d'animations.

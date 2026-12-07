@@ -79,7 +79,10 @@ class AnnouncementResource extends Resource
                     ->disabled($isTest),
                 Select::make('entity_id')->hidden($isTest)->label('Site')->required(! $allEntities)->placeholder($allEntities ? 'Tous les sites' : null)
                     ->options(fn (): array => Entity::query()->accessibleBy(self::user())->orderBy('sort_order')->pluck('name', 'id')->all()),
-                TextInput::make('title')->label('Titre')->required()->maxLength(120)->columnSpanFull(),
+                TextInput::make('title')->label('Titre')->required()->columnSpanFull()
+                    ->maxLength(fn (Get $get): int => $get('kind') === AnnouncementKind::HeaderBadge->value ? 32 : 120)
+                    ->helperText(fn (Get $get): ?string => $get('kind') === AnnouncementKind::HeaderBadge->value
+                        ? 'Quelques mots, 32 caractères au plus ; 22 restent entiers sur un petit téléphone : « Session Academy ouverte ». Le badge mène au lien du bouton ; il peut s’afficher sur le site d’une autre entité.' : null),
                 Textarea::make('text')->label('Texte')->rows(2)->maxLength(300)->columnSpanFull(),
                 FileUpload::make('image_path')->label('Image (popup et bannière)')->image()->disk('site')->directory('announcements')->visibility('public')
                     ->acceptedFileTypes(['image/png', 'image/webp', 'image/jpeg'])->maxSize(1024)->columnSpanFull()
@@ -91,7 +94,8 @@ class AnnouncementResource extends Resource
                     ->options(fn (): array => Coupon::query()->where('is_active', true)->orderBy('code')->pluck('code', 'id')->all())
                     ->helperText('Ajouté au lien du bouton (?promo=CODE) et appliqué au devis du client.'),
                 Select::make('tone')->label('Couleurs')->options(Announcement::TONES)->required()->default('primary')->selectablePlaceholder(false),
-                Toggle::make('countdown')->label('Compte à rebours jusqu’à la fin')->live()->hidden($isTest)
+                Toggle::make('countdown')->label('Compte à rebours jusqu’à la fin')->live()
+                    ->hidden(fn (Get $get, ?Announcement $record): bool => $isTest($record) || $get('kind') === AnnouncementKind::HeaderBadge->value)
                     ->helperText('Demande une date de fin.'),
             ]),
             Fieldset::make('Planification')->columns(2)->hidden($isTest)->schema([

@@ -12,10 +12,12 @@
     $showSwitcher = $switcher->count() > 1;
     $extraEntity = $switcher->count() === 1 ? $switcher->first() : null;
     // Written like the menu next to it ("Company", not "ILMAAN Company" beside "Creative").
+    // CDC 2.1: a scheduled news badge, e.g. « Session Academy ouverte » shown on the Creative site.
+    $badge = ($announcements ?? collect())->get(\App\Enums\AnnouncementKind::HeaderBadge->value);
     $extraLabel = $extraEntity ? (\Illuminate\Support\Str::after($extraEntity->name, \Illuminate\Support\Str::before($logoText, ' ').' ') ?: $extraEntity->name) : null;
 @endphp
 <header class="site-header">
-    <div class="container-page flex min-h-[4.25rem] items-center gap-6">
+    <div class="container-page flex min-h-[4.25rem] items-center gap-3 sm:gap-6">
         <a href="{{ url($entity->publicPath()) }}" class="flex min-h-12 shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
             @if ($logo = $settings->get('header.logo'))
                 <img src="{{ $logo }}" alt="" width="36" height="36" class="h-9 w-auto">
@@ -27,6 +29,16 @@
                 @endif
             </span>
         </a>
+
+        @if ($badge)
+            @php $badgeHref = $badge->buttonHref(); @endphp
+            <div class="flex min-w-0 flex-1 xl:flex-none {{ match ($badge->device) { 'mobile' => 'sm:hidden', 'desktop' => 'max-sm:hidden', default => '' } }}" data-ann="{{ $badge->memoryKey() }}"
+                 data-frequency="{{ \App\Support\Announcements::isPreview(request()) ? 'preview' : 'always' }}" data-ann-signal="{{ route('announcements.signal', $badge) }}">
+                <a href="{{ $badgeHref ?? '#' }}" @class(['news-badge', 'news-badge--'.$badge->tone]) @if ($badge->text) title="{{ $badge->text }}" @endif>
+                    <span class="news-dot" aria-hidden="true"></span><span class="truncate">{{ $badge->title }}</span>
+                </a>
+            </div>
+        @endif
 
         @if ($menu)
             <nav class="hidden xl:block" aria-label="{{ $settings->get('labels.main_menu', 'Menu principal') }}">

@@ -281,6 +281,14 @@
     /* ---------- Content blocks ---------- */
     .index-row { @apply relative grid gap-2 border-t border-line py-6 transition-colors duration-200 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-6 sm:py-8; }
     .index-row:hover { @apply bg-surface-alt/60; }
+    /* CDC 2.1: news badge in the header (« Session Academy ouverte »). */
+    .news-badge { @apply inline-flex max-w-full min-h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 sm:gap-2 sm:px-3 text-xs font-semibold text-ink transition-colors duration-200 hover:border-ink xl:max-w-xs; }
+    .news-dot { @apply relative size-2 shrink-0 rounded-full bg-primary; }
+    .news-badge--accent .news-dot { @apply bg-accent; }
+    .news-badge--dark .news-dot { @apply bg-ink; }
+    .news-dot::after { content: ''; @apply absolute inset-0 rounded-full bg-inherit; animation: news-pulse 1.8s var(--ilm-ease) infinite; }
+    @keyframes news-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.6); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .news-dot::after { animation: none; } }
     .index-row--photo { @apply sm:grid-cols-[4rem_1fr_11rem_auto] sm:items-center; }
     .index-thumb { @apply -order-1 block aspect-[16/9] overflow-hidden rounded-[var(--ilm-radius)] bg-surface-alt sm:order-none sm:col-start-3 sm:row-start-1; }
     .index-thumb img { @apply size-full object-cover; transition: transform 600ms var(--ilm-ease); }
