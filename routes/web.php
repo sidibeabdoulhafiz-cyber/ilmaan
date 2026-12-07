@@ -25,6 +25,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EmailTrackingController;
 use App\Http\Controllers\FakeCheckoutController;
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentWebhookController;
@@ -165,6 +166,11 @@ Route::post('/desinscription/{token}', [EmailTrackingController::class, 'unsubsc
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [SeoController::class, 'index'])->name('sitemap');
 Route::get('/sitemaps/{entitySlug}.xml', [SeoController::class, 'entity'])->where('entitySlug', '[a-z0-9-]+')->name('sitemap.entity');
+
+// D063: user guides, readable and downloadable; the team guide needs a team sign-in.
+Route::get('/guide-utilisation', [GuideController::class, 'show'])->name('guide.show');
+Route::get('/guide-utilisation/pdf', [GuideController::class, 'clientPdf'])->middleware('throttle:10,1')->name('guide.pdf');
+Route::get('/admin/guide/pdf', [GuideController::class, 'adminPdf'])->middleware(['auth:staff', 'throttle:10,1'])->name('admin.guide.pdf');
 
 // CDC 6.1: legal pages at fixed addresses, also reachable inside each entity's site.
 Route::get('/apercu/legal/{version}', [LegalPageController::class, 'preview'])->middleware(['signed', 'throttle:30,1'])->name('legal.preview');

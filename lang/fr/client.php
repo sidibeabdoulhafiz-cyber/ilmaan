@@ -118,6 +118,7 @@ return [
     'data_title' => 'Mes données',
     'data_text' => 'Téléchargez une copie de tout ce que votre compte contient : informations, briefs, projets, devis, factures, inscriptions et accords.',
     'data_download' => 'Télécharger mes données',
+    'guide_link' => 'Lire le guide d’utilisation',
     'deletion_title' => 'Supprimer mes données',
     'deletion_text' => 'Votre demande est envoyée à notre équipe, qui vous répond et supprime vos données personnelles. Les factures sont conservées, comme la loi l’exige.',
     'deletion_submit' => 'Demander la suppression',
