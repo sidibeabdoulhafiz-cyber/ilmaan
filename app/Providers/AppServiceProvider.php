@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\PushSender;
 use App\Contracts\SmsSender;
+use App\Models\ActivityLog;
 use App\Models\Brief;
 use App\Models\LegalPage;
 use App\Models\LegalPageVersion;
@@ -15,6 +16,7 @@ use App\Services\Push\WebPushSender;
 use App\Services\Sms\LogSmsSender;
 use App\Support\UiTextLoader;
 use Illuminate\Contracts\Translation\Loader;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -42,6 +44,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Role::class, RolePolicy::class);
+
+        // CDC 6: every change made by the team is logged (D058).
+        foreach (array_keys(ActivityLog::TRACKED) as $model) {
+            foreach (['created', 'updated', 'deleted'] as $event) {
+                $model::{$event}(fn (Model $record) => ActivityLog::record($record, $event));
+            }
+        }
 
         // Administrator bypasses permission checks, but never the explicit guard-rails (protected role, self delete).
         Gate::before(function (User $user, string $ability, array $arguments) {
