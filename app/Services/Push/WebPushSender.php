@@ -3,6 +3,7 @@
 namespace App\Services\Push;
 
 use App\Contracts\PushSender;
+use App\Models\PushSubscription;
 use Illuminate\Support\Collection;
 use Minishlink\WebPush\Subscription;
 use Minishlink\WebPush\WebPush;
@@ -21,6 +22,9 @@ class WebPushSender implements PushSender
         $webPush = new WebPush(['VAPID' => ['subject' => $this->subject, 'publicKey' => $this->publicKey, 'privateKey' => $this->privateKey]], ['TTL' => 86400, 'urgency' => 'normal']);
         $ids = [];
         foreach ($subscriptions as $subscription) {
+            if (! PushSubscription::isPushServiceUrl($subscription->endpoint)) {
+                continue; // stored before the host check: never called
+            }
             $ids[$subscription->endpoint] = $subscription->id;
             $webPush->queueNotification(new Subscription($subscription->endpoint, $subscription->public_key, $subscription->auth_token, $subscription->content_encoding), (string) json_encode($payload));
         }

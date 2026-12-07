@@ -71,6 +71,8 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q51 | Notifications push | Adresse de contact à déclarer avec les clés (`VAPID_SUBJECT`, par exemple mailto:contact@…), icône d'application définitive (sinon la lettre aux couleurs du portail), et sujets Soft et Company à ajouter quand ces branches ouvrent. | Phase 2 | ouvert |
 | Q52 | Paiement par transfert (secours) | Numéros Mobile Money où recevoir les transferts (service, numéro, titulaire) et consignes à afficher. L'option reste éteinte tant qu'ils ne sont pas saisis (D044). | Phase 2 | ouvert |
 | Q53 | Police d'accent par entité | Le CDC prévoit une police d'accent par entité. Quelle police pour Creative, Academy et Sawa (nom exact, fichiers ou licence) ? Sans réponse, toutes gardent Poppins (D052). | Phase 4 | ouvert |
+| Q54 | Suppression des données | Un client peut demander la suppression de ses données depuis « Mon profil » ; les administrateurs reçoivent un e-mail et traitent la demande à la main. À fixer : délai de réponse, et durée de conservation des factures et paiements (obligation comptable) avant de rendre anonymes ces données. À faire relire avec les textes légaux (Q09). | Avant mise en ligne | ouvert |
+| Q55 | Sauvegardes | Le CDC prévoit une sauvegarde quotidienne chiffrée de la base et des fichiers, copiée hors serveur. Soit l'offre LWS la fournit (à vérifier, Q20), soit il faut ajouter un module de sauvegarde au projet (nouvelle dépendance à approuver) et choisir où copier les sauvegardes (autre hébergement, stockage en ligne). | Avant mise en ligne | ouvert |
 
 ## Propositions par défaut (06/12/2026)
 

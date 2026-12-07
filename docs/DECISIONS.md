@@ -477,3 +477,23 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
   - les partenaires actifs.
 - **Espace client :** chaque lien a une icône à choisir (sinon, une icône automatique) et peut être réservé aux partenaires actifs ou aux clients non partenaires. Par exemple, « Mes gains » pour les uns et « Devenir partenaire » pour les autres.
 - **Par défaut :** un lien sans réglage est visible par tous, comme avant.
+
+## D060 — Page « Mon profil » dans l'espace client (CDC 4 et 15)
+
+- **Ce que le client peut faire :**
+  - modifier son nom et son téléphone ;
+  - changer son mot de passe, en donnant l'actuel ; ses autres appareils sont alors déconnectés ;
+  - télécharger une copie de ses données ;
+  - demander la suppression de ses données.
+- **Adresse e-mail :** elle sert à se connecter, donc elle ne se change pas ici. Le client écrit à l'équipe ; ainsi, une personne qui volerait une session ne peut pas prendre le compte.
+- **Suppression :** la demande exige le mot de passe et prévient les administrateurs par e-mail. Les factures sont conservées pour la comptabilité (Q54).
+- **Menu :** le lien « Profil » remplace « Formations » dans la barre du bas des nouvelles installations, comme le prévoit le CDC (Accueil, Projets, Paiements, Messages, Profil). Sur une installation existante, l'ajouter dans Entités → Portail → Espace client.
+
+## D061 — Notifications : seuls les serveurs de notification des navigateurs sont appelés (sécurité)
+
+- **Le risque :** un abonnement arrive du navigateur avec une adresse. Jusqu'ici, n'importe quelle adresse en https était acceptée, donc le serveur pouvait être amené à appeler une adresse choisie par un tiers (faille dite SSRF).
+- **La correction :** seuls les services de notification des navigateurs sont acceptés, à l'enregistrement de l'abonnement comme à l'envoi :
+  - Chrome, Edge et Android ;
+  - Firefox ;
+  - Safari ;
+  - Windows.
