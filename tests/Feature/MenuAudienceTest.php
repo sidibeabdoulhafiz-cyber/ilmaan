@@ -27,6 +27,7 @@ it('shows each header link only to the visitors chosen in the admin', function (
         ['label' => 'Créer un compte', 'url' => '/inscription', 'audience' => 'guests'],
         ['label' => 'Mes projets', 'url' => '/espace/projets', 'audience' => 'clients'],
         ['label' => 'Kit partenaire', 'url' => '/espace/partenaire', 'audience' => 'partners'],
+        ['label' => 'Bientôt en ligne', 'url' => '/sawa', 'audience' => 'nobody'],
     ]])->call('save')->assertHasNoFormErrors();
 
     $this->get('/creative')->assertSee('Nos packs')->assertSee('Créer un compte')->assertDontSee('Mes projets')->assertDontSee('Kit partenaire');
@@ -35,7 +36,8 @@ it('shows each header link only to the visitors chosen in the admin', function (
     $this->get('/creative')->assertSee('Nos packs')->assertDontSee('Créer un compte')->assertSee('Mes projets')->assertDontSee('Kit partenaire');
 
     PartnerProfile::factory()->active()->create(['user_id' => $this->client->id]);
-    $this->get('/creative')->assertSee('Kit partenaire');
+    $this->get('/creative')->assertSee('Kit partenaire')->assertDontSee('Bientôt en ligne');
+    expect(AppSetting::where('entity_id', $this->creative->id)->where('key', 'header')->value('value')['menu'])->toHaveCount(5);
 });
 
 it('lets the admin pick the icon of each client bar link and keep a link for partners', function () {
