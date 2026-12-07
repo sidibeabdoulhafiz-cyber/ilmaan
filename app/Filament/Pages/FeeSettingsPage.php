@@ -57,13 +57,13 @@ class FeeSettingsPage extends Page
     {
         return $schema->statePath('data')->components([
             Section::make('Paramètres')->columns(2)->schema([
-                TextInput::make('collection_rate')->label('Taux d’encaissement')->suffix('%')->numeric()->minValue(0)->maxValue(20)->required(),
-                TextInput::make('collection_min')->label('Minimum d’encaissement')->suffix('FCFA')->integer()->minValue(0)->required(),
-                TextInput::make('withdrawal_rate')->label('Taux de retrait')->suffix('%')->numeric()->minValue(0)->maxValue(20)->required(),
-                TextInput::make('withdrawal_fixed')->label('Frais fixe de retrait')->suffix('FCFA')->integer()->minValue(0)->required(),
-                TextInput::make('batch_size')->label('Paiements par retrait (k)')->integer()->minValue(1)->required(),
-                TextInput::make('rounding_step')->label('Pas d’arrondi')->suffix('FCFA')->integer()->minValue(1)->required(),
-                TextInput::make('small_amount_threshold')->label('Seuil « petit montant »')->suffix('FCFA')->integer()->minValue(0)->required(),
+                TextInput::make('collection_rate')->label('Taux d’encaissement')->helperText('Part prélevée sur chaque paiement reçu. Ex. 2,5 pour 2,5 %.')->suffix('%')->numeric()->minValue(0)->maxValue(20)->required(),
+                TextInput::make('collection_min')->label('Minimum d’encaissement')->helperText('Frais prélevés au minimum sur un paiement, même petit.')->suffix('FCFA')->integer()->minValue(0)->required(),
+                TextInput::make('withdrawal_rate')->label('Taux de retrait')->helperText('Part prélevée quand l’argent encaissé est retiré vers votre compte Mobile Money.')->suffix('%')->numeric()->minValue(0)->maxValue(20)->required(),
+                TextInput::make('withdrawal_fixed')->label('Frais fixe de retrait')->helperText('Montant fixe prélevé à chaque retrait, quel que soit le montant.')->suffix('FCFA')->integer()->minValue(0)->required(),
+                TextInput::make('batch_size')->label('Paiements par retrait (k)')->helperText('Nombre moyen de paiements retirés en une fois : le frais fixe de retrait est partagé entre eux.')->integer()->minValue(1)->required(),
+                TextInput::make('rounding_step')->label('Pas d’arrondi')->helperText('Les prix proposés par l’assistant de prix sont arrondis au multiple supérieur. Ex. 500 : 25 312 devient 25 500.')->suffix('FCFA')->integer()->minValue(1)->required(),
+                TextInput::make('small_amount_threshold')->label('Seuil « petit montant »')->helperText('En dessous de ce prix, l’assistant de prix prévient que le frais fixe de retrait pèse lourd.')->suffix('FCFA')->integer()->minValue(0)->required(),
             ]),
         ]);
     }

@@ -66,16 +66,16 @@ class QuoteResource extends Resource
                     ->getOptionLabelUsing(fn (mixed $value): ?string => User::query()->find($value)?->email),
                 Select::make('pack_id')->label('Pack (facultatif)')
                     ->options(fn (Get $get) => Pack::query()->where('entity_id', $get('entity_id'))->pluck('name', 'id')),
-                TextInput::make('deposit_percent')->label('Acompte (%)')->integer()->minValue(1)->maxValue(100)->required()->default(50),
-                DatePicker::make('valid_until')->label('Valable jusqu’au')->native(false)->displayFormat('d/m/Y'),
-                Textarea::make('notes')->label('Notes pour le client')->rows(3)->columnSpanFull(),
+                TextInput::make('deposit_percent')->label('Acompte (%)')->helperText('Part du total facturée dès que le client accepte le devis ; le reste est facturé ensuite.')->integer()->minValue(1)->maxValue(100)->required()->default(50),
+                DatePicker::make('valid_until')->label('Valable jusqu’au')->helperText('Après cette date, le client ne peut plus accepter le devis.')->native(false)->displayFormat('d/m/Y'),
+                Textarea::make('notes')->label('Notes pour le client')->helperText('Visibles par le client sur le devis : conditions, précisions…')->rows(3)->columnSpanFull(),
             ]),
             Section::make('Lignes')->description('Prix en FCFA, frais inclus. Le total est recalculé à l’enregistrement.')->schema([
                 Repeater::make('lines')->label('Lignes du devis')->hiddenLabel()->addActionLabel('Ajouter une ligne')->relationship()->orderColumn('sort_order')->minItems(1)
                     ->schema([
                         TextInput::make('label')->label('Prestation')->required()->maxLength(255)->columnSpan(2),
                         TextInput::make('quantity')->label('Qté')->integer()->minValue(1)->maxValue(1000)->required()->default(1),
-                        TextInput::make('unit_price')->label('Prix unitaire')->integer()->minValue(0)->maxValue(100_000_000)->required(),
+                        TextInput::make('unit_price')->label('Prix unitaire')->suffix('FCFA')->integer()->minValue(0)->maxValue(100_000_000)->required(),
                     ])->columns(4),
             ]),
         ]);

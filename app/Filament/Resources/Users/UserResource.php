@@ -38,11 +38,11 @@ class UserResource extends Resource
     {
         return $schema->components([
             Section::make('Compte')->columns(2)->schema([
-                TextInput::make('name')->label('Nom')->required()->maxLength(120),
+                TextInput::make('name')->label('Nom')->required()->maxLength(120)->placeholder('Ex. Aïcha Koné'),
                 TextInput::make('email')->label('Email')->email()->required()->unique(ignoreRecord: true),
-                TextInput::make('phone')->label('Téléphone')->tel()->regex('/^\+225\d{10}$/')->unique(ignoreRecord: true),
+                TextInput::make('phone')->label('Téléphone')->tel()->regex('/^\+225\d{10}$/')->placeholder('+2250700000000')->helperText('+225 suivi des 10 chiffres, sans espace.')->validationMessages(['regex' => 'Format attendu : +225 suivi de 10 chiffres, sans espace.'])->unique(ignoreRecord: true),
                 TextInput::make('password')->label('Mot de passe')->password()->revealable()
-                    ->rule(Password::defaults())
+                    ->rule(Password::defaults())->helperText('En modification, laissez vide pour garder le mot de passe actuel.')
                     ->required(fn (string $operation): bool => $operation === 'create')
                     ->dehydrated(fn (?string $state): bool => filled($state)),
             ]),

@@ -518,3 +518,11 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
 - **Guide client :** page publique `/guide-utilisation` (lien en pied de page et dans « Mon profil »), sommaire cliquable, bouton « Télécharger en PDF ».
 - **Guide de l'équipe :** page « Guide d'utilisation » du back-office (menu Accès), ouverte à tout membre de l'équipe, avec son PDF réservé aux comptes de l'équipe.
 - **Source unique :** `resources/guides/client.md` et `resources/guides/admin.md` ; la page et le PDF sont produits à partir du même texte, mis à jour avec le code. Aucun prestataire n'est nommé (CDC 6.2).
+
+## D064 — Formulaires du back-office guidés : exemples, contrôle immédiat, explications
+
+- **Exemples :** chaque champ de texte affiche un exemple en gris (adresse e-mail, téléphone, lien, adresse de page, montant, durée…). Un exemple écrit sur le champ lui-même reste prioritaire.
+- **Contrôle immédiat :** dès qu'on quitte un champ rempli, son format est vérifié et l'erreur s'affiche sous le champ, sans attendre l'enregistrement. Les champs vides ne sont signalés qu'à l'enregistrement.
+- **Règles par nom de champ (côté serveur) :** e-mail, téléphone (`+225 07 00 00 00 00`), lien (page du site `/…` ou adresse `https://…`), ancienne adresse (`/…`), pourcentage (0 à 100), montants, durées et ordres positifs.
+- **Explications :** les champs complexes (frais de paiement, devis, formulaires et leurs conditions, modèles de brief, rôles, utilisateurs, descriptions d'images, ordre d'affichage) ont une phrase d'aide ; le référencement affiche un compteur de caractères.
+- **Code :** `App\Filament\Components\SmartFields`, appliqué à tous les formulaires du back-office.
