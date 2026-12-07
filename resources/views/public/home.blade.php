@@ -44,7 +44,7 @@
                                 <p class="mt-2 max-w-2xl text-muted">{{ $summary }}</p>
                             @endif
                         </div>
-                        <span class="hidden size-12 place-items-center rounded-full border border-line transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-white sm:grid" aria-hidden="true"><x-ui.icon name="arrow-up-right" class="size-5" /></span>
+                        <span class="hidden size-12 place-items-center rounded-full border border-line transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-surface sm:grid" aria-hidden="true"><x-ui.icon name="arrow-up-right" class="size-5" /></span>
                     </li>
                 @endforeach
             </ol>

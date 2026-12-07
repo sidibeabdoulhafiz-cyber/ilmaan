@@ -20,7 +20,10 @@
     <div class="container-page flex min-h-[4.25rem] items-center gap-3 sm:gap-6">
         <a href="{{ url($entity->publicPath()) }}" class="flex min-h-12 shrink-0 items-center gap-2.5" aria-label="{{ $entity->name }} — {{ $settings->get('labels.home', 'Accueil') }}">
             @if ($logo = $settings->get('header.logo'))
-                <img src="{{ $logo }}" alt="" width="36" height="36" class="h-9 w-auto">
+                <picture>
+                    @if ($settings->get('theme.dark_mode') === 'auto' && ($logoDark = $settings->get('header.logo_dark')))<source media="(prefers-color-scheme: dark)" srcset="{{ $logoDark }}">@endif
+                    <img src="{{ $logo }}" alt="" width="36" height="36" class="h-9 w-auto">
+                </picture>
             @endif
             <span class="leading-none">
                 <span class="block text-[0.95rem] font-bold tracking-tight">{{ \Illuminate\Support\Str::before($logoText, ' ') ?: $logoText }}</span>

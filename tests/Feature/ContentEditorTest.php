@@ -103,3 +103,21 @@ it('gives each entity its own tab icon, a logo for the dark footer and its own c
     livewire(EditEntityContent::class, ['record' => $this->creative->getRouteKey()])
         ->fillForm(['theme.btn-radius' => '1px;}body{display:none'])->call('save')->assertHasFormErrors(['theme.btn-radius']);
 });
+
+it('turns on dark mode per entity, following the visitor’s device, with the logo made for dark backgrounds', function () {
+    Storage::fake('site');
+    $this->actingAs(User::where('email', 'creative@ilmaan.test')->firstOrFail(), 'staff');
+    $this->get('/creative')->assertDontSee('data-dark', false);
+
+    livewire(EditEntityContent::class, ['record' => $this->creative->getRouteKey()])
+        ->fillForm([
+            'theme.dark_mode' => 'auto',
+            'header.logo' => UploadedFile::fake()->image('logo.png', 200, 200),
+            'header.logo_dark' => UploadedFile::fake()->image('logo-clair.png', 200, 200),
+        ])->call('save')->assertHasNoFormErrors();
+
+    $header = setting($this->creative->id, 'header');
+    $this->get('/creative')->assertOk()->assertSee('<html lang="fr" class="h-full"  data-dark >', false)
+        ->assertSee('<source media="(prefers-color-scheme: dark)" srcset="'.$header['logo_dark'].'">', false);
+    $this->get('/academy')->assertDontSee('data-dark', false);
+});
