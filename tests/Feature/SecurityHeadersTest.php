@@ -18,7 +18,8 @@ it('sends security headers and hides technology hints', function () {
 
 it('never names the stack in public pages or cookies', function (string $path) {
     $response = $this->get($path);
-    $html = strtolower($response->getContent());
+    // Random strings (form token, hashed asset names) may contain a short word by chance: they are left out.
+    $html = strtolower((string) preg_replace(['~'.preg_quote(csrf_token(), '~').'~', '~/build/assets/[^"\s]+~'], '', (string) $response->getContent()));
 
     foreach (['laravel', 'livewire', 'filament', 'generator', 'saspay', 'brevo', 'lws'] as $word) {
         expect($html)->not->toContain($word);

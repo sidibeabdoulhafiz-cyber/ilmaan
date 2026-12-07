@@ -455,3 +455,14 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
   - l'équipe connectée à l'admin voit le site normalement, pour vérifier son travail ;
   - l'espace client, la connexion, l'admin et les autres entités restent accessibles ;
   - la maintenance du portail ne ferme que l'accueil du groupe.
+
+## D058 — Journal des modifications de l'équipe (CDC 6)
+
+- **Quoi :** chaque création, modification ou suppression faite par un membre de l'équipe connecté est enregistrée : qui, quand, quel élément, et les valeurs avant et après. Cela couvre les contenus, les offres, les pages, les codes promo, les devis, les factures, les espaces, les utilisateurs et les rôles.
+- **Ce qui n'est pas enregistré :**
+  - les actions des clients et des visiteurs ;
+  - les tâches automatiques ;
+  - les changements de date seuls.
+- **Secrets :** les mots de passe, codes et clés ne sont jamais écrits ; le journal indique seulement « •••• ».
+- **Où :** dans l'admin, groupe « Accès », écran « Journal des modifications ». Il est réservé à ceux qui gèrent l'équipe. On peut le filtrer par membre, par type et par action. Il ne peut être ni modifié ni supprimé.
+- **Durée :** un an, puis effacement automatique chaque nuit.

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ActivityLog;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
@@ -18,3 +19,4 @@ Schedule::command('loyalty:birthdays')->dailyAt('08:00')->withoutOverlapping();
 Schedule::command('projects:remind')->dailyAt('09:00')->withoutOverlapping();
 Schedule::command('projects:purge-previews')->dailyAt('03:30')->withoutOverlapping();
 Schedule::command('projects:purge-deliveries')->dailyAt('03:45')->withoutOverlapping();
+Schedule::command('model:prune', ['--model' => [ActivityLog::class]])->dailyAt('04:00')->withoutOverlapping();

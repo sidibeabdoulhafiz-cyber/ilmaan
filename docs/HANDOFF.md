@@ -108,7 +108,7 @@ Le même schéma sert pour les devis, les formations et les produits.
 
 ### Migrations
 
-- Elles sont datées `2026_12_07_000X00`. La dernière est `001800` (pages par blocs).
+- Elles sont datées `2026_12_07_000X00`. La dernière est `001900` (journal des modifications).
 
 ### Accès
 
