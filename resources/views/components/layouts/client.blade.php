@@ -3,7 +3,7 @@
     $entity = app(\App\Support\CurrentEntity::class)->portal();
     $settings = new \App\Support\EntitySettings($entity);
     $account = $settings->get('labels.account', 'Espace client');
-    $icons = ['/espace' => 'home', '/espace/projets' => 'layers', '/espace/briefs' => 'brief', '/espace/factures' => 'wallet'];
+    $icons = ['/espace' => 'home', '/espace/projets' => 'layers', '/espace/briefs' => 'brief', '/espace/factures' => 'wallet', '/espace/profil' => 'user', '/espace/formations' => 'layers'];
     $user = auth('web')->user();
     $nav = \App\Support\MenuAudience::filter($settings->list('client.nav'), $user);
 @endphp

@@ -19,7 +19,11 @@ class PushSubscriptionController extends Controller
         /** @var User $user */
         $user = $request->user();
         $data = $request->validate([
-            'endpoint' => ['required', 'string', 'max:2048', 'url:https'],
+            'endpoint' => ['required', 'string', 'max:2048', 'url:https', function (string $attribute, mixed $value, \Closure $fail): void {
+                if (! PushSubscription::isPushServiceUrl((string) $value)) {
+                    $fail(__('client.push_unsupported'));
+                }
+            }],
             'keys.p256dh' => ['required', 'string', 'max:255', 'regex:/^[A-Za-z0-9_\-+\/=]+$/'],
             'keys.auth' => ['required', 'string', 'max:255', 'regex:/^[A-Za-z0-9_\-+\/=]+$/'],
             'contentEncoding' => ['nullable', Rule::in(['aes128gcm', 'aesgcm'])],

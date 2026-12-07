@@ -17,6 +17,7 @@ use App\Http\Controllers\Client\PartnerController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\PreferencesController;
 use App\Http\Controllers\Client\ProductController as ClientProductController;
+use App\Http\Controllers\Client\ProfileController;
 use App\Http\Controllers\Client\ProjectController;
 use App\Http\Controllers\Client\PushSubscriptionController;
 use App\Http\Controllers\Client\ReferralController as ClientReferralController;
@@ -82,6 +83,12 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
     Route::get('/espace/favoris', FavoriteController::class)->name('client.favorites');
     Route::get('/espace/parrainage', [ClientReferralController::class, 'show'])->name('client.referrals');
     Route::post('/espace/parrainage/anniversaire', [ClientReferralController::class, 'birthday'])->middleware('throttle:10,1')->name('client.birthday');
+    // CDC 4 and 15: profile, password, copy of the data, deletion request (D060).
+    Route::get('/espace/profil', [ProfileController::class, 'show'])->name('client.profile');
+    Route::put('/espace/profil', [ProfileController::class, 'update'])->middleware('throttle:10,1')->name('client.profile.update');
+    Route::put('/espace/profil/mot-de-passe', [ProfileController::class, 'password'])->middleware('throttle:5,1')->name('client.profile.password');
+    Route::get('/espace/profil/donnees', [ProfileController::class, 'export'])->middleware('throttle:5,1')->name('client.profile.export');
+    Route::post('/espace/profil/suppression', [ProfileController::class, 'requestDeletion'])->middleware('throttle:3,1')->name('client.profile.deletion');
     Route::get('/espace/preferences', [PreferencesController::class, 'show'])->name('client.preferences');
     Route::put('/espace/preferences', [PreferencesController::class, 'update'])->middleware('throttle:10,1')->name('client.preferences.update');
     Route::post('/espace/notifications', [PushSubscriptionController::class, 'store'])->middleware('throttle:10,1')->name('client.push.store');

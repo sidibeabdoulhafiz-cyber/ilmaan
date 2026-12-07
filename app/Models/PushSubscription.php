@@ -45,6 +45,31 @@ class PushSubscription extends Model
         return collect(self::TOPICS)->mapWithKeys(fn (string $topic): array => [$topic => __('client.push_topics.'.$topic)])->all();
     }
 
+    /** Hosts of the browsers' push services; any other address is refused so the server never calls an arbitrary host. */
+    public const PUSH_SERVICE_HOSTS = [
+        'fcm.googleapis.com',
+        'updates.push.services.mozilla.com',
+        '.push.apple.com',
+        '.notify.windows.com',
+    ];
+
+    public static function isPushServiceUrl(string $url): bool
+    {
+        $parts = parse_url($url);
+        if (! is_array($parts) || ($parts['scheme'] ?? '') !== 'https' || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])) {
+            return false;
+        }
+        $host = strtolower((string) ($parts['host'] ?? ''));
+
+        foreach (self::PUSH_SERVICE_HOSTS as $allowed) {
+            if (str_starts_with($allowed, '.') ? str_ends_with($host, $allowed) : $host === $allowed) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function hashEndpoint(string $endpoint): string
     {
         return hash('sha256', $endpoint);

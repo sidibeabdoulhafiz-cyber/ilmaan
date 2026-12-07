@@ -105,4 +105,8 @@ return [
     'booking_declined_line' => 'Nous ne pouvons pas donner suite à votre demande pour :space (:when).',
     'booking_declined_reason' => 'Motif : :reason',
     'booking_declined_action' => 'Voir mes réservations',
+    'deletion_subject' => 'Demande de suppression de données',
+    'deletion_line' => ':name (:email) demande la suppression de ses données personnelles.',
+    'deletion_hint' => 'Répondez à cette personne, puis supprimez ou rendez anonymes ses données. Les factures sont conservées pour la comptabilité.',
+    'deletion_action' => 'Voir le compte',
 ];
