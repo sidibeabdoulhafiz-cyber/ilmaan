@@ -261,19 +261,23 @@
     /* ---------- Client and partner logos (CDC 6.5) ---------- */
     .logo-band { padding-block: calc(var(--ilm-section) * 0.6); }
     .logo-band-title { @apply text-center text-sm font-semibold tracking-wide text-muted uppercase; }
-    .logo-list { @apply flex items-center gap-10 sm:gap-14; }
-    .logo-grid { @apply mt-8 flex-wrap justify-center gap-x-10 gap-y-8; }
-    .logo-item img { @apply h-10 w-auto max-w-40 object-contain sm:h-12; }
-    .logo-item a { @apply flex min-h-12 items-center rounded-sm; }
-    .logo-item--dark { @apply rounded-[var(--ilm-radius-lg)] bg-night px-4 py-2; }
+    .logo-list { @apply flex items-center gap-3 sm:gap-4; }
+    .logo-grid { @apply mt-8 flex-wrap justify-center; }
+    /* Every logo sits in the same tile, so mixed formats (square, wide, on a dark background) line up. */
+    .logo-item { @apply flex h-20 w-36 items-center justify-center rounded-[var(--ilm-radius-lg)] border border-line bg-surface px-5 py-4 sm:h-24 sm:w-44; transition: border-color 200ms var(--ilm-ease), transform 200ms var(--ilm-ease); }
+    .logo-item:hover { @apply border-ink/20; transform: translateY(-2px); }
+    .logo-item a { @apply flex size-full items-center justify-center; }
+    .logo-item img { @apply max-h-full w-auto max-w-full rounded-[var(--ilm-radius)] object-contain; mix-blend-mode: multiply; }
+    .logo-item--dark { @apply border-night bg-night; }
+    .logo-item--dark img, html:root[data-dark] .logo-item img { mix-blend-mode: normal; }
     .logo-band--mono .logo-item img { filter: grayscale(1); opacity: .7; transition: filter 200ms var(--ilm-ease), opacity 200ms var(--ilm-ease); }
     .logo-band--mono .logo-item:hover img, .logo-band--mono .logo-item:focus-within img { filter: none; opacity: 1; }
     .logo-marquee { @apply relative mt-8 overflow-hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .logo-marquee-track { @apply flex w-max gap-10 sm:gap-14; animation: ilm-marquee var(--logo-duration, 40s) linear infinite; }
+    .logo-marquee-track { @apply flex w-max gap-3 sm:gap-4; animation: ilm-marquee var(--logo-duration, 40s) linear infinite; }
     .logo-marquee:hover .logo-marquee-track, .logo-marquee:focus-within .logo-marquee-track, .logo-marquee.is-paused .logo-marquee-track { animation-play-state: paused; }
     .logo-marquee-toggle { @apply mx-auto mt-6 flex items-center gap-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline; }
-    @keyframes ilm-marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
-    @media (min-width: 40rem) { @keyframes ilm-marquee { to { transform: translateX(calc(-50% - 1.75rem)); } } }
+    @keyframes ilm-marquee { to { transform: translateX(calc(-50% - 0.375rem)); } }
+    @media (min-width: 40rem) { @keyframes ilm-marquee { to { transform: translateX(calc(-50% - 0.5rem)); } } }
     @media (prefers-reduced-motion: reduce) {
         .logo-marquee { mask-image: none; }
         .logo-marquee-track { @apply w-auto flex-wrap justify-center; animation: none; }
