@@ -98,3 +98,12 @@ it('adds a light hero video that needs a photo and only loads on wide screens', 
         ->assertSee('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', false)
         ->assertDontSee('<video src=', false);
 });
+
+it('marks the courses about artificial intelligence with a discreet badge', function () {
+    $course = Course::factory()->create(['entity_id' => $this->academy->id, 'is_published' => true, 'about_ai' => true, 'title' => 'IA au bureau', 'slug' => 'ia-au-bureau']);
+    Course::factory()->create(['entity_id' => $this->academy->id, 'is_published' => true, 'about_ai' => false, 'title' => 'Comptabilité', 'slug' => 'compta']);
+
+    $page = $this->get('/academy')->assertOk()->getContent();
+    expect(substr_count($page, 'class="ai-badge"'))->toBe(1);
+    $this->get($course->publicUrl())->assertSee('<span class="ai-badge ai-badge--dark">IA</span>', false);
+});

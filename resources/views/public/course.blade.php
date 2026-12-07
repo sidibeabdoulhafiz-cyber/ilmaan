@@ -37,7 +37,8 @@
                     <a href="{{ url($entity->publicPath()) }}" class="tap hover:text-white">{{ $entity->name }}</a><span aria-hidden="true">/</span>
                     <a href="{{ url($entity->slug.'#formations') }}" class="tap hover:text-white">{{ $settings->text('courses.title') }}</a>
                 </nav>
-                <h1 id="course-title" class="hero-title rise rise-1 mt-6">{{ $course->title }}</h1>
+                @if ($course->about_ai)<p class="rise mt-6"><span class="ai-badge ai-badge--dark">{{ $settings->text('courses.ai_badge') }}</span></p>@endif
+                <h1 id="course-title" @class(['hero-title rise rise-1', 'mt-6' => ! $course->about_ai, 'mt-4' => $course->about_ai])>{{ $course->title }}</h1>
                 @if ($course->tagline)<p class="rise rise-2 mt-5 max-w-2xl text-xl text-white/75">{{ $course->tagline }}</p>@endif
             </div>
             <div class="rise rise-3 lg:col-span-4">

@@ -8,7 +8,10 @@
         @foreach ($courses as $i => $course)
             <li class="reveal group pack-col">
                 @include('partials.offer-cover', ['offer' => $course])
-                <span class="index text-sm">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="index text-sm">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                    @if ($course->about_ai)<span class="ai-badge">{{ $settings->text('courses.ai_badge') }}</span>@endif
+                </div>
                 <h3 class="text-2xl font-bold tracking-tight"><a href="{{ $course->publicUrl() }}" class="stretched">{{ $course->title }}</a></h3>
                 @if ($course->tagline)<p class="text-muted">{{ $course->tagline }}</p>@endif
                 <p class="text-lg font-semibold tabular-nums">{{ $course->price ? Money::fcfa($course->price) : $settings->text('courses.on_request') }}</p>

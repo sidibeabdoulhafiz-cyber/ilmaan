@@ -62,6 +62,8 @@ class CourseResource extends Resource
                 TagsInput::make('outcomes')->label('Ce que le participant saura faire')->placeholder('Ajouter un objectif')->columnSpanFull(),
                 TextInput::make('audience')->label('Pour qui')->maxLength(200),
                 TextInput::make('duration_label')->label('Durée affichée')->maxLength(60)->placeholder('2 jours'),
+                Toggle::make('about_ai')->label('Formation sur l’intelligence artificielle')
+                    ->helperText('Ajoute un petit badge « IA » sur sa carte et sa page.'),
             ]),
             Section::make('Prix')->schema([
                 TextInput::make('price')->label('Prix par participant (FCFA, tout compris)')->integer()->minValue(0)

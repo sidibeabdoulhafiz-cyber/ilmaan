@@ -403,3 +403,11 @@ Le CDC place des témoignages sur l'accueil de Creative et d'Academy (section «
 - **Textes réglables :** le petit titre et le titre se modifient dans Contenus du site → Textes → Témoignages.
 - **Aucun témoignage n'est inventé :** la section reste invisible tant qu'aucun témoignage n'est publié.
 - **Pas de note moyenne pour les moteurs de recherche :** Google ignore les avis qu'une entreprise publie sur elle-même, et un balisage de ce type ferait courir un risque de pénalité.
+
+## D055 — Badge « IA » sur les formations concernées (CDC 6.4, 07/12/2026)
+
+Le CDC 6.4 prévoit qu'un badge « IA » discret accompagne les formations concernées. Le bloc « ILMAAN et l'IA » existait déjà sur chaque accueil.
+
+- **Admin :** la fiche d'une formation a une case « Formation sur l'intelligence artificielle ».
+- **Site :** une fois la case cochée, un petit badge à la couleur d'accent s'affiche en haut à droite de la carte de la formation et au-dessus de son titre, sur sa page.
+- **Texte :** le mot du badge se change dans Contenus du site → Textes → Formations.

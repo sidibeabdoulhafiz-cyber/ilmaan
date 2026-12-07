@@ -56,6 +56,7 @@ final class SiteTexts
         'courses' => ['label' => 'Formations', 'texts' => [
             'label' => ['Petit titre de la section', 'Formations'],
             'title' => ['Titre de la section', 'Nos formations'],
+            'ai_badge' => ['Badge des formations sur l’IA', 'IA'],
             'sessions_label' => ['Petit titre des sessions', 'Agenda'],
             'sessions_title' => ['Titre des sessions', 'Prochaines sessions'],
             'no_session' => ['Aucune session programmée', 'Les prochaines dates seront annoncées ici.'],
