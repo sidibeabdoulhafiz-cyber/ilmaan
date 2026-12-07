@@ -497,3 +497,17 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
   - Firefox ;
   - Safari ;
   - Windows.
+
+## D062 — Projets de pages légales rédigés pour ILMAAN, avec aperçu avant publication
+
+- **Les textes :** à la demande du propriétaire, les six pages légales ont un premier projet rédigé pour ILMAAN :
+  - politique de confidentialité ;
+  - utilisation des données ;
+  - conditions d'utilisation ;
+  - mentions légales ;
+  - politique de cookies ;
+  - conditions de vente.
+- **Fidèles au code :** ils décrivent ce que la plateforme fait vraiment (cookies réellement posés, durées de conservation réglées, paiement Mobile Money, parrainage, notifications) et ne nomment aucun prestataire (CDC 6.2).
+- **À compléter :** les informations inconnues sont signalées « [À COMPLÉTER] » (société, RCCM, adresse, droits cédés, annulations, durées légales). Les références de lois sont à confirmer par un juriste (Q09).
+- **Jamais publiés automatiquement :** ce sont des brouillons, chargés par `php artisan db:seed --class=LegalDraftSeeder` sur les pages qui n'ont encore aucune version. Une page qui a déjà une version n'est pas modifiée.
+- **Aperçu :** le bouton « Aperçu » d'une version ouvre la page telle qu'elle sera publiée. Le lien est signé, valable 30 minutes et non référencé.

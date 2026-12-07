@@ -7,7 +7,7 @@
 @endphp
 <x-layouts.public :entity="$entity" :settings="$settings" :entities="$entities" :portal="$portal"
     :title="$key->label().' — '.$entity->name" :description="$description" :canonical="$canonical"
-    :robots="$version === null && $addition === null ? 'noindex' : null" :breadcrumbs="$crumbs">
+    :robots="($isPreview ?? false) || ($version === null && $addition === null) ? 'noindex' : null" :breadcrumbs="$crumbs">
     <div class="container-page grid gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-12">
         <article class="lg:col-span-8">
             <nav aria-label="Fil d’Ariane" class="flex flex-wrap items-center gap-2 text-sm text-muted">

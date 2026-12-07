@@ -20,6 +20,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\HtmlString;
 
 /** CDC 6.1 version history: drafts are editable; publishing (now or at a set date) freezes a version. */
@@ -79,6 +80,8 @@ class VersionsRelationManager extends RelationManager
             ])
             ->recordActions([
                 ViewAction::make(),
+                Action::make('preview')->label('Aperçu')->icon(Heroicon::OutlinedEye)->color('gray')
+                    ->url(fn (LegalPageVersion $record): string => URL::temporarySignedRoute('legal.preview', now()->addMinutes(30), ['version' => $record]), shouldOpenInNewTab: true),
                 EditAction::make(),
                 Action::make('publish')->label('Publier')->icon(Heroicon::OutlinedCheckBadge)->color('success')
                     ->visible(fn (LegalPageVersion $record): bool => $record->published_at === null
