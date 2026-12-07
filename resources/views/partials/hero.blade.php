@@ -14,6 +14,21 @@
             @if (filled($heroMobileImage) && filled($heroImage))<source media="(max-width: 639px)" srcset="{{ $heroMobileImage }}">@endif
             <img src="{{ $heroImage ?: $heroMobileImage }}" alt="{{ $settings->get('hero.image_alt', '') }}" fetchpriority="high" decoding="async">
         </picture>
+        @if (filled($heroVideo = $settings->get('hero.video')) && filled($heroImage))
+            {{-- D051: a light looping video over the photo, loaded only on wide screens, without data saving or reduced motion. --}}
+            <video class="hero-photo hero-video" data-src="{{ $heroVideo }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+            <div class="hero-veil" hidden></div>
+            <script>
+                (() => {
+                    const veil = document.currentScript.previousElementSibling;
+                    const video = veil.previousElementSibling;
+                    if (! matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)').matches || navigator.connection?.saveData) return;
+                    video.src = video.dataset.src;
+                    video.addEventListener('playing', () => { video.hidden = false; veil.hidden = false; }, { once: true });
+                    video.play().catch(() => {});
+                })();
+            </script>
+        @endif
     @endif
     <div class="container-page grid w-full gap-12 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-12 lg:items-end">
         <div @class(['lg:col-span-8' => $stats, 'lg:col-span-12' => ! $stats])>

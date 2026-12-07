@@ -267,8 +267,10 @@
     /* A hero led by a photo (Sawa spaces): the picture fills the band, a dark veil keeps the text readable. */
     .hero--photo { @apply flex items-end; min-height: min(78svh, 46rem); }
     .hero-photo { @apply absolute inset-0 -z-10 bg-night bg-cover bg-center; }
-    .hero-photo img { @apply size-full object-cover; }
-    .hero-photo::after { content: ''; @apply absolute inset-0; background: linear-gradient(to top, rgb(7 10 18 / 0.92) 0%, rgb(7 10 18 / 0.55) 45%, rgb(7 10 18 / 0.15) 100%); }
+    .hero-photo img, video.hero-photo { @apply size-full object-cover; }
+    .hero-photo::after, .hero-veil { content: ''; @apply absolute inset-0; background: linear-gradient(to top, rgb(7 10 18 / 0.92) 0%, rgb(7 10 18 / 0.55) 45%, rgb(7 10 18 / 0.15) 100%); }
+    .hero-veil { @apply pointer-events-none -z-10; }
+    .hero-veil[hidden], video.hero-photo[hidden] { display: none; }
     .hero--aurora::before {
         content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
         background-image:

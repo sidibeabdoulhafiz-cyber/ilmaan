@@ -43,8 +43,8 @@ final class EntityContentForm
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
 
-    /** Image settings stored as public URLs on the "site" disk. */
-    public const IMAGES = ['header.logo', 'seo.share_image', 'hero.image', 'hero.mobile_image'];
+    /** Uploaded files (images, the hero video) stored as public URLs on the "site" disk. */
+    public const IMAGES = ['header.logo', 'seo.share_image', 'hero.image', 'hero.mobile_image', 'hero.video'];
 
     public static function configure(Schema $schema, Entity $entity, bool $canEditGroup): Schema
     {
@@ -92,7 +92,8 @@ final class EntityContentForm
 
     private static function home(Entity $entity): Tab
     {
-        $photo = fn (string $key, string $label, string $help) => FileUpload::make($key)->label($label)->disk('site')->directory($entity->slug)->visibility('public')
+        $photo = fn (string $key, string $label, string $help) => FileUpload::make($key)->label($label)
+            ->required(fn (Get $get): bool => $key === 'hero.image' && filled($get('hero.video')))->disk('site')->directory($entity->slug)->visibility('public')
             ->image()->acceptedFileTypes(['image/jpeg', 'image/webp'])->maxSize(2048)->imageResizeMode('contain')->imageResizeUpscale(false)
             ->imageResizeTargetWidth('2400')->imageResizeTargetHeight('2400')->helperText($help);
 
@@ -103,8 +104,11 @@ final class EntityContentForm
                     $photo('hero.image', 'Photo de fond (ordinateur)', 'Paysage, 2 000 px de large conseillé, JPEG ou WebP, 2 Mo au plus. Un voile sombre garde le titre lisible.'),
                     $photo('hero.mobile_image', 'Photo de fond (téléphone)', 'Portrait, 1 200 px de haut conseillé. Vide : la photo ordinateur, recadrée.'),
                 ]),
+                FileUpload::make('hero.video')->label('Vidéo légère de fond (facultative, ordinateur)')->disk('site')->directory($entity->slug)->visibility('public')
+                    ->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(4096)
+                    ->helperText('MP4 ou WebM, sans son, 10 à 20 secondes en boucle, 4 Mo au plus. Elle remplace la photo sur ordinateur une fois chargée ; les téléphones, les connexions en mode économie et les visiteurs qui limitent les animations gardent la photo, obligatoire.'),
                 TextInput::make('hero.image_alt')->label('Description de la photo')->maxLength(200)
-                    ->required(fn (Get $get): bool => filled($get('hero.image')) || filled($get('hero.mobile_image')))
+                    ->required(fn (Get $get): bool => filled($get('hero.image')) || filled($get('hero.mobile_image')) || filled($get('hero.video')))
                     ->helperText('Ce que montre la photo, pour les personnes malvoyantes et les moteurs de recherche. Elle apparaît aussi sur la carte de l’entité, sur le portail.'),
                 TextInput::make('hero.title')->label('Titre')->maxLength(140)->required(),
                 TextInput::make('hero.mobile_title')->label('Titre court sur mobile')->maxLength(80)->helperText('Vide : le même titre.'),

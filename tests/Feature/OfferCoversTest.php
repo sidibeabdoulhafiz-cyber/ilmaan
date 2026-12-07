@@ -80,3 +80,21 @@ it('puts a photo behind an entity’s main title, with a phone version, and on i
         ->assertSee('<source media="(max-width: 639px)" srcset="'.$hero['mobile_image'].'">', false)->assertSee('Salle de formation lumineuse');
     $this->get('/')->assertOk()->assertSee('index-row--photo', false)->assertSee($hero['image'], false);
 });
+
+it('adds a light hero video that needs a photo and only loads on wide screens', function () {
+    Storage::fake('site');
+    $video = UploadedFile::fake()->create('boucle.mp4', 900, 'video/mp4');
+
+    livewire(EditEntityContent::class, ['record' => $this->academy->getRouteKey()])
+        ->fillForm(['hero.video' => $video, 'hero.image_alt' => 'Salle'])->call('save')->assertHasFormErrors(['hero.image']);
+
+    livewire(EditEntityContent::class, ['record' => $this->academy->getRouteKey()])
+        ->fillForm(['hero.video' => $video, 'hero.image' => UploadedFile::fake()->image('large.jpg', 2000, 1000), 'hero.image_alt' => 'Salle'])
+        ->call('save')->assertHasNoFormErrors();
+
+    $hero = AppSetting::where('entity_id', $this->academy->id)->where('key', 'hero')->value('value');
+    $this->get('/academy')->assertOk()
+        ->assertSee('data-src="'.$hero['video'].'" muted loop playsinline preload="none"', false)
+        ->assertSee('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', false)
+        ->assertDontSee('<video src=', false);
+});
