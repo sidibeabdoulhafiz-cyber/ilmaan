@@ -443,3 +443,15 @@ Le CDC demande un constructeur de pages par blocs, avec aperçu, publication pro
   - « Versions » rétablit l'une d'elles, ce qui crée une nouvelle version : rien n'est perdu.
 - **Droits :** ceux de « Réglages et contenus ». Comme pour les annonces, pouvoir modifier les contenus suffit pour ajouter ou retirer une page de ses entités.
 - **Sécurité :** seuls les dix types de blocs sont acceptés. Les textes sont affichés tels quels, sans HTML, et les liens suivent les mêmes règles que les menus.
+
+## D057 — Mode maintenance et pages fermées, par entité (CDC 6, 07/12/2026)
+
+Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fermeture de pages ». Les réglages sont dans Contenus du site → Maintenance, pour chaque entité.
+
+- **Site en maintenance :** les visiteurs voient une page aux couleurs de l'entité, avec le titre et le message choisis et des boutons pour écrire à l'équipe (WhatsApp et e-mail, si ces contacts sont renseignés).
+- **Pages fermées :** une liste d'adresses, par exemple `/creative/brief`. Une * ferme toute une famille : `/creative/packs/*`. Le reste du site reste ouvert.
+- **Pour les moteurs de recherche :** la page répond « indisponible temporairement » (code 503), avec un délai de retour d'une heure, et n'est pas indexée. Le référencement n'est pas pénalisé.
+- **Ce qui reste ouvert :**
+  - l'équipe connectée à l'admin voit le site normalement, pour vérifier son travail ;
+  - l'espace client, la connexion, l'admin et les autres entités restent accessibles ;
+  - la maintenance du portail ne ferme que l'accueil du groupe.

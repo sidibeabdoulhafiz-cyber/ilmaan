@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EntityMaintenance;
 use App\Http\Middleware\RecordBranchActivity;
 use App\Http\Middleware\RedirectMovedPages;
 use App\Http\Middleware\RememberPromoCode;
@@ -18,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
         $middleware->append(RedirectMovedPages::class); // global: also catches addresses no route matches
-        $middleware->web(append: [RememberPromoCode::class, RecordBranchActivity::class]);
+        $middleware->web(append: [EntityMaintenance::class, RememberPromoCode::class, RecordBranchActivity::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->validateCsrfTokens(except: ['webhooks/*', 'portfolio/*/vue', 'annonces/*/signal']);
     })
