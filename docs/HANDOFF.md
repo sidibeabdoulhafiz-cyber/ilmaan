@@ -108,7 +108,7 @@ Le même schéma sert pour les devis, les formations et les produits.
 
 ### Migrations
 
-- Elles sont datées `2026_12_07_000X00`. La dernière est `001500` (images de couverture des offres).
+- Elles sont datées `2026_12_07_000X00`. La dernière est `001600` (témoignages).
 
 ### Accès
 

@@ -37,6 +37,11 @@ final class SiteTexts
             'no_answer' => ['Aucune réponse trouvée', 'Nous n’avons pas encore cette réponse.'],
             'ask_us' => ['Lien vers le contact', 'Posez-nous la question'],
         ]],
+        'testimonials' => ['label' => 'Témoignages', 'texts' => [
+            'label' => ['Petit titre de la section', 'Témoignages'],
+            'title' => ['Titre de la section', 'Ils en parlent mieux que nous'],
+            'rating' => ['Note (lue par les lecteurs d’écran, avant le chiffre)', 'Note :'],
+        ]],
         'blog' => ['label' => 'Conseils (blog)', 'texts' => [
             'label' => ['Petit titre de la section', 'Conseils'],
             'title' => ['Titre de la section et de la page', 'Nos conseils'],

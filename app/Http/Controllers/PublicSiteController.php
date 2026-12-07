@@ -10,6 +10,7 @@ use App\Models\Pack;
 use App\Models\PortfolioItem;
 use App\Models\Post;
 use App\Models\Space;
+use App\Models\Testimonial;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use Illuminate\Http\Request;
@@ -45,6 +46,7 @@ class PublicSiteController extends Controller
                 ->with('cover', 'entity')->withCount('reactions')->limit(6)->get(),
             'spaces' => Space::query()->published()->where('entity_id', $entity->id)->with('entity')->get(),
             'posts' => Post::query()->published()->where('entity_id', $entity->id)->with('entity')->limit(3)->get(),
+            'testimonials' => Testimonial::query()->shown()->where('entity_id', $entity->id)->limit(6)->get(),
         ]);
     }
 

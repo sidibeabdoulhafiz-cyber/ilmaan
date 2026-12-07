@@ -313,6 +313,13 @@
     /* ---------- Content blocks ---------- */
     .index-row { @apply relative grid gap-2 border-t border-line py-6 transition-colors duration-200 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-6 sm:py-8; }
     .index-row:hover { @apply bg-surface-alt/60; }
+    /* CDC 2.1: client testimonials. One column on phones, swipeable when there are several; a grid on wide screens. */
+    .testimonials { @apply -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3; scrollbar-width: none; }
+    .testimonials > li { @apply w-[85%] shrink-0 snap-start sm:w-auto; }
+    .testimonials > li:only-child { @apply w-full; }
+    .testimonial { @apply flex h-full flex-col rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-6 sm:p-8; }
+    .testimonial-stars { @apply mb-4 text-lg tracking-widest text-accent; }
+    .testimonial-quote { @apply text-lg leading-relaxed text-ink text-pretty; }
     /* CDC 2.1: news badge in the header (« Session Academy ouverte »). */
     .news-badge { @apply inline-flex max-w-full min-h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 sm:gap-2 sm:px-3 text-xs font-semibold text-ink transition-colors duration-200 hover:border-ink xl:max-w-xs; }
     .news-dot { @apply relative size-2 shrink-0 rounded-full bg-primary; }

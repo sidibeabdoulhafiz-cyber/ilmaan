@@ -383,3 +383,23 @@ Le CDC prévoit un « mode sombre en option » qui « suit la même règle » qu
 - **Zones déjà foncées :** les grands titres et le pied de page gardent leur fond nuit. Le pack mis en avant reçoit un contour pour rester visible.
 - **Périmètre :** seul le site public est concerné. L'espace client, la connexion et l'admin restent clairs.
 - **Vérification :** contrôlé à 375 px en mode sombre émulé sur l'accueil Creative, les packs, le brief et le pied de page.
+
+## D054 — Témoignages clients sur l'accueil des entités (CDC 2.1, 07/12/2026)
+
+Le CDC place des témoignages sur l'accueil de Creative et d'Academy (section « Preuves »). Jusqu'ici, seules les réalisations du portfolio en portaient un.
+
+- **Admin, Contenus → Témoignages :** chaque fiche comporte :
+  - l'entité où le témoignage s'affiche ;
+  - les mots du client, 600 caractères au plus ;
+  - son nom, sa fonction et sa structure ;
+  - une photo facultative, recadrée en carré ;
+  - une note facultative, à ne saisir que si le client l'a donnée lui-même ;
+  - l'ordre d'affichage.
+- **Accord obligatoire :** on ne peut publier qu'après avoir coché l'accord écrit du client pour son nom, ses mots et sa photo, comme pour les logos et le portfolio. Les droits sont ceux du portfolio, limités aux entités de chacun.
+- **Affichage :**
+  - jusqu'à six témoignages, sous le bandeau clients et partenaires ;
+  - sans photo, les initiales du client s'affichent ;
+  - sur téléphone, les cartes défilent au doigt ; sur ordinateur, elles forment une grille.
+- **Textes réglables :** le petit titre et le titre se modifient dans Contenus du site → Textes → Témoignages.
+- **Aucun témoignage n'est inventé :** la section reste invisible tant qu'aucun témoignage n'est publié.
+- **Pas de note moyenne pour les moteurs de recherche :** Google ignore les avis qu'une entreprise publie sur elle-même, et un balisage de ce type ferait courir un risque de pénalité.
