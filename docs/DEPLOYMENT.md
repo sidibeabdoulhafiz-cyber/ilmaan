@@ -52,5 +52,6 @@ Si le lien symbolique de la racine web ou `storage:link` est bloqué : copier `p
 1. Créer la base MySQL et `shared/.env` (générer `APP_KEY` en local : `php artisan key:generate --show`).
 2. Lancer le job CI ou `deploy/deploy.sh`.
 3. `php artisan db:seed --force` (entités, réglages, rôles ; les comptes de démo ne sont pas créés en production).
+   Puis `php artisan db:seed --class=LegalDraftSeeder --force` : projets de pages légales, en brouillon (D062).
 4. Créer le compte administrateur réel (Q10) et activer sa double authentification.
 5. Générer les clés des notifications (`php artisan push:keys`) et les copier dans `shared/.env`. Ne plus jamais les changer : de nouvelles clés coupent tous les abonnements existants.

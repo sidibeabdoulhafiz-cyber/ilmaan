@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\LegalPageKey;
 use App\Models\Entity;
 use App\Models\LegalPage;
+use App\Models\LegalPageVersion;
 use App\Support\CurrentEntity;
 use App\Support\EntitySettings;
 use Illuminate\Http\Request;
@@ -28,13 +29,22 @@ class LegalPageController extends Controller
         return $this->render($this->current->fromRequest($request, $entitySlug), $legalSlug);
     }
 
-    private function render(Entity $entity, string $legalSlug): View
+    /** Signed, time-limited preview of a version before it is published (D062); never indexed. */
+    public function preview(LegalPageVersion $version): View
+    {
+        $page = $version->page;
+        $entity = $page->entity ?? $this->current->portal();
+
+        return $this->render($entity, $page->key->slug(), $version);
+    }
+
+    private function render(Entity $entity, string $legalSlug, ?LegalPageVersion $preview = null): View
     {
         $key = LegalPageKey::fromSlug($legalSlug);
         abort_if($key === null, 404);
 
         $groupPage = LegalPage::query()->forGroup()->where('key', $key->value)->first();
-        $version = $groupPage?->currentVersion();
+        $version = $preview ?? $groupPage?->currentVersion();
         $addition = $entity->is_portal ? null
             : LegalPage::query()->where('entity_id', $entity->id)->where('key', $key->value)->first()?->currentVersion();
 
@@ -52,7 +62,8 @@ class LegalPageController extends Controller
             'addition' => $addition,
             'canonical' => $canonical,
             'description' => $groupPage?->seo_description,
-            'updatedAt' => collect([$version?->published_at, $addition?->published_at])->filter()->max(),
+            'updatedAt' => $preview !== null ? now() : collect([$version?->published_at, $addition?->published_at])->filter()->max(),
+            'isPreview' => $preview !== null,
             'contactEmail' => ((array) $settings->get('contacts', []))['email'] ?? null,
         ]);
     }

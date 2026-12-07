@@ -167,6 +167,7 @@ Route::get('/sitemap.xml', [SeoController::class, 'index'])->name('sitemap');
 Route::get('/sitemaps/{entitySlug}.xml', [SeoController::class, 'entity'])->where('entitySlug', '[a-z0-9-]+')->name('sitemap.entity');
 
 // CDC 6.1: legal pages at fixed addresses, also reachable inside each entity's site.
+Route::get('/apercu/legal/{version}', [LegalPageController::class, 'preview'])->middleware(['signed', 'throttle:30,1'])->name('legal.preview');
 Route::get('/{legalSlug}', [LegalPageController::class, 'group'])->where('legalSlug', LegalPageKey::slugPattern())->name('legal.show');
 
 // Entity sites live on paths (/creative, /academy, /sawa); must stay last (CDC 2.1).
