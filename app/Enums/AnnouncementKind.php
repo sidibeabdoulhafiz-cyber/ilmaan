@@ -9,6 +9,7 @@ enum AnnouncementKind: string
     case Popup = 'popup';
     case HeroBanner = 'hero_banner';
     case BottomBar = 'bottom_bar';
+    case HeaderBadge = 'header_badge';
 
     public function label(): string
     {
@@ -17,6 +18,7 @@ enum AnnouncementKind: string
             self::Popup => 'Fenêtre (popup)',
             self::HeroBanner => 'Bannière d’offre sous le menu',
             self::BottomBar => 'Bandeau fixe en bas (mobile)',
+            self::HeaderBadge => 'Badge d’actualité dans l’en-tête',
         };
     }
 
