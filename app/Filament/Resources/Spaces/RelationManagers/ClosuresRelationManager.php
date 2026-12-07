@@ -35,7 +35,7 @@ class ClosuresRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table->defaultSort('starts_at')
-            ->modifyQueryUsing(fn (Builder $q): Builder => $q->where('ends_at', '>', now()->subDays(30)))
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('ends_at', '>', now()->subDays(30)))
             ->description('Les réservations confirmées bloquent déjà leurs dates : ajoutez ici les autres indisponibilités.')
             ->columns([
                 TextColumn::make('starts_at')->label('Du')->dateTime('d/m/Y H:i'),

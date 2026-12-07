@@ -125,8 +125,8 @@ it('lets the team decline with a reason and the client withdraw an open request'
     expect($declined->fresh())->status->toBe(BookingStatus::Declined)->decline_reason->toBe('Salle en travaux.');
     Notification::assertSentTo($this->client, BookingDeclined::class);
 
-    $this->actingAs(User::factory()->create())->post(route('client.bookings.cancel', $open))->assertForbidden();
-    $this->actingAs($this->client)->post(route('client.bookings.cancel', $open))->assertRedirect();
+    $this->actingAs(tap(User::factory()->create())->markEmailAsVerified(), 'web')->post(route('client.bookings.cancel', $open))->assertForbidden();
+    $this->actingAs($this->client, 'web')->post(route('client.bookings.cancel', $open))->assertRedirect();
     expect($open->fresh()->status)->toBe(BookingStatus::Cancelled);
     $this->post(route('client.bookings.cancel', $declined))->assertForbidden();
 });

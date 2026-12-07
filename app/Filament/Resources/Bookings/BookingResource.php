@@ -52,7 +52,7 @@ class BookingResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('starts_at')
-            ->modifyQueryUsing(fn (Builder $q): Builder => $q->with('space', 'client', 'quote'))
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('space', 'client', 'quote'))
             ->columns([
                 TextColumn::make('number')->label('N°')->searchable(),
                 TextColumn::make('space.name')->label('Espace')->weight('bold')

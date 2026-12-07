@@ -19,7 +19,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q09 | Textes légaux | Conditions générales, politique de confidentialité, mentions légales, cookies, conditions de vente (relecture juriste). | Phase 1 | ouvert |
 | Q10 | Administration | Qui administre la plateforme au quotidien (compte administrateur réel à créer). | Mise en production | ouvert |
 | Q11 | SMS | Activer l'option plus tard, et avec quel fournisseur (non prioritaire). L'option est prête (D043) : il ne manque que le fournisseur, ses clés et le nom d'expéditeur accepté par les opérateurs. | Phase 3 | ouvert |
-| Q12 | Sawa | Concept détaillé avant la phase 3. | Phase 3 | ouvert |
+| Q12 | Sawa | Concept détaillé avant la phase 3. Construit en module générique à la demande du propriétaire (D048) : espaces, photos, tarifs et règles restent à saisir ; ouvrir l'entité (statut « Active ») et changer son titre « Bientôt ». | Phase 3 | en partie traité |
 | Q13 | Adresses | Chemins sur un seul domaine (implémenté par défaut : `/`, `/creative`, `/academy`, `/sawa`) ou sous-domaines / domaines par entité ; **nom de domaine principal**. | Recette | ouvert |
 | Q14 | Nom Academy | « ILMAAN Academy » ou « ILMAAN Académie », et l'adresse `/academy` ou `/academie`. Le slug est modifiable en base ; `/academy` est utilisé par défaut. | Phase 1 | ouvert |
 | Q15 | Réseaux sociaux | Liens exacts des pages Facebook ILMAAN Creative et ILMAAN Académie, et tout autre compte. Aucun lien n'est saisi dans les seeders. | Phase 1 | ouvert |
@@ -49,7 +49,7 @@ Statut : **ouvert** tant que le propriétaire n'a pas répondu.
 | Q29 | Facturation | Acompte par défaut : 50 % du devis (réglable par devis et dans les réglages `billing`). Durée de validité d'un devis : 14 jours. Pays de paiement : Côte d'Ivoire (`CI`), devise XOF. Valeurs à confirmer. | Phase 1 | ouvert |
 | Q30 | Paiement — accès | Clés de test (`sk_test_…`) et secret de signature du webhook à fournir comme variables d'environnement (`SASPAY_API_KEY`, `SASPAY_WEBHOOK_SECRET`). En attendant, la passerelle de test intégrée (`PAYMENT_GATEWAY=fake`) simule tout le parcours. | Paiement réel | ouvert |
 | Q31 | Brief — compte | Compte obligatoire avant le brief (CDC 20) ? Choix provisoire : oui, pour garantir la reprise et la confidentialité. Alternative : brief invité repris par lien envoyé par email. | Phase 1 | ouvert |
-| Q32 | Brief — IA | Fournisseur d'IA et budget mensuel maximal (CDC 14 et 20) pour reformuler, suggérer et résumer. En attendant, la synthèse est structurée sans IA. | Phase 1 | ouvert |
+| Q32 | Brief — IA | Fournisseur d'IA et budget mensuel maximal (CDC 14 et 20) pour reformuler, suggérer et résumer. En attendant, la synthèse est structurée sans IA. **Décision du propriétaire (07/12/2026) : on se passe d'IA.** La FAQ, l'analyse des retours et le brief fonctionnent sans. | Phase 1 | clos |
 | Q33 | Brief — OCR | La lecture de documents dans le navigateur ajoute une bibliothèque JavaScript lourde (plusieurs Mo, chargée seulement à la demande). D'accord pour l'ajouter ? | Phase 1 | ouvert |
 | Q34 | Typographie | Le propriétaire a choisi **Poppins** (05/12/2026) : Q25 résolue pour la police latine. Fichiers auto-hébergés, sans appel à un service tiers. | — | résolu |
 | Q35 | Projets — lien de validation | Durée de validité du lien sécurisé envoyé au client pour valider une étape (CDC 9.2 : « durée limitée », sans valeur). Valeur provisoire : 14 jours, réglable (`projects.link_validity_days`). | Phase 1 | ouvert |
