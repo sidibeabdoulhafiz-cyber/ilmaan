@@ -38,7 +38,7 @@ use Filament\Support\Icons\Heroicon;
 final class EntityContentForm
 {
     /** Settings stored per entity. */
-    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'faq', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts'];
+    public const ENTITY_GROUPS = ['header', 'summary', 'hero', 'sections', 'services', 'packs_section', 'portfolio', 'faq', 'waitlist', 'logo_band', 'footer', 'socials', 'seo', 'theme', 'texts', 'maintenance'];
 
     /** Settings shared by the whole group (entity_id null), edited from the portal. */
     public const GLOBAL_GROUPS = ['signature', 'labels', 'client', 'billing', 'projects', 'security', 'referral', 'loyalty', 'emailing', 'sms', 'manual_payment'];
@@ -58,6 +58,7 @@ final class EntityContentForm
             self::seo(),
             self::theme(),
             self::texts(),
+            self::maintenance(),
         ];
         if ($entity->is_portal && $canEditGroup) {
             $tabs[] = self::group();
@@ -273,6 +274,21 @@ final class EntityContentForm
                     ->options(['auto' => 'Suivre le réglage du téléphone ou de l’ordinateur du visiteur'])
                     ->helperText('Fonds foncés et textes clairs quand l’appareil du visiteur est en mode sombre. Vos couleurs principale et d’accent restent. Pensez au logo pour fond sombre.'),
             ]),
+        ]);
+    }
+
+    /** CDC 6: maintenance mode with a custom message, and pages closed one by one (D057). */
+    private static function maintenance(): Tab
+    {
+        return Tab::make('Maintenance')->schema([
+            Toggle::make('maintenance.enabled')->label('Site en maintenance')->live()
+                ->helperText('Les visiteurs voient seulement le message ci-dessous. L’équipe connectée à l’admin voit le site normalement. L’espace client reste ouvert.'),
+            TextInput::make('maintenance.title')->label('Titre')->maxLength(80)->placeholder('Nous revenons très vite.'),
+            Textarea::make('maintenance.message')->label('Message aux visiteurs')->rows(3)->maxLength(400)
+                ->placeholder('Nous améliorons notre site. Revenez dans quelques heures, ou écrivez-nous.'),
+            TagsInput::make('maintenance.pages')->label('Pages fermées (le reste du site reste ouvert)')->placeholder('/creative/brief')
+                ->nestedRecursiveRules(['regex:/^\/[a-z0-9\/*_-]*$/', 'max:200'])
+                ->helperText('Une * remplace la fin d’une adresse : /creative/packs/* ferme toutes les pages de packs.'),
         ]);
     }
 
