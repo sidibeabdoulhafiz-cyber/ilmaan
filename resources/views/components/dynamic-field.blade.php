@@ -36,7 +36,7 @@
                 @endforeach
             </select>
         @elseif ($type === FieldType::File)
-            <input id="{{ $id }}" name="{{ $name }}" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="field py-2.5 file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white" @if ($field->fieldRequired()) required @endif @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
+            <input id="{{ $id }}" name="{{ $name }}" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="field py-2.5 file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-surface" @if ($field->fieldRequired()) required @endif @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
         @else
             <input id="{{ $id }}" name="{{ $name }}" {!! \App\Support\DynamicFields::inputAttributes($type) !!} value="{{ is_scalar($old) ? $old : '' }}" class="field" @if ($field->fieldRequired()) required @endif @if ($error) aria-invalid="true" @endif @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
         @endif

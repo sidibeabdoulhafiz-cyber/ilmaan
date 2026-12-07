@@ -372,4 +372,14 @@ Le CDC donne à chaque entité un thème complet : palette, logo clair et sombre
 
 Deux points restent en suspens :
 - **La police d'accent** n'est pas proposée : il faut un fichier de police servi par le site et le choix du propriétaire (Q53).
-- **Le mode sombre** du site public n'existe pas encore. Le CDC demande qu'il « suive la même règle ». Il fait l'objet d'une fonctionnalité séparée.
+- **Le mode sombre** est traité à part (D053).
+
+## D053 — Mode sombre en option, par entité (CDC 2.1 et 4, 07/12/2026)
+
+Le CDC prévoit un « mode sombre en option » qui « suit la même règle » que le thème. Dans Contenus du site → Couleurs, le réglage « Mode sombre » vaut « Désactivé » par défaut. Réglé sur « Suivre le réglage du téléphone ou de l'ordinateur du visiteur », il s'applique dès que l'appareil du visiteur est en mode sombre.
+
+- **Ce qui change :** les fonds, les textes, les filets et les couleurs d'état passent en version foncée. Les couleurs principale et d'accent de l'entité restent. L'accent des textes reprend l'accent vif, lisible sur fond foncé.
+- **Logo :** si un logo pour fond sombre est déposé, il remplace le logo de l'en-tête en mode sombre.
+- **Zones déjà foncées :** les grands titres et le pied de page gardent leur fond nuit. Le pack mis en avant reçoit un contour pour rester visible.
+- **Périmètre :** seul le site public est concerné. L'espace client, la connexion et l'admin restent clairs.
+- **Vérification :** contrôlé à 375 px en mode sombre émulé sur l'accueil Creative, les packs, le brief et le pied de page.

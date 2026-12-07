@@ -17,7 +17,7 @@
     $tokens = $settings->themeTokens();
 @endphp
 <!DOCTYPE html>
-<html lang="fr" class="h-full">
+<html lang="fr" class="h-full" @if ($settings->get('theme.dark_mode') === 'auto') data-dark @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

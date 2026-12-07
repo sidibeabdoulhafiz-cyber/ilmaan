@@ -64,7 +64,7 @@
                         StageStatus::Approved => ['bg-success text-white', 'text-muted'],
                         StageStatus::Pending => ['border border-line bg-surface text-muted', 'text-muted'],
                         StageStatus::AwaitingClient, StageStatus::ChangesRequested => ['bg-accent text-ink', 'font-semibold'],
-                        default => ['bg-ink text-white', 'font-semibold'],
+                        default => ['bg-ink text-surface', 'font-semibold'],
                     };
                 @endphp
                 <li class="relative flex items-start gap-4 pb-5 last:pb-0 before:absolute before:top-8 before:bottom-0 before:left-[0.9375rem] before:w-px before:bg-line last:before:hidden">
@@ -84,7 +84,7 @@
         <h2 id="messages-title" class="text-lg font-semibold">{{ __('client.messages') }}</h2>
         <div class="mt-4 grid gap-3">
             @forelse ($project->comments as $comment)
-                <article class="grid max-w-[85%] gap-1 rounded-[var(--ilm-radius-lg)] px-4 py-3 {{ $comment->from_team ? 'justify-self-start bg-surface-alt' : 'justify-self-end bg-ink text-white' }}">
+                <article class="grid max-w-[85%] gap-1 rounded-[var(--ilm-radius-lg)] px-4 py-3 {{ $comment->from_team ? 'justify-self-start bg-surface-alt' : 'justify-self-end bg-ink text-surface' }}">
                     <p class="whitespace-pre-line">{{ $comment->body }}</p>
                     <p class="text-xs {{ $comment->from_team ? 'text-muted' : 'text-white/60' }}">{{ $comment->from_team ? ($comment->author->name ?? __('client.team')) : __('client.you') }} · {{ $comment->created_at->format('d/m/Y H:i') }}</p>
                 </article>

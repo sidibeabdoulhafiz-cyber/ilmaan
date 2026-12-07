@@ -269,6 +269,9 @@ final class EntityContentForm
                     ->options(['0.125rem' => 'Presque droits', '0.5rem' => 'Arrondis', '1rem' => 'Très arrondis']),
                 Select::make('theme.btn-radius')->label('Style des boutons')->placeholder('Comme les cartes (par défaut)')
                     ->options(['0px' => 'Carrés', '0.5rem' => 'Arrondis', '999px' => 'Pilule']),
+                Select::make('theme.dark_mode')->label('Mode sombre')->placeholder('Désactivé (par défaut)')
+                    ->options(['auto' => 'Suivre le réglage du téléphone ou de l’ordinateur du visiteur'])
+                    ->helperText('Fonds foncés et textes clairs quand l’appareil du visiteur est en mode sombre. Vos couleurs principale et d’accent restent. Pensez au logo pour fond sombre.'),
             ]),
         ]);
     }
