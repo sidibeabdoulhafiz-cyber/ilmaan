@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\PushSender;
 use App\Contracts\SmsSender;
+use App\Filament\Components\SmartFields;
 use App\Models\ActivityLog;
 use App\Models\Brief;
 use App\Models\LegalPage;
@@ -44,6 +45,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Role::class, RolePolicy::class);
+
+        // D064: example placeholders, format rules and instant checks on back-office fields.
+        SmartFields::register();
 
         // CDC 6: every change made by the team is logged (D058).
         foreach (array_keys(ActivityLog::TRACKED) as $model) {

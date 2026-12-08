@@ -44,11 +44,11 @@ class RoleResource extends Resource
     {
         return $schema->components([
             Section::make('Rôle')->columns(2)->schema([
-                TextInput::make('label')->label('Nom affiché')->required()->maxLength(120),
+                TextInput::make('label')->label('Nom affiché')->placeholder('Ex. Designer')->required()->maxLength(120),
                 TextInput::make('name')->label('Identifiant')->required()->maxLength(60)
-                    ->regex('/^[a-z0-9-]+$/')->unique(ignoreRecord: true),
+                    ->regex('/^[a-z0-9-]+$/')->unique(ignoreRecord: true)->placeholder('ex. designer')->helperText('Nom technique, unique : lettres minuscules, chiffres et tirets.'),
                 Toggle::make('is_team')->label('Accès au back-office (double authentification obligatoire)'),
-                Toggle::make('all_entities')->label('Toutes les entités')->live(),
+                Toggle::make('all_entities')->label('Toutes les entités')->helperText('Activé : ce rôle voit les données de toutes les entités. Sinon, cochez ci-dessous les entités autorisées.')->live(),
             ]),
             Section::make('Entités autorisées')->schema([
                 CheckboxList::make('entities')->hiddenLabel()

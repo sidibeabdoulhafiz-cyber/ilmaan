@@ -58,7 +58,7 @@ class BriefTemplateResource extends Resource
                 Select::make('entity_id')->label('Entité')->required()
                     ->options(fn () => Entity::query()->accessibleBy(self::user())->where('is_portal', false)->pluck('name', 'id')),
                 TextInput::make('name')->label('Prestation')->required()->maxLength(120),
-                TextInput::make('slug')->label('Identifiant')->required()->regex('/^[a-z0-9-]+$/')->maxLength(80),
+                TextInput::make('slug')->label('Identifiant')->required()->regex('/^[a-z0-9-]+$/')->maxLength(80)->helperText('Nom technique du modèle, unique : lettres minuscules, chiffres et tirets (ex. logo).'),
                 TextInput::make('description')->label('Description courte')->maxLength(255),
                 Toggle::make('is_active')->label('Actif')->default(true),
                 TextInput::make('sort_order')->label('Ordre')->integer()->default(0),
@@ -68,9 +68,9 @@ class BriefTemplateResource extends Resource
                     ->itemLabel(fn (array $state): string => trim(($state['section'] ?? '').' — '.($state['label'] ?? ''), ' —'))
                     ->collapsible()->collapsed()
                     ->schema([
-                        TextInput::make('section')->label('Rubrique')->required()->maxLength(80),
+                        TextInput::make('section')->label('Rubrique')->required()->maxLength(80)->helperText('Les questions d’une même rubrique sont regroupées (ex. Votre entreprise).'),
                         ...FormResource::fieldSchema(),
-                        TextInput::make('example')->label('Exemple')->maxLength(255)->columnSpanFull(),
+                        TextInput::make('example')->label('Exemple')->maxLength(255)->helperText('Affiché en gris dans la case du client pour l’aider à répondre.')->columnSpanFull(),
                     ])->columns(2),
             ]),
         ]);

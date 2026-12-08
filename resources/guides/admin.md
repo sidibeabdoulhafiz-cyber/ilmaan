@@ -70,6 +70,8 @@ L'accueil affiche, par entité et par période : les demandes en cours, le chiff
 - **Pages déplacées (SEO)** : quand une page change d'adresse, indiquez l'ancienne et la nouvelle pour garder le référencement.
 - **Contacts** : les coordonnées affichées.
 
+**Formulaires :** chaque champ montre un exemple en gris. Si un format est faux (e-mail, téléphone, lien…), l'erreur s'affiche dès que vous quittez le champ. Les phrases sous les champs expliquent les réglages délicats.
+
 **Images :** une description est toujours demandée ; elle sert aux personnes malvoyantes et au référencement. Les images sont réduites et allégées automatiquement.
 
 ## 9. Offres
