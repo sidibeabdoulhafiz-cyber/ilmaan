@@ -76,6 +76,7 @@
                 @foreach (\App\Enums\LegalPageKey::cases() as $legalKey)
                     <li><a href="{{ \App\Models\LegalPage::urlFor($legalKey, $entity) }}" class="tap">{{ $legalKey->shortLabel() }}</a></li>
                 @endforeach
+                <li><a href="{{ route('guide.show') }}" class="tap">{{ $settings->text('guide.footer_link') }}</a></li>
             </ul>
         </div>
     </div>

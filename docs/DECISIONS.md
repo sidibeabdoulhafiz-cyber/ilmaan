@@ -512,3 +512,9 @@ Le CDC prévoit un « mode maintenance avec message personnalisé » et la « fe
 - **À compléter :** les informations inconnues sont signalées « [À COMPLÉTER] » (société, RCCM, adresse, droits cédés, annulations, durées légales). Les références de lois sont à confirmer par un juriste (Q09).
 - **Jamais publiés automatiquement :** ce sont des brouillons, chargés par `php artisan db:seed --class=LegalDraftSeeder` sur les pages qui n'ont encore aucune version. Une page qui a déjà une version n'est pas modifiée.
 - **Aperçu :** le bouton « Aperçu » d'une version ouvre la page telle qu'elle sera publiée. Le lien est signé, valable 30 minutes et non référencé.
+
+## D063 — Guides d'utilisation, lisibles sur la plateforme et téléchargeables en PDF
+
+- **Guide client :** page publique `/guide-utilisation` (lien en pied de page et dans « Mon profil »), sommaire cliquable, bouton « Télécharger en PDF ».
+- **Guide de l'équipe :** page « Guide d'utilisation » du back-office (menu Accès), ouverte à tout membre de l'équipe, avec son PDF réservé aux comptes de l'équipe.
+- **Source unique :** `resources/guides/client.md` et `resources/guides/admin.md` ; la page et le PDF sont produits à partir du même texte, mis à jour avec le code. Aucun prestataire n'est nommé (CDC 6.2).

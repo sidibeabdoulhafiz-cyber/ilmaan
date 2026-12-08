@@ -46,6 +46,7 @@
         <p class="text-ink-soft">{{ __('client.data_text') }}</p>
         <a href="{{ route('client.profile.export') }}" class="btn btn-outline w-full sm:w-auto sm:justify-self-start"><x-ui.icon name="download" />{{ __('client.data_download') }}</a>
         <a href="{{ route('client.preferences') }}" class="tap text-sm font-medium underline underline-offset-4">{{ __('client.preferences_link') }}</a>
+        <a href="{{ route('guide.show') }}" class="tap text-sm font-medium underline underline-offset-4">{{ __('client.guide_link') }}</a>
     </section>
 
     <section class="card grid gap-4" aria-labelledby="deletion-title">

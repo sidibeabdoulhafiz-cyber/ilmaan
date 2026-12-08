@@ -113,6 +113,13 @@ Payez l’acompte : la réservation est confirmée.'],
             'updated' => ['Date de mise à jour (avant la date)', 'Dernière mise à jour le'],
             'addition' => ['Titre des dispositions de l’entité (avant le nom)', 'Dispositions propres à'],
         ]],
+        'guide' => ['label' => 'Guide d’utilisation', 'texts' => [
+            'title' => ['Titre', 'Guide d’utilisation'],
+            'description' => ['Description (moteurs de recherche)', 'Comment créer votre compte, demander une création, payer, suivre vos projets et vos formations sur les sites ILMAAN.'],
+            'download' => ['Bouton de téléchargement', 'Télécharger le guide (PDF)'],
+            'contents' => ['Titre du sommaire', 'Sommaire'],
+            'footer_link' => ['Lien du pied de page', 'Guide d’utilisation'],
+        ]],
     ];
 
     public static function default(string $key): string
