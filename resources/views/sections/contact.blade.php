@@ -16,7 +16,7 @@
                 <h2 id="contact-title" class="display mt-5">{{ $band['title'] ?? $settings->text('contact.title') }}</h2>
                 <div class="mt-10 flex flex-wrap gap-3">
                     @if ($briefUrl)<a href="{{ $briefUrl }}" class="btn btn-inverse btn-lg">{{ $band['brief_label'] ?? $settings->text('contact.brief_label') }}<x-ui.icon name="arrow" class="nudge" /></a>@endif
-                    @if ($quoteForm)<a href="{{ $quoteForm->publicUrl() }}" class="btn btn-ghost-inverse btn-lg">{{ $quoteForm->name }}</a>@endif
+                    @if ($quoteForm)<a href="{{ $quoteForm->publicUrl() }}" @class(['btn btn-lg', 'btn-ghost-inverse' => $briefUrl, 'btn-inverse' => ! $briefUrl])>{{ $quoteForm->name }}@unless ($briefUrl)<x-ui.icon name="arrow" class="nudge" />@endunless</a>@endif
                 </div>
             </div>
             @if (array_filter($contacts))

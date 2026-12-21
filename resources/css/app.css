@@ -29,6 +29,7 @@
     --ilm-accent: #f39200;
     --ilm-accent-contrast: #14181f;
     --ilm-accent-text: #a35a00; /* accent readable on light surfaces (WCAG AA) */
+    --ilm-focus: var(--ilm-accent-text); /* focus ring, 3:1 on light surfaces; dark surfaces switch to the accent */
     /* Neutrals: warm paper, ink-navy */
     --ilm-ink: #0d1526;
     --ilm-ink-soft: #2a3346;
@@ -123,7 +124,7 @@
     h1, h2, h3, h4 { text-wrap: balance; font-family: var(--ilm-font-display); }
     p { text-wrap: pretty; }
     ::selection { background: var(--ilm-accent); color: var(--ilm-accent-contrast); }
-    :focus-visible { outline: 2px solid var(--ilm-accent); outline-offset: 3px; border-radius: 2px; }
+    :focus-visible { outline: 2px solid var(--ilm-focus); outline-offset: 3px; border-radius: 2px; }
     [x-cloak] { display: none !important; }
     @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -132,9 +133,15 @@
 }
 
 @layer components {
+    /* Dark surfaces take the bright accent as their focus ring. */
+    .hero, .bg-night, .site-footer, .topbar, .lightbox, .pack-col--featured, .cta-block--dark, .ann--dark { --ilm-focus: var(--ilm-accent); }
+    .cta-block--accent, .ann--accent { --ilm-focus: var(--ilm-accent-contrast); }
+
     /* ---------- Layout ---------- */
     .container-page { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
     .section { padding-block: var(--ilm-section); }
+    /* Two sections on the same page background share one gap instead of stacking two paddings. */
+    .section.container-page + .section.container-page { padding-top: 0; }
     .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:text-ink; }
     .tap { @apply inline-flex min-h-12 items-center; }
     .stretched::after { content: ''; position: absolute; inset: 0; }
@@ -142,7 +149,7 @@
 
     /* ---------- Type scale ---------- */
     .display { @apply font-extrabold; font-size: clamp(2.4rem, 6.2vw, 4.6rem); line-height: 1.04; letter-spacing: -0.035em; }
-    .hero-title { @apply max-w-[19ch] font-extrabold; font-size: clamp(2.3rem, 5.6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.035em; }
+    .hero-title { @apply max-w-[22ch] font-extrabold; font-size: clamp(2.3rem, 5.6vw, 4.25rem); line-height: 1.08; letter-spacing: -0.03em; }
     .section-title { @apply font-bold text-ink; font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.025em; }
     .section-title .title-accent { @apply block font-semibold text-accent-text; }
     .lead { @apply text-lg leading-relaxed text-muted sm:text-xl; }
@@ -203,11 +210,11 @@
     /* ---------- Forms ---------- */
     .label { @apply text-sm font-semibold text-ink; }
     .field {
-        @apply min-h-12 w-full rounded-[var(--ilm-radius)] border border-ink/20 bg-surface px-4 text-base text-ink placeholder:text-muted/70;
+        @apply min-h-12 w-full rounded-[var(--ilm-radius)] border border-ink/50 bg-surface px-4 text-base text-ink placeholder:text-muted/70;
         transition: border-color 160ms var(--ilm-ease), box-shadow 160ms var(--ilm-ease);
     }
-    .field:hover { @apply border-ink/40; }
-    .field:focus { @apply border-ink outline-none; box-shadow: 0 0 0 4px rgb(242 140 0 / 0.22); }
+    .field:hover { @apply border-ink/70; }
+    .field:focus { @apply border-ink outline-none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ilm-accent) 26%, transparent); }
     .field[aria-invalid='true'] { @apply border-danger; }
     .field[aria-invalid='true']:focus { box-shadow: 0 0 0 4px rgb(180 35 24 / 0.15); }
     select.field { @apply appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230d1526'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E"); }
@@ -220,7 +227,7 @@
     .choice-card:hover { @apply border-ink/40; }
     .choice-card:active { transform: scale(0.99); }
     .choice-card:has(:checked) { @apply border-ink bg-ink text-surface; }
-    .choice-card:has(:focus-visible) { outline: 2px solid var(--ilm-accent); outline-offset: 2px; }
+    .choice-card:has(:focus-visible) { outline: 2px solid var(--ilm-focus); outline-offset: 2px; }
     .choice-card input { @apply size-5 shrink-0 accent-accent; }
     .progress { @apply h-1 overflow-hidden rounded-full bg-ink/10; }
     .progress > span { @apply block h-full rounded-full bg-accent; transition: width 320ms var(--ilm-ease); }
@@ -346,7 +353,7 @@
     .index-thumb { @apply -order-1 block aspect-[16/9] overflow-hidden rounded-[var(--ilm-radius)] bg-surface-alt sm:order-none sm:col-start-3 sm:row-start-1; }
     .index-thumb img { @apply size-full object-cover; transition: transform 600ms var(--ilm-ease); }
     .index-row:hover .index-thumb img { transform: scale(1.04); }
-    .pack-col { @apply relative flex flex-col gap-4 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-5 sm:p-6; }
+    .pack-col { @apply relative flex flex-col gap-4 rounded-[var(--ilm-radius-lg)] border border-line bg-surface p-5; }
     .pack-col--featured { @apply border-night bg-night text-white; }
 
     /* Offer cards (packs, courses, products): on pointer devices the card lifts, takes a tinted ring,
@@ -359,13 +366,13 @@
         transition: transform 320ms var(--ilm-ease), padding 320ms var(--ilm-ease);
     }
     .pack-cta {
-        @apply mt-1 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full border border-line px-5 text-sm font-semibold text-ink;
+        @apply inline-flex min-h-12 items-center justify-center rounded-[var(--ilm-btn-radius)] border border-line px-5 text-sm font-semibold text-ink;
         transition: background-color 240ms var(--ilm-ease), color 240ms var(--ilm-ease), border-color 240ms var(--ilm-ease);
     }
-    .pack-cta svg { @apply size-4; transition: transform 240ms var(--ilm-ease), opacity 240ms var(--ilm-ease), width 240ms var(--ilm-ease); }
-    .pack-col--featured .pack-cta { @apply border-white/25 text-white; }
+    .pack-cta svg { @apply ml-2 size-4; transition: transform 240ms var(--ilm-ease), margin 240ms var(--ilm-ease), opacity 240ms var(--ilm-ease); }
+    .pack-col--featured .pack-cta { @apply border-white bg-white text-night; }
     @media (hover: hover) and (pointer: fine) {
-        .pack-cta svg { width: 0; opacity: 0; transform: translateX(-6px); }
+        .pack-cta svg { margin-left: -1rem; opacity: 0; transform: translateX(-6px); }
         .pack-col:hover, .pack-col:focus-within { transform: translateY(-4px); }
         .pack-col:not(.pack-col--featured):hover, .pack-col:not(.pack-col--featured):focus-within {
             border-color: color-mix(in oklab, var(--ilm-primary) 45%, transparent);
@@ -375,8 +382,8 @@
         .pack-col--featured:hover, .pack-col--featured:focus-within { box-shadow: 0 0 0 1px var(--ilm-accent), 0 22px 44px -26px rgb(0 0 0 / 0.5); }
         .pack-col:hover .pack-tab, .pack-col:focus-within .pack-tab { @apply pb-2.5; }
         .pack-col:hover .pack-cta, .pack-col:focus-within .pack-cta { @apply border-ink bg-ink text-surface; }
-        .pack-col--featured:hover .pack-cta, .pack-col--featured:focus-within .pack-cta { @apply border-white bg-white text-night; }
-        .pack-col:hover .pack-cta svg, .pack-col:focus-within .pack-cta svg { width: 1rem; opacity: 1; transform: translateX(0); }
+        .pack-col--featured:hover .pack-cta, .pack-col--featured:focus-within .pack-cta { @apply border-accent bg-accent text-accent-contrast; }
+        .pack-col:hover .pack-cta svg, .pack-col:focus-within .pack-cta svg { margin-left: 0.5rem; opacity: 1; transform: translateX(0); }
     }
     @media (prefers-reduced-motion: reduce) {
         .pack-col:hover, .pack-col:focus-within { transform: none; }
@@ -387,7 +394,8 @@
     .stat dd { @apply text-lg font-semibold text-white; }
 
     /* ---------- Footer ---------- */
-    .site-footer { @apply bg-night text-white/80; }
+    .site-footer { @apply text-white/80; background-color: color-mix(in srgb, var(--ilm-night) 62%, black); }
+    @media (hover: hover) and (pointer: fine) { .site-footer .tap { min-height: 2.25rem; } }
     .site-footer a:hover { @apply text-white; }
     .wordmark { @apply font-extrabold text-white; font-size: clamp(3rem, 12vw, 9rem); line-height: 0.9; letter-spacing: -0.05em; }
 

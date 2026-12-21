@@ -59,6 +59,7 @@ final class SiteTexts
             'ai_badge' => ['Badge des formations sur l’IA', 'IA'],
             'sessions_label' => ['Petit titre des sessions', 'Agenda'],
             'sessions_title' => ['Titre des sessions', 'Prochaines sessions'],
+            'empty' => ['Aucune formation publiée', 'Les prochaines formations seront annoncées ici.'],
             'no_session' => ['Aucune session programmée', 'Les prochaines dates seront annoncées ici.'],
             'enroll' => ['Bouton d’inscription', 'Je m’inscris'],
             'on_request' => ['Prix non affiché', 'Tarif sur demande'],
