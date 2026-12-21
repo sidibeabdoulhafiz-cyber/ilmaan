@@ -95,6 +95,7 @@ it('shows an honest empty state when nothing is published', function () {
 });
 
 it('counts views per day without reloads or robots, and unique visitors per session', function () {
+    $this->travelTo(today()->setTime(12, 0)); // the 31-minute jump below must stay within the same day
     $item = publishedItem($this->creative);
     $url = route('portfolio.view', $item);
     $browser = ['User-Agent' => 'Mozilla/5.0 (Linux; Android 14) Mobile Safari'];
