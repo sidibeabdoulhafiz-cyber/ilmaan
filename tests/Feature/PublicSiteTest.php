@@ -2,6 +2,7 @@
 
 use App\Enums\EntityStatus;
 use App\Models\AppSetting;
+use App\Models\Course;
 use App\Models\Entity;
 use App\Models\WaitlistSignup;
 use Database\Seeders\EntitySeeder;
@@ -27,6 +28,15 @@ it('renders each entity on its own path with its own header, hero and footer', f
     ['/creative', 'Démarrer mon brief'],
     ['/academy', 'Voir les formations'],
 ]);
+
+it('keeps the courses anchor alive while no course is published', function () {
+    $this->get('/academy')->assertSee('id="formations"', false)->assertSee('Les prochaines formations seront annoncées ici.');
+
+    Course::factory()->create(['entity_id' => Entity::where('slug', 'academy')->firstOrFail()->id]);
+    $this->get('/academy')->assertSee('id="formations"', false)->assertDontSee('Les prochaines formations seront annoncées ici.');
+
+    $this->get('/creative')->assertDontSee('id="formations"', false);
+});
 
 it('injects the entity theme as design tokens', function () {
     $this->get('/creative')->assertSee('--ilm-primary:#f39200', false);
