@@ -45,7 +45,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: intl, mbstring, pdo_sqlite
+          extensions: intl, mbstring, gd, pdo_sqlite
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -53,6 +53,8 @@ jobs:
       - run: npm ci && npm run build
       - run: |
           cp .env.example .env
+          # .env.example targets MySQL; written to .env because "artisan serve" does not pass job variables on
+          sed -i "s|^DB_CONNECTION=.*|DB_CONNECTION=sqlite|; s|^DB_DATABASE=.*|DB_DATABASE=$PWD/database/database.sqlite|" .env
           php artisan key:generate
           touch database/database.sqlite
           php artisan migrate --seed --force
